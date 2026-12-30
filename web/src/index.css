@@ -502,14 +502,15 @@ mark {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  height: 66px;
+  gap: 10px;
+  min-height: 64px;
+  padding: 6px 0;
 }
 
 .brand-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   background: none;
   border: none;
   padding: 0;
@@ -517,11 +518,33 @@ mark {
   color: var(--text);
   font-family: inherit;
   text-align: start;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.brand-code {
+  font-weight: 900;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.brand-sub {
+  font-weight: 700;
+  font-size: 0.74rem;
+  color: var(--text-muted);
 }
 
 .brand-logo {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   border: 2px solid var(--border-ink);
   background: var(--section-accent);
@@ -537,21 +560,23 @@ mark {
 .nav-pills {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .nav-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
+  gap: 6px;
+  padding: 7px 12px;
   border-radius: 11px;
   border: 2px solid var(--border-ink);
   background: var(--surface);
   color: var(--text);
   font-family: inherit;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   cursor: pointer;
   white-space: nowrap;
   box-shadow: 2.5px 2.5px 0 var(--shadow-ink);

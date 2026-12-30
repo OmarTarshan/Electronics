@@ -136,11 +136,13 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
   const [cramMode, setCramMode] = useState(false);
   const [selectedTermIdx, setSelectedTermIdx] = useState(0);
   const [pdfDocMode, setPdfDocMode] = useState<"summary" | "original">("summary");
+  const [inlinePdfTrigger, setInlinePdfTrigger] = useState(0);
 
   useEffect(() => {
     setActiveTab("explain");
     setSelectedTermIdx(0);
     setPdfDocMode("summary");
+    setInlinePdfTrigger(0);
   }, [lecture.id]);
 
   const lectureQuestions = useMemo(
@@ -470,7 +472,10 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
                   type="button"
                   className={pdfDocMode === "summary" ? "btn-primary" : "btn-outline"}
                   style={pdfDocMode === "summary" ? { background: accentColor } : undefined}
-                  onClick={() => setPdfDocMode("summary")}
+                  onClick={() => {
+                    setPdfDocMode("summary");
+                    setInlinePdfTrigger((n) => n + 1);
+                  }}
                 >
                   {lang === "ar" ? "ملخص المحاضرة (PDF)" : "Study Summary PDF"}
                 </button>
@@ -478,18 +483,27 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
                   type="button"
                   className={pdfDocMode === "original" ? "btn-primary" : "btn-outline"}
                   style={pdfDocMode === "original" ? { background: accentColor } : undefined}
-                  onClick={() => setPdfDocMode("original")}
+                  onClick={() => {
+                    setPdfDocMode("original");
+                    setInlinePdfTrigger((n) => n + 1);
+                  }}
                 >
                   {lang === "ar" ? "ملف المحاضرة الأصلي (PDF)" : "Original Lecture PDF"}
                 </button>
               </div>
             </div>
             <PdfCanvasViewer
-              key={`${lecture.id}-inline-${pdfDocMode}`}
+              key={`${lecture.id}-inline`}
               url={pdfDocMode === "summary" ? summaryUrl : pdfUrl}
               downloadName={pdfDocMode === "summary" ? summaryDownloadFilename : downloadFilename}
+              title={
+                pdfDocMode === "summary"
+                  ? lang === "ar" ? "ملخص المحاضرة — PDF" : "Lecture Summary — PDF"
+                  : lang === "ar" ? "ملف المحاضرة الأصلي — PDF" : "Original Lecture — PDF"
+              }
               accentColor={accentColor}
               defaultOpen={false}
+              openTrigger={inlinePdfTrigger}
               lang={lang}
             />
           </div>
@@ -668,9 +682,14 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
           </div>
 
           <PdfCanvasViewer
-            key={`${lecture.id}-tab-${pdfDocMode}`}
+            key={`${lecture.id}-tab`}
             url={pdfDocMode === "summary" ? summaryUrl : pdfUrl}
             downloadName={pdfDocMode === "summary" ? summaryDownloadFilename : downloadFilename}
+            title={
+              pdfDocMode === "summary"
+                ? lang === "ar" ? "ملخص المحاضرة — PDF" : "Lecture Summary — PDF"
+                : lang === "ar" ? "ملف المحاضرة الأصلي — PDF" : "Original Lecture — PDF"
+            }
             accentColor={accentColor}
             defaultOpen={true}
             lang={lang}

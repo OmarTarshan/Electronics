@@ -42,10 +42,15 @@ export const PracticeExamsHub: React.FC<PracticeExamsHubProps> = ({
       <div className="neu-card" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 14 }}>
         <div className="neu-inset" style={{ display: "flex", flexWrap: "wrap", gap: 6, padding: 6 }}>
           <button type="button" className={`nav-pill ${tab === "bank" ? "active" : ""}`} onClick={() => setTab("bank")}>
-            <HelpCircle size={15} /> {lang === "ar" ? `أسئلة التدريب (${courseData.questions.length})` : `Practice Bank (${courseData.questions.length})`}
+            <HelpCircle size={15} /> {lang === "ar" ? `بنك الأسئلة (${courseData.questions.length})` : `Question Bank (${courseData.questions.length})`}
           </button>
-          <button type="button" className={`nav-pill ${tab === "official-qbank" ? "active" : ""}`} onClick={() => setTab("official-qbank")}>
-            <BookOpenCheck size={15} /> {lang === "ar" ? "بنك أسئلة الدكتورة (420)" : "Official Question Bank (420)"}
+          <button
+            type="button"
+            className={`nav-pill ${tab === "official-qbank" ? "active" : ""}`}
+            style={{ "--pill-color": "#059669" } as React.CSSProperties}
+            onClick={() => setTab("official-qbank")}
+          >
+            <BookOpenCheck size={15} /> {lang === "ar" ? "بنك أسئلة الدكتورة (420)" : "Doctor's Question Bank (420)"}
           </button>
           <button type="button" className={`nav-pill ${tab === "mistakes" ? "active" : ""}`} onClick={() => setTab("mistakes")}>
             <AlertCircle size={15} /> {lang === "ar" ? `مركز الأخطاء (${mistakeQuestions.length})` : `Mistakes Center (${mistakeQuestions.length})`}

@@ -155,11 +155,14 @@ export function App() {
             }}
           >
             <div className="brand-logo">
-              <Cpu size={20} />
+              <Cpu size={19} />
             </div>
-            <span style={{ fontWeight: 800, fontSize: "0.98rem" }}>
-              {t(courseData.course.title, lang)}
-            </span>
+            <div className="brand-text">
+              <span className="brand-code mono">PHYS 201</span>
+              <span className="brand-sub">
+                {lang === "ar" ? "إلكترونيات رقمية" : "Digital Electronics"}
+              </span>
+            </div>
           </button>
 
           <nav className="nav-pills" aria-label="Main Navigation">

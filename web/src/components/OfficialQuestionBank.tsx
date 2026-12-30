@@ -38,6 +38,7 @@ export const OfficialQuestionBank: React.FC<{ lang: Lang }> = ({ lang }) => {
   const [kindFilter, setKindFilter] = useState<"all" | "mcq" | "tf">("all");
   const [pdfGroup, setPdfGroup] = useState<string>("L1-L2");
   const [pdfMode, setPdfMode] = useState<"unsolved" | "solved">("unsolved");
+  const [pdfOpenTrigger, setPdfOpenTrigger] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [page, setPage] = useState(0);
 
@@ -130,6 +131,7 @@ export const OfficialQuestionBank: React.FC<{ lang: Lang }> = ({ lang }) => {
                     onClick={() => {
                       setPdfGroup(grp.id);
                       setPdfMode("unsolved");
+                      setPdfOpenTrigger((n) => n + 1);
                     }}
                   >
                     <FileText size={13} /> {lang === "ar" ? "عرض بدون حل" : "View Unsolved"}
@@ -145,6 +147,7 @@ export const OfficialQuestionBank: React.FC<{ lang: Lang }> = ({ lang }) => {
                     onClick={() => {
                       setPdfGroup(grp.id);
                       setPdfMode("solved");
+                      setPdfOpenTrigger((n) => n + 1);
                     }}
                   >
                     <CheckCircle2 size={13} /> {lang === "ar" ? "عرض المحلول" : "View Solved"}
@@ -175,11 +178,21 @@ export const OfficialQuestionBank: React.FC<{ lang: Lang }> = ({ lang }) => {
 
         {/* Inline PDF Canvas Viewer */}
         <PdfCanvasViewer
-          key={`qbank-pdf-${pdfGroup}-${pdfMode}`}
+          key="qbank-pdf-viewer"
           url={pdfUrl}
           downloadName={pdfFile}
+          title={
+            pdfMode === "solved"
+              ? lang === "ar"
+                ? `بنك أسئلة الدكتورة (${activeGroupObj.id}) — محلول خطوة بخطوة PDF`
+                : `Doctor's Question Bank (${activeGroupObj.id}) — Step-by-Step Solved PDF`
+              : lang === "ar"
+                ? `بنك أسئلة الدكتورة (${activeGroupObj.id}) — بدون حل PDF`
+                : `Doctor's Question Bank (${activeGroupObj.id}) — Unsolved PDF`
+          }
           accentColor={activeAccent}
           defaultOpen={false}
+          openTrigger={pdfOpenTrigger}
           lang={lang}
         />
       </div>

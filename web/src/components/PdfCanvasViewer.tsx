@@ -213,16 +213,20 @@ const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
 interface PdfCanvasViewerProps {
   url: string;
   downloadName: string;
+  title?: string;
   accentColor?: string;
   defaultOpen?: boolean;
+  openTrigger?: number;
   lang: Lang;
 }
 
 export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
   url,
   downloadName,
+  title,
   accentColor = "var(--section-accent)",
   defaultOpen = false,
+  openTrigger,
   lang
 }) => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -244,16 +248,24 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
     else pageElsRef.current.delete(pageNum);
   }, []);
 
-  // Reset when switching lectures
+  // Smoothly swap PDF in place without collapsing the viewer when URL changes
   useEffect(() => {
-    setIsOpen(defaultOpen);
-    setIsExpanded(false);
     setPdfDoc(null);
     setCurrentPage(1);
     setNumPages(0);
     setErrorMsg(null);
     pageElsRef.current.clear();
-  }, [url, defaultOpen]);
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+    }
+  }, [url]);
+
+  // Allow parent switcher buttons to open the viewer smoothly on explicit click
+  useEffect(() => {
+    if (openTrigger && openTrigger > 0) {
+      setIsOpen(true);
+    }
+  }, [openTrigger]);
 
   // Track scroll container width cleanly for Fit Width
   useEffect(() => {
@@ -399,7 +411,7 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <FileText size={18} color={accentColor} />
             <strong style={{ fontSize: "0.94rem", color: "var(--text)" }}>
-              {lang === "ar" ? "ملف المحاضرة الأصلي — PDF" : "Original Lecture PDF"}
+              {title ?? (lang === "ar" ? "ملف المحاضرة الأصلي — PDF" : "Original Lecture PDF")}
             </strong>
           </div>
           <button
