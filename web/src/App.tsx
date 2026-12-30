@@ -12,6 +12,7 @@ import {
   Check,
   ClipboardCheck,
   Cpu,
+  ExternalLink,
   FileText,
   Globe,
   Layers,
@@ -437,6 +438,41 @@ export function App() {
                 })}
               </div>
             )}
+
+            {/* Subtle External Reference Card (Secondary to the 7 Official Lectures) */}
+            <div
+              className="neu-sm"
+              style={{
+                padding: "14px 18px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 12
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                <span className="badge badge-amber">
+                  {lang === "ar" ? "مرجع خارجي" : "External Reference"}
+                </span>
+                <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "var(--text-body)" }}>
+                  {lang === "ar"
+                    ? "مرجع إضافي للاستزادة (المصدر الأساسي هو المحاضرات السبع): "
+                    : "Optional external textbook (the 7 lectures remain the primary source): "}
+                  <bdi dir="ltr" className="mono">Kleitz — Digital Electronics (9th Ed.)</bdi>
+                </span>
+              </div>
+              <a
+                href="https://docs.google.com/file/d/0B1fbfXU5WmHtN2I1Yi1waWNHdU0/view?resourcekey=0-nq3JqLT8FbkHkVhDwfK37A"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+                style={{ padding: "6px 12px", fontSize: "0.82rem", textDecoration: "none" }}
+              >
+                <span>{lang === "ar" ? "فتح المرجع" : "Open Reference"}</span>
+                <ExternalLink size={14} />
+              </a>
+            </div>
           </div>
         ) : mainTab === "practice" ? (
           <PracticeExamsHub

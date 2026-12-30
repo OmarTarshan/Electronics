@@ -99,6 +99,8 @@ export interface FlashcardItem {
 export interface QuestionItem {
   id: string;
   lectureId: string;
+  source?: "lecture" | "reference";
+  referenceTag?: BiText;
   difficulty: "easy" | "medium" | "hard";
   type: "conceptual" | "numerical" | "circuit";
   prompt: BiText;

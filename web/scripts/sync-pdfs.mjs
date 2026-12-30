@@ -35,7 +35,27 @@ if (fs.existsSync(srcDir)) {
   console.warn(`[sync-pdfs] Source directory not found: ${srcDir}`);
 }
 
-// 2. Sync pdfjs-dist standard_fonts & cmaps for razor-sharp, accurate PDF font rendering
+// 2. Sync lecture Summary PDFs (summary-01.pdf .. summary-07.pdf) to web/public/summaries/
+const summarySrcDir = path.resolve(__dirname, "../../shared/summaries");
+const summaryDestDir = path.resolve(__dirname, "../public/summaries");
+fs.mkdirSync(summaryDestDir, { recursive: true });
+for (const existing of fs.readdirSync(summaryDestDir)) {
+  if (existing.toLowerCase().endsWith(".pdf")) {
+    fs.unlinkSync(path.join(summaryDestDir, existing));
+  }
+}
+if (fs.existsSync(summarySrcDir)) {
+  const sFiles = fs
+    .readdirSync(summarySrcDir)
+    .filter((f) => f.toLowerCase().endsWith(".pdf"))
+    .sort((a, b) => a.localeCompare(b));
+  for (const file of sFiles) {
+    fs.copyFileSync(path.join(summarySrcDir, file), path.join(summaryDestDir, file));
+  }
+  console.log(`[sync-pdfs] Copied ${sFiles.length} summary PDFs to web/public/summaries/`);
+}
+
+// 3. Sync pdfjs-dist standard_fonts & cmaps for razor-sharp, accurate PDF font rendering
 for (const sub of ["standard_fonts", "cmaps"]) {
   const from = path.join(pdfjsNodeDir, sub);
   const to = path.join(pdfjsPublicDir, sub);

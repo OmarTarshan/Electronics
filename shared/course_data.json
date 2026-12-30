@@ -181,6 +181,17 @@
             "ar": "في الجزء الصحيح (القسمة المتكررة) نقرأ البواقي من الأسفل للأعلى (Bottom → Top). أما في الجزء الكسري (الضرب المتكرر) فنقرأ الأجزاء الصحيحة من الأعلى للأسفل (Top → Bottom). كما يجب اختيار طول ثابت بالبتات (مثلاً 8-bit) قبل أخذ 2's Complement.",
             "en": "For integers (repeated division), read remainders Bottom → Top. For fractions (repeated multiplication), read carries Top → Bottom. Always pad to a fixed bit width (e.g., 8 bits) BEFORE taking 1's or 2's complement."
           }
+        },
+        {
+          "type": "exam_trap",
+          "title": {
+            "ar": "تنبيه مهم من المرجع (Two's Complement للموجب)",
+            "en": "Reference Tip (Positive Two's Complement)"
+          },
+          "body": {
+            "ar": "الخطأ الأشهر عند التحويل لـ 2's Complement هو عكس البتات وإضافة 1 حتى لو الرقم موجب! في نظام 2's Complement الرقم الموجب (+35 = 0010 0011) يُكتب كما هو بالثنائي العادي (Sign bit = 0)، ونطبّق (Invert + 1) فقط للأرقام السالبة (-35 = 1101 1101).",
+            "en": "A classic misconception: only NEGATIVE numbers undergo bit-inversion + 1 in two's complement. Positive numbers (e.g. +35 = 0010 0011) stay in true binary with Sign bit = 0; only -35 becomes 1101 1101."
+          }
         }
       ],
       "solvedNumericals": [
@@ -1508,6 +1519,17 @@
             "ar": "في Duality لا تعكس المتغيرات أبداً (فمثلاً Dual لـ x'y هو x' + y). أما في Complement (F') فتبدّل العمليات والثوابت وتعكس كل متغير (F' لـ x'y هو x + y'). ولا تنسَ الأقواس عند تحويل A + BC إلى A(B + C).",
             "en": "In Duality, NEVER complement variables (dual of x'y is x' + y). In Complement, swap operators/constants AND complement every literal. Always add brackets when needed to preserve operator precedence."
           }
+        },
+        {
+          "type": "exam_trap",
+          "title": {
+            "ar": "فخ شائع في De Morgan's Theorem",
+            "en": "De Morgan's Classic Trap"
+          },
+          "body": {
+            "ar": "انتبه للفرق بين الخط الموحّد والخطين المنفصلين: (A·B)' تساوي A' + B' ولا تساوي أبداً A'·B'. وكذلك (A + B)' تساوي A'·B' ولا تساوي A' + B'. قاعدة ذهبية: اكسر الخط وغيّر العلامة (Break the bar, change the sign).",
+            "en": "Never confuse a shared bar with individual bars: (A·B)' = A' + B' (NOT A'·B'), and (A + B)' = A'·B' (NOT A' + B'). Rule: break the bar, change the operator."
+          }
         }
       ],
       "solvedNumericals": [
@@ -1908,6 +1930,17 @@
           "body": {
             "ar": "إذا حسبت β·IB ووجدتها أكبر من VCC/RC، فهذا يعني أن الترانزستور في حالة التشبع (Saturation)، وبالتالي يتوقف IC عند الحد الأقصى VCC/RC ولا يساوي β·IB أبداً!",
             "en": "If β·IB exceeds VCC/RC, the BJT is saturated — IC is capped at VCC/RC by the collector resistor, NOT β·IB."
+          }
+        },
+        {
+          "type": "key_idea",
+          "title": {
+            "ar": "لماذا يعمل الـ BJT كعاكس (Inverter)؟",
+            "en": "Why the Common-Emitter BJT Acts as an Inverter"
+          },
+          "body": {
+            "ar": "في دائرة Common-Emitter ندخل الإشارة على Base ونأخذ الخرج من Collector: عند Vin = 0V يكون الترانزستور OFF (مفتاح مفتوح، IC = 0) فيخرج Vout = VCC؛ وعند Vin = +5V يكون ON (تشبع/مفتاح مغلق للأرضي) فيخرج Vout ≈ 0V.",
+            "en": "In a Common-Emitter switch, input is applied to the Base and output is taken at the Collector: when Vin = 0V (OFF/open), IC = 0 so Vout = VCC; when Vin = +5V (ON/saturated), Collector shorts to ground so Vout ≈ 0V."
           }
         }
       ],
@@ -6681,6 +6714,538 @@
       "explanation": {
         "ar": "البت X (وزن 4) يساوي 1 للأرقام 4, 5, 6, 7 ← X = D4 + D5 + D6 + D7.",
         "en": "MSB X (weight 4) is 1 for indices 4, 5, 6, 7 → X = D4 + D5 + D6 + D7."
+      }
+    },
+    {
+      "id": "REF-L01-1",
+      "lectureId": "L01",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 1",
+        "en": "Reference • Kleitz Ch. 1"
+      },
+      "difficulty": "easy",
+      "type": "numerical",
+      "prompt": {
+        "ar": "حوّل الرقم الثنائي (1011 0101)₂ إلى النظام العشري (Decimal).",
+        "en": "Convert the 8-bit binary number (1011 0101)₂ to Decimal."
+      },
+      "options": [
+        {
+          "ar": "173",
+          "en": "173"
+        },
+        {
+          "ar": "181",
+          "en": "181"
+        },
+        {
+          "ar": "185",
+          "en": "185"
+        },
+        {
+          "ar": "165",
+          "en": "165"
+        }
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "ar": "نجمع أوزان البتات التي قيمتها 1: 128 + 32 + 16 + 4 + 1 = 181₁₀.",
+        "en": "Sum the weights of all 1-bits: 128 + 32 + 16 + 4 + 1 = 181₁₀."
+      }
+    },
+    {
+      "id": "REF-L01-2",
+      "lectureId": "L01",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 7",
+        "en": "Reference • Kleitz Ch. 7"
+      },
+      "difficulty": "medium",
+      "type": "numerical",
+      "prompt": {
+        "ar": "احسب ناتج العملية (59 − 96) باستخدام نظام 8-bit Two's Complement:",
+        "en": "Compute (59 − 96) using 8-bit Two's Complement arithmetic:"
+      },
+      "options": [
+        {
+          "ar": "1101 1011 (= −37)",
+          "en": "1101 1011 (= −37)"
+        },
+        {
+          "ar": "0010 0101 (= +37)",
+          "en": "0010 0101 (= +37)"
+        },
+        {
+          "ar": "1101 1010 (= −38)",
+          "en": "1101 1010 (= −38)"
+        },
+        {
+          "ar": "1010 0101 (= −91)",
+          "en": "1010 0101 (= −91)"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "الخطوة 1: +59 = 0011 1011. الخطوة 2: +96 = 0110 0000 إذن −96 (بالمتمم الثاني) = 1010 0000. الخطوة 3: بالجمع 0011 1011 + 1010 0000 = 1101 1011 (بت الإشارة = 1 أي سالب، ومقداره بالمتمم الثاني 0010 0101 = 37، إذن الناتج −37).",
+        "en": "Step 1: +59 = 0011 1011. Step 2: +96 = 0110 0000 → −96 in 2's complement = 1010 0000. Step 3: Add: 0011 1011 + 1010 0000 = 1101 1011 (MSB=1 → negative; 2's comp magnitude = 0010 0101 = 37 → −37)."
+      }
+    },
+    {
+      "id": "REF-L02-1",
+      "lectureId": "L02",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 2",
+        "en": "Reference • Kleitz Ch. 2"
+      },
+      "difficulty": "easy",
+      "type": "conceptual",
+      "prompt": {
+        "ar": "ماذا يعني مصطلح Floating Input في الدوائر الرقمية؟",
+        "en": "What does a 'Floating Input' mean in a digital logic circuit?"
+      },
+      "options": [
+        {
+          "ar": "مدخل غير متصل لا بـ HIGH ولا بـ LOW ويعمل كدائرة مفتوحة مما يسبب سلوكاً غير متوقع",
+          "en": "An input connected to neither HIGH nor LOW (open circuit), causing unpredictable noise behavior"
+        },
+        {
+          "ar": "مدخل متصل مباشرة بالأرضي (0V) بشكل دائم",
+          "en": "An input permanently tied to Ground (0V)"
+        },
+        {
+          "ar": "مدخل يتغير تلقائياً مع إشارة الساعة (Clock)",
+          "en": "An input driven directly by a Clock oscillator"
+        },
+        {
+          "ar": "مدخل يعمل بجهد سالب (−5V)",
+          "en": "An input operating at a negative voltage (−5V)"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "المدخل العائم (Float) ليس HIGH ولا LOW ويتأثر بالضوضاء الكهربائية، لذلك نستخدم مقاومة Pull-Up أو Pull-Down لتثبيت حالته الافتراضية.",
+        "en": "A floating input is neither HIGH nor LOW (acts as an open circuit) and picks up noise; pull-up or pull-down resistors prevent this."
+      }
+    },
+    {
+      "id": "REF-L02-2",
+      "lectureId": "L02",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 2",
+        "en": "Reference • Kleitz Ch. 2"
+      },
+      "difficulty": "medium",
+      "type": "numerical",
+      "prompt": {
+        "ar": "إذا كان تردد إشارة الساعة (Clock Frequency) يساوي 4 MHz، فما قيمة الزمن الدوري (Period T) للنبضة الواحدة؟",
+        "en": "If a digital clock waveform has a frequency of 4 MHz, what is its period T?"
+      },
+      "options": [
+        {
+          "ar": "250 ns",
+          "en": "250 ns"
+        },
+        {
+          "ar": "400 ns",
+          "en": "400 ns"
+        },
+        {
+          "ar": "25 μs",
+          "en": "25 μs"
+        },
+        {
+          "ar": "0.4 μs",
+          "en": "0.4 μs"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "باستخدام القانون T = 1 / f: نجد T = 1 / (4 × 10⁶ Hz) = 0.25 × 10⁻⁶ s = 0.25 μs = 250 ns.",
+        "en": "Using T = 1 / f: T = 1 / (4 × 10⁶ Hz) = 0.25 μs = 250 ns."
+      }
+    },
+    {
+      "id": "REF-L03-1",
+      "lectureId": "L03",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 6",
+        "en": "Reference • Kleitz Ch. 6"
+      },
+      "difficulty": "medium",
+      "type": "conceptual",
+      "prompt": {
+        "ar": "عند إرسال رقم BCD 5 (0101) باستخدام نظام Odd-Parity، ما قيمة بت التكافؤ (Parity Bit) التي يضيفها المولد؟",
+        "en": "When transmitting the 4-bit BCD 5 (0101) in an Odd-Parity system, what parity bit is added?"
+      },
+      "options": [
+        {
+          "ar": "1 (ليصبح مجموع الوحايد 3 وهو عدد فردي)",
+          "en": "1 (making total 1s = 3, which is odd)"
+        },
+        {
+          "ar": "0 (ليبقى مجموع الوحايد 2)",
+          "en": "0 (keeping total 1s = 2)"
+        },
+        {
+          "ar": "لا يضاف أي بت",
+          "en": "No parity bit is added"
+        },
+        {
+          "ar": "يعتمد على تردد الساعة",
+          "en": "Depends on the clock frequency"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "في الرقم 0101 يوجد اثنان من الوحايد (عدد زوجي). في نظام Odd-Parity يجب أن يكون مجموع الوحايد في الـ 5 بتات فردياً، لذلك نضيف Parity Bit = 1 ليصبح المجموع 3 (فردي).",
+        "en": "0101 has two 1s (even). Odd parity requires the total number of 1s across all 5 bits to be odd, so the parity generator adds 1 (total = 3)."
+      }
+    },
+    {
+      "id": "REF-L03-2",
+      "lectureId": "L03",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 3",
+        "en": "Reference • Kleitz Ch. 3"
+      },
+      "difficulty": "easy",
+      "type": "conceptual",
+      "prompt": {
+        "ar": "ماذا يعني وصف شريحة IC بأنها 'Hex Inverter' مقابل 'Quad 2-Input NAND'؟",
+        "en": "What do the IC prefixes 'Hex' (e.g. Hex Inverter) and 'Quad' (e.g. Quad NAND) indicate?"
+      },
+      "options": [
+        {
+          "ar": "Hex تعني 6 بوابات داخل الشريحة، و Quad تعني 4 بوابات داخل الشريحة",
+          "en": "Hex = 6 gates per IC package; Quad = 4 gates per IC package"
+        },
+        {
+          "ar": "Hex تعني نظام سداسي عشر، و Quad تعني 4 أرجل فقط",
+          "en": "Hex = hexadecimal logic; Quad = 4 pins total"
+        },
+        {
+          "ar": "Hex تعني 16 بوابة، و Quad تعني 8 بوابات",
+          "en": "Hex = 16 gates; Quad = 8 gates"
+        },
+        {
+          "ar": "كلاهما يشير إلى جهد التشغيل",
+          "en": "Both indicate operating voltage"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "في تسمية شرائح المنطق القياسية: Hex تعني وجود 6 بوابات (مثل 6 بوابات NOT في 7404)، و Quad تعني 4 بوابات (مثل 4 بوابات NAND في CD4011 أو 7400).",
+        "en": "In standard IC naming: Hex means 6 gates in one package (e.g., 7404 Hex Inverter), and Quad means 4 gates (e.g., CD4011 / 7400 Quad NAND)."
+      }
+    },
+    {
+      "id": "REF-L04-1",
+      "lectureId": "L04",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 5",
+        "en": "Reference • Kleitz Ch. 5"
+      },
+      "difficulty": "medium",
+      "type": "conceptual",
+      "prompt": {
+        "ar": "وفقاً لنظرية De Morgan، أي دائرة تكافئ تماماً بوابة NAND ذات مدخلين A و B؟",
+        "en": "By De Morgan's theorem, which alternative gate is logically identical to a 2-input NAND gate?"
+      },
+      "options": [
+        {
+          "ar": "بوابة OR بمدخلين معكوسين (A' + B')",
+          "en": "An OR gate with inverted inputs (A' + B')"
+        },
+        {
+          "ar": "بوابة AND بمدخلين معكوسين (A' · B')",
+          "en": "An AND gate with inverted inputs (A' · B')"
+        },
+        {
+          "ar": "بوابة NOR بمدخلين عاديين",
+          "en": "A standard 2-input NOR gate"
+        },
+        {
+          "ar": "بوابة XOR بمدخلين معكوسين",
+          "en": "An XOR gate with inverted inputs"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "بتطبيق De Morgan على بوابة NAND: (A · B)' = A' + B'، وهي بوابة OR ذات مدخلين معكوسين (Inverted-Input OR). هذا هو أساس طريقة Bubble Pushing لتبسيط الدوائر.",
+        "en": "Applying De Morgan's theorem to NAND gives (A · B)' = A' + B', which is an inverted-input OR gate—the foundation of bubble pushing."
+      }
+    },
+    {
+      "id": "REF-L04-2",
+      "lectureId": "L04",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 5",
+        "en": "Reference • Kleitz Ch. 5"
+      },
+      "difficulty": "medium",
+      "type": "numerical",
+      "prompt": {
+        "ar": "بسّط التعبير البولياني التالي لأبسط صورة: X = A·B + A·C + A·B·C",
+        "en": "Simplify the Boolean expression: X = A·B + A·C + A·B·C"
+      },
+      "options": [
+        {
+          "ar": "X = A(B + C)",
+          "en": "X = A(B + C)"
+        },
+        {
+          "ar": "X = A + B + C",
+          "en": "X = A + B + C"
+        },
+        {
+          "ar": "X = A·B·C",
+          "en": "X = A·B·C"
+        },
+        {
+          "ar": "X = B + C",
+          "en": "X = B + C"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "نجمع الحدين A·B + A·B·C = A·B(1 + C) = A·B (بقانون الامتصاص). يتبقى A·B + A·C، وبأخذ A عاملاً مشتركاً (Distributive Law) نحصل على X = A(B + C).",
+        "en": "Combine A·B + A·B·C = A·B(1 + C) = A·B. Then factor A from A·B + A·C using the distributive law to get X = A(B + C)."
+      }
+    },
+    {
+      "id": "REF-L05-1",
+      "lectureId": "L05",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 2",
+        "en": "Reference • Kleitz Ch. 2"
+      },
+      "difficulty": "easy",
+      "type": "circuit",
+      "prompt": {
+        "ar": "لاستخدام دائرة الترانزستور Common-Emitter كعاكس (Inverter)، أين نوصّل إشارة الدخل وأين نأخذ إشارة الخرج؟",
+        "en": "To use a Common-Emitter BJT circuit as a digital inverter, where are the input and output connected?"
+      },
+      "options": [
+        {
+          "ar": "الدخل على Base والخرج من Collector",
+          "en": "Input at the Base, output taken from the Collector"
+        },
+        {
+          "ar": "الدخل على Collector والخرج من Emitter",
+          "en": "Input at the Collector, output from the Emitter"
+        },
+        {
+          "ar": "الدخل على Emitter والخرج من Base",
+          "en": "Input at the Emitter, output from the Base"
+        },
+        {
+          "ar": "الدخل والخرج كلاهما على Collector",
+          "en": "Both input and output at the Collector"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "في دائرة Common-Emitter (الأكثر شيوعاً كمفتاح رقمي): يكون Emitter متصلاً بالأرضي، وتدخل الإشارة على Base، ويُؤخذ الخرج المعكوس من Collector.",
+        "en": "In a Common-Emitter switch, the Emitter is grounded, the digital input drives the Base, and the inverted output is taken at the Collector."
+      }
+    },
+    {
+      "id": "REF-L05-2",
+      "lectureId": "L05",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 2",
+        "en": "Reference • Kleitz Ch. 2"
+      },
+      "difficulty": "medium",
+      "type": "numerical",
+      "prompt": {
+        "ar": "في دائرة عاكس BJT بجهد تغذية VCC = +5V ومقاومة مجمع RC = 100 Ω، احسب تيار المجمع التقريبي IC عند التشبع (Vin = +5V، بإهمال VCE(sat)):",
+        "en": "In a +5V BJT inverter with RC = 100 Ω, calculate the approximate collector current IC when saturated (Vin = +5V, neglecting VCE(sat)):"
+      },
+      "options": [
+        {
+          "ar": "50 mA",
+          "en": "50 mA"
+        },
+        {
+          "ar": "5 mA",
+          "en": "5 mA"
+        },
+        {
+          "ar": "0 mA",
+          "en": "0 mA"
+        },
+        {
+          "ar": "500 mA",
+          "en": "500 mA"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "عند التشبع يعمل الترانزستور كمفتاح مغلق للأرضي (Vout ≈ 0V)، إذن IC(sat) = VCC / RC = 5V / 100Ω = 0.05 A = 50 mA.",
+        "en": "In saturation the collector is shorted to ground (Vout ≈ 0V), so IC(sat) = VCC / RC = 5V / 100Ω = 0.05 A = 50 mA."
+      }
+    },
+    {
+      "id": "REF-L06-1",
+      "lectureId": "L06",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 2",
+        "en": "Reference • Kleitz Ch. 2"
+      },
+      "difficulty": "medium",
+      "type": "conceptual",
+      "prompt": {
+        "ar": "ما فائدة ترتيب Totem-Pole في خرج شرائح TTL مقارنة بدائرة العاكس البسيطة ذات مقاومة RC ثابتة؟",
+        "en": "How does the TTL Totem-Pole output improve upon a simple common-emitter inverter with a fixed RC resistor?"
+      },
+      "options": [
+        {
+          "ar": "يستبدل RC بترانزستور ثانٍ يعمل كمقاومة متغيرة (أحدهما ON والآخر OFF) فيقلل تبديد القدرة ويحسن الخرج",
+          "en": "Replaces RC with an active transistor acting as variable resistance (one ON, one OFF), cutting power waste and improving drive"
+        },
+        {
+          "ar": "يلغي الحاجة إلى مصدر تغذية VCC",
+          "en": "Eliminates the need for a VCC power supply"
+        },
+        {
+          "ar": "يحول الإشارة الرقمية إلى إشارة تماثلية",
+          "en": "Converts digital signals to analog signals"
+        },
+        {
+          "ar": "يضاعف عدد أرجل الشريحة",
+          "en": "Doubles the IC pin count"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "في مرحلة Totem-Pole يعمل الترانزستوران Q3 و Q4 بالتبادل: عندما يكون Q3 في التشبع يكون Q4 مقطوعاً فيمنع التيار الزائد، وعندما يكون Q3 مقطوعاً يوصل Q4 الخرج بـ HIGH بمقاومة صغيرة.",
+        "en": "In a TTL totem-pole output, Q3 and Q4 operate oppositely—acting like a high RC during saturation (saving power) and a low RC during cutoff (strong HIGH output)."
+      }
+    },
+    {
+      "id": "REF-L06-2",
+      "lectureId": "L06",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 16",
+        "en": "Reference • Kleitz Ch. 16"
+      },
+      "difficulty": "easy",
+      "type": "numerical",
+      "prompt": {
+        "ar": "ذاكرة تحتوي على 16 موقعاً (Memory Locations) وكل موقع يخزّن 8 bits (1 Byte). كم عدد بتات العنوان (Address Bits) المطلوبة، وما سعة الذاكرة بالبايت؟",
+        "en": "A memory has 16 locations, each storing 8 bits (1 byte). How many address bits are needed, and what is the total capacity?"
+      },
+      "options": [
+        {
+          "ar": "4 بتات للعنوان (0000 إلى 1111)، السعة = 16 Bytes",
+          "en": "4 address bits (0000–1111), capacity = 16 Bytes"
+        },
+        {
+          "ar": "8 بتات للعنوان، السعة = 16 Bits",
+          "en": "8 address bits, capacity = 16 Bits"
+        },
+        {
+          "ar": "16 بت للعنوان، السعة = 128 Bytes",
+          "en": "16 address bits, capacity = 128 Bytes"
+        },
+        {
+          "ar": "2 بت للعنوان، السعة = 32 Bytes",
+          "en": "2 address bits, capacity = 32 Bytes"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "بما أن 2⁴ = 16، نحتاج 4 بتات للعنوان (Address Bus) لتمييز 16 موقعاً. وبما أن كل موقع = 1 Byte (8 bits)، فإن السعة الإجمالية = 16 Bytes.",
+        "en": "Since 2⁴ = 16, 4 address bits (0000 to 1111) address all 16 locations. At 8 bits (1 Byte) per location, total capacity is 16 Bytes."
+      }
+    },
+    {
+      "id": "REF-L07-1",
+      "lectureId": "L07",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 8",
+        "en": "Reference • Kleitz Ch. 8"
+      },
+      "difficulty": "easy",
+      "type": "conceptual",
+      "prompt": {
+        "ar": "إذا أردنا فك تشفير عنوان ذاكرة مكوّن من 4 بتات لاختيار واحد من 16 مخرجاً (1-of-16)، ما نوع الـ Decoder المناسب؟",
+        "en": "To decode a 4-bit address to select 1 of 16 output lines, which Decoder size is required?"
+      },
+      "options": [
+        {
+          "ar": "4-to-16 Decoder (مثل 74LS154)",
+          "en": "4-to-16 Decoder (e.g., 74LS154)"
+        },
+        {
+          "ar": "2-to-4 Decoder",
+          "en": "2-to-4 Decoder"
+        },
+        {
+          "ar": "16-to-4 Encoder",
+          "en": "16-to-4 Encoder"
+        },
+        {
+          "ar": "4:1 Multiplexer",
+          "en": "4:1 Multiplexer"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "الـ Decoder يحوّل n مدخل إلى 2ⁿ مخرج. هنا n = 4 مدخلات، إذن 2⁴ = 16 مخرجاً، فنستخدم 4-line-to-16-line Decoder.",
+        "en": "An n-to-2ⁿ decoder converts n binary inputs into 2ⁿ unique outputs. For n = 4, 2⁴ = 16 → a 4-to-16 Decoder."
+      }
+    },
+    {
+      "id": "REF-L07-2",
+      "lectureId": "L07",
+      "source": "reference",
+      "referenceTag": {
+        "ar": "أسئلة من المرجع • Kleitz Ch. 8",
+        "en": "Reference • Kleitz Ch. 8"
+      },
+      "difficulty": "medium",
+      "type": "numerical",
+      "prompt": {
+        "ar": "كم عدد خطوط الاختيار (Select Lines) اللازمة لتصميم Multiplexer يختار بين 8 مداخل بيانات (8:1 MUX)؟",
+        "en": "How many Select Lines are needed for an 8:1 Multiplexer (MUX)?"
+      },
+      "options": [
+        {
+          "ar": "3 خطوط اختيار (لأن 2³ = 8)",
+          "en": "3 select lines (since 2³ = 8)"
+        },
+        {
+          "ar": "2 خط اختيار",
+          "en": "2 select lines"
+        },
+        {
+          "ar": "4 خطوط اختيار",
+          "en": "4 select lines"
+        },
+        {
+          "ar": "8 خطوط اختيار",
+          "en": "8 select lines"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "ar": "العلاقة في الـ Multiplexer هي N = 2ˢ حيث N عدد مداخل البيانات و s عدد خطوط الاختيار. لحل 2ˢ = 8 نجد s = 3 خطوط اختيار (S2, S1, S0).",
+        "en": "For a MUX, N = 2ˢ where N is data inputs and s is select lines. Solving 2ˢ = 8 gives s = 3 select lines (S2, S1, S0)."
       }
     }
   ],

@@ -2,6 +2,7 @@
 web/node_modules/
 web/dist/
 web/public/pdfs/
+web/public/summaries/
 web/public/pdfjs/
 
 # OS / Editor

@@ -87,14 +87,19 @@ export const PracticeEngine: React.FC<PracticeEngineProps> = ({
 }) => {
   const [difficulty, setDifficulty] = useState<"all" | "easy" | "medium" | "hard">("all");
   const [qType, setQType] = useState<"all" | "conceptual" | "numerical" | "circuit">("all");
+  const [sourceFilter, setSourceFilter] = useState<"all" | "lecture" | "reference">("all");
   const [seed, setSeed] = useState(0);
   const [selections, setSelections] = useState<Record<string, number>>({});
   const [showPeek, setShowPeek] = useState(false);
+
+  const refCount = useMemo(() => questions.filter((q) => q.source === "reference").length, [questions]);
 
   const filtered = useMemo(() => {
     let list = questions.filter((q) => {
       if (difficulty !== "all" && q.difficulty !== difficulty) return false;
       if (qType !== "all" && q.type !== qType) return false;
+      if (sourceFilter === "reference" && q.source !== "reference") return false;
+      if (sourceFilter === "lecture" && q.source === "reference") return false;
       return true;
     });
     if (seed > 0) {
@@ -105,7 +110,7 @@ export const PracticeEngine: React.FC<PracticeEngineProps> = ({
       });
     }
     return list;
-  }, [questions, difficulty, qType, seed]);
+  }, [questions, difficulty, qType, sourceFilter, seed]);
 
   const scopeFormulas = useMemo(
     () => (lectureScopeId ? courseData.formulas.filter((f) => f.lectureId === lectureScopeId) : courseData.formulas),
@@ -146,6 +151,18 @@ export const PracticeEngine: React.FC<PracticeEngineProps> = ({
                 : lang === "ar" ? "دوائر" : "Circuit"}
             </button>
           ))}
+          {refCount > 0 && (
+            <>
+              <span style={{ opacity: 0.3 }}>|</span>
+              <button
+                type="button"
+                className={`btn-neu ${sourceFilter === "reference" ? "active" : ""}`}
+                onClick={() => setSourceFilter((s) => (s === "reference" ? "all" : "reference"))}
+              >
+                {lang === "ar" ? `أسئلة من المرجع (${refCount})` : `Reference Questions (${refCount})`}
+              </button>
+            </>
+          )}
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <button type="button" className="btn-neu" onClick={() => { setSeed((s) => s + 1); setSelections({}); }}>
@@ -174,6 +191,11 @@ export const PracticeEngine: React.FC<PracticeEngineProps> = ({
                   <span className={`badge ${q.difficulty === "easy" ? "badge-green" : q.difficulty === "medium" ? "badge-amber" : "badge-red"}`}>
                     {q.difficulty}
                   </span>
+                  {q.source === "reference" && (
+                    <span className="badge badge-amber">
+                      {q.referenceTag ? t(q.referenceTag, lang) : (lang === "ar" ? "أسئلة من المرجع" : "Reference Question")}
+                    </span>
+                  )}
                 </div>
                 <button
                   type="button"

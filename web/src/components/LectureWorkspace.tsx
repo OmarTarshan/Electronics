@@ -135,10 +135,12 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
   const [activeTab, setActiveTab] = useState<LectureTab>("explain");
   const [cramMode, setCramMode] = useState(false);
   const [selectedTermIdx, setSelectedTermIdx] = useState(0);
+  const [pdfDocMode, setPdfDocMode] = useState<"summary" | "original">("summary");
 
   useEffect(() => {
     setActiveTab("explain");
     setSelectedTermIdx(0);
+    setPdfDocMode("summary");
   }, [lecture.id]);
 
   const lectureQuestions = useMemo(
@@ -171,16 +173,20 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
 
   const activeTerm = interactiveTerms[selectedTermIdx] ?? interactiveTerms[0];
 
-  const cleanPdfFilename = `lecture-${String(lecture.number).padStart(2, "0")}.pdf`;
+  const padNum = String(lecture.number).padStart(2, "0");
+  const cleanPdfFilename = `lecture-${padNum}.pdf`;
   const pdfUrl = `${import.meta.env.BASE_URL}pdfs/${cleanPdfFilename}`;
-  const downloadFilename = `PHYS201-Lecture-${String(lecture.number).padStart(2, "0")}.pdf`;
+  const downloadFilename = `PHYS201-Lecture-${padNum}.pdf`;
+
+  const summaryUrl = `${import.meta.env.BASE_URL}summaries/summary-${padNum}.pdf`;
+  const summaryDownloadFilename = `PHYS201-Lecture-${padNum}-Summary.pdf`;
 
   const tabs: Array<{ id: LectureTab; label: { ar: string; en: string }; icon: React.ReactNode }> = [
     { id: "explain", label: { ar: "الشرح التفاعلي", en: "Interactive Guide" }, icon: <BookOpen size={15} /> },
     { id: "revision", label: { ar: "مراجعة سريعة", en: "Quick Revision" }, icon: <Zap size={15} /> },
     { id: "practice", label: { ar: `تدريب (${lectureQuestions.length})`, en: `Practice (${lectureQuestions.length})` }, icon: <HelpCircle size={15} /> },
     { id: "exam", label: { ar: "اختبار المحاضرة", en: "Lecture Exam" }, icon: <ClipboardCheck size={15} /> },
-    { id: "pdf", label: { ar: "ملف PDF الأصلي", en: "Original PDF" }, icon: <FileText size={15} /> }
+    { id: "pdf", label: { ar: "الملخص و PDF", en: "Summary & PDF" }, icon: <FileText size={15} /> }
   ];
 
   return (
@@ -446,14 +452,43 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
             <SolvedNumericalCard key={num.id} item={num} accentColor={accentColor} lang={lang} />
           ))}
 
-          {/* Dedicated Original Lecture PDF Card (Unified Single Toolbar — Zero Duplicate Buttons) */}
-          <PdfCanvasViewer
-            url={pdfUrl}
-            downloadName={downloadFilename}
-            accentColor={accentColor}
-            defaultOpen={false}
-            lang={lang}
-          />
+          {/* Lecture Summary PDF + Original Lecture PDF Quick Cards */}
+          <div className="neu-card" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <FileText size={18} color={accentColor} />
+                <strong style={{ fontSize: "0.98rem" }}>
+                  {lang === "ar" ? "ملخص المحاضرة (PDF) والملف الأصلي" : "Lecture Summary PDF & Original Slides"}
+                </strong>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                <button
+                  type="button"
+                  className={pdfDocMode === "summary" ? "btn-primary" : "btn-outline"}
+                  style={pdfDocMode === "summary" ? { background: accentColor } : undefined}
+                  onClick={() => setPdfDocMode("summary")}
+                >
+                  {lang === "ar" ? "ملخص المحاضرة (PDF)" : "Study Summary PDF"}
+                </button>
+                <button
+                  type="button"
+                  className={pdfDocMode === "original" ? "btn-primary" : "btn-outline"}
+                  style={pdfDocMode === "original" ? { background: accentColor } : undefined}
+                  onClick={() => setPdfDocMode("original")}
+                >
+                  {lang === "ar" ? "ملف المحاضرة الأصلي (PDF)" : "Original Lecture PDF"}
+                </button>
+              </div>
+            </div>
+            <PdfCanvasViewer
+              key={`${lecture.id}-inline-${pdfDocMode}`}
+              url={pdfDocMode === "summary" ? summaryUrl : pdfUrl}
+              downloadName={pdfDocMode === "summary" ? summaryDownloadFilename : downloadFilename}
+              accentColor={accentColor}
+              defaultOpen={false}
+              lang={lang}
+            />
+          </div>
         </div>
       )}
 
@@ -594,15 +629,49 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
         />
       )}
 
-      {/* TAB 5: ORIGINAL LECTURE PDF (Unified Single Toolbar, Open by Default) */}
+      {/* TAB 5: SUMMARY PDF & ORIGINAL LECTURE PDF */}
       {activeTab === "pdf" && (
-        <PdfCanvasViewer
-          url={pdfUrl}
-          downloadName={downloadFilename}
-          accentColor={accentColor}
-          defaultOpen={true}
-          lang={lang}
-        />
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <div className="neu-card" style={{ padding: 14, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              <button
+                type="button"
+                className={pdfDocMode === "summary" ? "btn-primary" : "btn-outline"}
+                style={pdfDocMode === "summary" ? { background: accentColor } : undefined}
+                onClick={() => setPdfDocMode("summary")}
+              >
+                <FileText size={15} />
+                {lang === "ar" ? "ملخص المحاضرة (PDF)" : "Lecture Summary PDF"}
+              </button>
+              <button
+                type="button"
+                className={pdfDocMode === "original" ? "btn-primary" : "btn-outline"}
+                style={pdfDocMode === "original" ? { background: accentColor } : undefined}
+                onClick={() => setPdfDocMode("original")}
+              >
+                <FileText size={15} />
+                {lang === "ar" ? "ملف المحاضرة الأصلي (PDF)" : "Original Lecture PDF"}
+              </button>
+            </div>
+            <a
+              href={pdfDocMode === "summary" ? summaryUrl : pdfUrl}
+              download={pdfDocMode === "summary" ? summaryDownloadFilename : downloadFilename}
+              className="btn-outline"
+              style={{ textDecoration: "none" }}
+            >
+              {lang === "ar" ? "تحميل PDF مباشرة ↓" : "Download PDF ↓"}
+            </a>
+          </div>
+
+          <PdfCanvasViewer
+            key={`${lecture.id}-tab-${pdfDocMode}`}
+            url={pdfDocMode === "summary" ? summaryUrl : pdfUrl}
+            downloadName={pdfDocMode === "summary" ? summaryDownloadFilename : downloadFilename}
+            accentColor={accentColor}
+            defaultOpen={true}
+            lang={lang}
+          />
+        </div>
       )}
     </div>
   );
