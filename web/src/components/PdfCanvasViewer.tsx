@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import * as pdfjsLib from "pdfjs-dist";
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist/types/src/display/api";
 import type { Lang } from "../types";
 import {
@@ -17,16 +16,27 @@ import {
   ZoomOut
 } from "lucide-react";
 
+type PdfJsModule = typeof import("pdfjs-dist");
+let pdfjsPromise: Promise<PdfJsModule> | null = null;
 let sharedWorker: Worker | null = null;
-function ensurePdfWorker() {
-  if (typeof window === "undefined") return;
-  if (!sharedWorker) {
-    sharedWorker = new Worker(
-      new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url),
-      { type: "module" }
-    );
-    pdfjsLib.GlobalWorkerOptions.workerPort = sharedWorker;
+
+async function loadPdfJs(): Promise<PdfJsModule> {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import("pdfjs-dist");
   }
+  const pdfjsLib = await pdfjsPromise;
+  if (typeof window !== "undefined" && !sharedWorker) {
+    try {
+      sharedWorker = new Worker(
+        new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url),
+        { type: "module" }
+      );
+      pdfjsLib.GlobalWorkerOptions.workerPort = sharedWorker;
+    } catch {
+      // Fallback: let pdfjs-dist run without dedicated module worker on restricted WebViews
+    }
+  }
+  return pdfjsLib;
 }
 
 interface PdfPageSlotProps {
@@ -288,7 +298,7 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     let cancelled = false;
-    let activeTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
+    let activeTask: { promise: Promise<PDFDocumentProxy>; destroy: () => Promise<void> } | null = null;
     const controller = new AbortController();
 
     setLoadingDoc(true);
@@ -299,7 +309,8 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
 
     const loadPdf = async () => {
       try {
-        ensurePdfWorker();
+        const pdfjsLib = await loadPdfJs();
+        if (cancelled) return;
         const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const buf = await res.arrayBuffer();

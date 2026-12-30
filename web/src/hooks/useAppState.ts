@@ -38,7 +38,9 @@ export function usePreferences() {
     if (raw) {
       try {
         const parsed = JSON.parse(raw);
-        if (parsed.lang === "en" || parsed.lang === "ar") return parsed.lang;
+        if (parsed && typeof parsed === "object" && (parsed.lang === "en" || parsed.lang === "ar")) {
+          return parsed.lang;
+        }
       } catch {
         // fallback
       }
@@ -51,7 +53,9 @@ export function usePreferences() {
     if (raw) {
       try {
         const parsed = JSON.parse(raw);
-        if (parsed.theme === "dark" || parsed.theme === "light") return parsed.theme;
+        if (parsed && typeof parsed === "object" && (parsed.theme === "dark" || parsed.theme === "light")) {
+          return parsed.theme;
+        }
       } catch {
         // fallback
       }
@@ -77,7 +81,8 @@ export function useStudentProgress() {
     const raw = safeGet(PROGRESS_KEY);
     if (raw) {
       try {
-        const parsed = JSON.parse(raw) as Partial<StudentProgress>;
+        const parsed = JSON.parse(raw) as Partial<StudentProgress> | null;
+        if (!parsed || typeof parsed !== "object") return DEFAULT_PROGRESS;
         return {
           ...DEFAULT_PROGRESS,
           ...parsed,
