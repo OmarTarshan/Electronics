@@ -200,7 +200,7 @@ export const SavedBookmarksModal: React.FC<SavedBookmarksModalProps> = ({
                 {savedFlashcards.map((c) => (
                   <div key={c.id} className="neu-sm" style={{ padding: 12, display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
                     <div style={{ flex: 1 }}>
-                      <span className="badge badge-blue mono" style={{ marginBottom: 4 }}>{c.lectureId} • {c.id}</span>
+                      <span className="badge badge-blue mono" style={{ marginBottom: 4 }}>{c.lectureId}</span>
                       <div style={{ fontWeight: 800, marginBottom: 4 }}>
                         <BiDiText text={t(c.front, lang)} lang={lang} />
                       </div>

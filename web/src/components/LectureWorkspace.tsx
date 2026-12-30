@@ -152,22 +152,29 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
     [lecture.id]
   );
 
-  // Build interactive clickable Terms / Laws / Gates pills for this lecture (like reference Properties/Events box)
+  // Build interactive clickable Terms / Laws / Gates pills for this lecture (human-readable titles, never raw IDs)
   const interactiveTerms = useMemo(() => {
     const defItems = lecture.revision.definitions.map((d) => ({
       label: d.term,
+      isLtrLabel: true,
       kind: lang === "ar" ? "مصطلح" : "Term",
       body: lang === "ar" ? d.ar : d.en,
       latex: undefined as string | undefined,
       example: undefined as string | undefined
     }));
-    const formulaItems = lectureFormulas.map((f) => ({
-      label: f.id,
-      kind: lang === "ar" ? "قانون" : "Law",
-      body: `${t(f.name, lang)} — ${t(f.variables, lang)}`,
-      latex: f.latex,
-      example: t(f.example, lang)
-    }));
+    const formulaItems = lectureFormulas.map((f) => {
+      const fullName = t(f.name, lang);
+      // Use a concise human-readable title derived from the formula name
+      const shortLabel = fullName.length > 34 ? fullName.slice(0, 32).trim() + "…" : fullName;
+      return {
+        label: shortLabel,
+        isLtrLabel: lang === "en",
+        kind: lang === "ar" ? "قانون" : "Law",
+        body: `${fullName} — ${t(f.variables, lang)}`,
+        latex: f.latex,
+        example: t(f.example, lang)
+      };
+    });
     return [...defItems, ...formulaItems];
   }, [lecture.revision.definitions, lectureFormulas, lang]);
 
@@ -248,7 +255,7 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
       {/* TAB 1: STRUCTURED STUDY CARDS, INTERACTIVE TERMS, MINI-LAB, 6-STEP NUMERICALS & PDF */}
       {activeTab === "explain" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          {/* Interactive Clickable Terms / Laws / Gates Box (Reference Properties/Events Box!) */}
+          {/* Interactive Clickable Terms / Laws / Gates Box */}
           {interactiveTerms.length > 0 && (
             <div className="interactive-terms-box">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
@@ -257,9 +264,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
                     ? "⚡ اضغط على أي مصطلح أو قانون لمعرفة شرحه الفوري:"
                     : "⚡ Click any Term, Gate, or Law pill to see its explanation:"}
                 </strong>
-                <span className="badge mono" style={{ background: accentSoft, color: "var(--text)" }}>
-                  {interactiveTerms.length} {lang === "ar" ? "عناصر تفاعلية" : "Interactive Items"}
-                </span>
               </div>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -273,7 +277,7 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
                       style={active ? { background: accentColor, color: "#ffffff" } : undefined}
                       onClick={() => setSelectedTermIdx(idx)}
                     >
-                      <bdi dir="ltr">{item.label}</bdi>
+                      {item.isLtrLabel ? <bdi dir="ltr">{item.label}</bdi> : <BiDiText text={item.label} lang={lang} />}
                     </button>
                   );
                 })}
@@ -293,8 +297,8 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
                       </div>
                     )}
                   </div>
-                  <span className="badge mono" style={{ background: accentSoft, color: "var(--text)", flexShrink: 0 }}>
-                    <bdi dir="ltr">{activeTerm.label}</bdi>
+                  <span className="badge" style={{ background: accentSoft, color: "var(--text)", flexShrink: 0 }}>
+                    {activeTerm.isLtrLabel ? <bdi dir="ltr" className="mono">{activeTerm.label}</bdi> : <BiDiText text={activeTerm.label} lang={lang} />}
                   </span>
                 </div>
               )}

@@ -61,17 +61,17 @@
             "en": "Analog vs. Digital Representation"
           },
           "body": {
-            "ar": "الكميات الفيزيائية في الطبيعة مثل الحرارة والضغط والسرعة هي كميات تناظرية (Analog) تتغير بشكل متصل عبر مدى لا نهائي من القيم. أما الأنظمة الرقمية (Digital) فتمثل القيم في خطوات متقطعة (Discrete) غالباً بالنظام الثنائي (0 و 1)، مما يمنحها مناعة عالية ضد الضوضاء (Noise Immunity)، ودقة أعلى، وسهولة التخزين والتصنيع داخل الدوائر المتكاملة (ICs). للربط بين العالمين نستخدم محول ADC عند الدخل ومحول DAC عند الخرج.",
-            "en": "Real-world physical quantities (temperature, pressure, force, flowrate) are Analog — varying continuously over an infinite range. Digital systems represent values in discrete steps using binary (0 and 1), offering higher noise immunity, programmability, accuracy, easy storage, and compact IC fabrication. An ADC digitizes analog inputs, while a DAC converts digital outputs back to analog."
+            "ar": "في العالم الحقيقي معظم الكميات الفيزيائية (مثل درجة الحرارة، الضغط، القوة، الموضع، سرعة الرياح، ومعدل التدفق) هي كميات تناظرية (Analog) تأخذ مدىً متصلاً لا نهائياً من القيم بين حدّين (مثلاً 64.958°C). أما التمثيل الرقمي (Digital) فيعبّر عن الكمية بخطوات متقطعة (Discrete Steps) غالباً بالنظام الثنائي (0 و 1). ولربط العالم التناظري بالحاسوب الرقمي نستخدم محوّل تناظري-رقمي (ADC) عند الدخل لتحويل الإشارة المستمرة إلى بتّات، ومحوّل رقمي-تناظري (DAC) عند الخرج (مثل مشغّل أقراص CD) لإعادتها إشارة تناظرية.",
+            "en": "Most real-world physical quantities (temperature, pressure, force, position, wind speed, flowrate) are Analog—varying continuously across infinite values between two limits (e.g., 64.958°C). Digital representation expresses quantities in discrete steps, usually in binary (0 and 1). To interface the analog world with digital hardware, an Analog-to-Digital Converter (ADC) digitizes inputs, while a Digital-to-Analog Converter (DAC) reconstructs analog outputs (such as a CD player driving speakers)."
           },
           "keyPoints": [
             {
-              "ar": "الضوضاء الكهروستاتيكية تشوه الإشارة التناظرية بسهولة بينما يتجاهلها النظام الرقمي ضمن الحدود المسموحة.",
-              "en": "Electrostatic noise easily corrupts analog waveforms, whereas digital signals resist small noise."
+              "ar": "مميزات التقنيات الرقمية السبع: سهولة التصميم، دقة أعلى، القابلية للبرمجة (Programmability)، مناعة عالية ضد الضوضاء الكهروستاتيكية (Noise Immunity)، سهولة تخزين البيانات، سهولة التصنيع في دوائر متكاملة (ICs)، وتنفيذ وظائف أعقد في حجم أصغر.",
+              "en": "Seven advantages of digital techniques: easier design, higher accuracy, programmability, superior electrostatic noise immunity, easier data storage, ease of IC fabrication, and more complex functions in a smaller size."
             },
             {
-              "ar": "مثال ADC/DAC: مشغل الأقراص المدمجة (CD Player) يقرأ بيانات رقمية ويحولها لصوت تناظري عبر DAC.",
-              "en": "ADC/DAC example: A music CD player reads digital data and uses a DAC to produce analog sound."
+              "ar": "لماذا تعتمد الحواسيب على النظام الثنائي؟ لأن خلايا الذاكرة والترانزستورات ثنائية الاستقرار (Bistable: ON/OFF)، فاستخدام رمزين فقط (0 و 1) يبسّط الدوائر ويوفّر المساحة والطاقة والتكلفة.",
+              "en": "Why computers use binary: memory cells and transistors are bistable (ON/OFF). Using only two symbols (0 and 1) keeps circuitry simple, saving space, energy, and cost."
             }
           ],
           "diagramId": "analog-vs-digital"
@@ -83,8 +83,8 @@
             "en": "Positional Notation & The Four Number Systems"
           },
           "body": {
-            "ar": "في أي نظام عد ذي أساس (Base / Radix) يساوي b، تُحسب قيمة العدد بضرب كل خانة في وزنها الموضعي (Positional Weight). الخانات يسار الفاصلة تأخذ قوى موجبة للأساس، والخانات يمين الفاصلة تأخذ قوى سالبة. أقصى خانة يساراً تُسمى MSD (أو MSB في الثنائي) وأقصى خانة يميناً تُسمى LSD (أو LSB). تستخدم الحواسيب النظام الثنائي (Binary) لأن الترانزستورات وخلايا الذاكرة ثنائية الاستقرار (Bistable: ON/OFF).",
-            "en": "In any base-b system, a number equals the sum of each digit multiplied by its positional weight: powers b^0, b^1, b^2… to the left of the point, and b^-1, b^-2… to the right. The leftmost digit is the MSD (MSB in binary) and the rightmost is the LSD (LSB). Computers use Binary because transistors and memory cells are bistable (ON/OFF)."
+            "ar": "النظام العددي (Number System) طريقة متسقة لكتابة الأعداد بمجموعة ثابتة من الرموز، وتتحدد قيمة أي خانة بثلاثة عوامل: الرقم نفسه، وموضعه (Position)، وأساس النظام (Base / Radix b). الخانة أقصى اليسار هي الأكثر أهمية (MSD أو MSB في الثنائي) وأقصى اليمين هي الأقل أهمية (LSD أو LSB). مع n بت ثنائي نعدّ من 0 حتى 2^n - 1 (فأربع بتّات تعطي 16 حالة من 0 إلى 15). ويجب دائماً كتابة الأساس كدليل سفلي لأن (101)_2 = 5 بينما (101)_10 = مائة وواحد.",
+            "en": "A number system writes values using a fixed digit set where every digit's value depends on three things: the digit itself, its position, and the base (radix b). The leftmost digit is the Most Significant Digit (MSD / MSB) and the rightmost is the Least Significant Digit (LSD / LSB). With n binary bits we count from 0 to 2^n - 1 (4 bits give 16 combinations: 0–15). Always write the base as a subscript because (101)_2 = 5 whereas (101)_10 = 101."
           },
           "formulaLatex": "N = \\sum_{i=-m}^{n} d_i \\cdot b^i = d_n b^n + \\dots + d_1 b^1 + d_0 b^0 + d_{-1} b^{-1} + \\dots",
           "table": {
@@ -134,7 +134,17 @@
                 "(2AF)₁₆ = 687₁₀"
               ]
             ]
-          }
+          },
+          "keyPoints": [
+            {
+              "ar": "الثماني (Octal, base 8) يستخدم الأرقام 0–7 فقط (الرقمان 8 و 9 مستحيلان فيه)، وكل خانة ثمانية = 3 بتّات بالضبط.",
+              "en": "Octal (base 8) uses digits 0–7 only (8 and 9 never appear), and one octal digit equals exactly 3 bits."
+            },
+            {
+              "ar": "السداسي عشر (Hexadecimal, base 16) يستخدم 0–9 ثم A=10, B=11, C=12, D=13, E=14, F=15، وكل خانة = 4 بتّات، لذا يُفضَّل على الثماني في حواسيب 8 و 16 بت لأن 8 و 16 تقبل القسمة على 4 دون باقٍ.",
+              "en": "Hexadecimal (base 16) uses 0–9 and A=10..F=15, where one hex digit equals exactly 4 bits—preferred over octal in 8- and 16-bit computers because 8 and 16 divide evenly by 4."
+            }
+          ]
         },
         {
           "id": "l1-s3",
@@ -143,17 +153,21 @@
             "en": "Conversion Methods Between Bases"
           },
           "body": {
-            "ar": "للتحويل من أي نظام إلى Decimal نجمع حاصل ضرب كل خانة في وزنها. وللتحويل من Decimal إلى أي أساس b: نقسم الجزء الصحيح قسمة متكررة على b ونقرأ البواقي من الأسفل للأعلى (أول باقٍ هو LSB)، ونضرب الجزء الكسري تكراراً في b ونقرأ الأجزاء الصحيحة (Carries) من الأعلى للأسفل. أما التحويل بين Binary و Octal أو Hexadecimal فيتم مباشرة بالتجميع من الفاصلة الثنائية في مجموعات من 3 بتات (للثماني) أو 4 بتات (للسداسي عشر). وللتحويل بين Octal و Hex نمر عبر Binary كوسيط.",
-            "en": "Any base → Decimal: sum of (digit × positional weight). Decimal → base b: divide the integer part repeatedly by b (read remainders bottom-to-top, first remainder = LSB) and multiply the fractional part repeatedly by b (read integer carries top-to-bottom). Binary ↔ Octal groups bits in 3s from the binary point; Binary ↔ Hex groups bits in 4s. Octal ↔ Hex converts via Binary."
+            "ar": "للتحويل من أي أساس b إلى العشري نضرب كل خانة في وزن موضعها (b^k للصحيح و b^-k للكسر) ونجمع (اختصار الثنائي: اجمع أوزان الخانات التي تحتوي على 1 فقط). وللتحويل من العشري إلى أي أساس b: للجزء الصحيح نستخدم القسمة المتكررة على b (Successive Division) ونقرأ البواقي من أسفل لأعلى (أول باقٍ هو LSB وآخر باقٍ هو MSB) أو طريقة تفكيك مجموع قوى 2؛ وللجزء الكسري نضرب الكسر تكراراً في b ونأخذ الجزء الصحيح (Carry) من أعلى لأسفل مع التوقف عند الدقة المطلوبة لأن بعض الكسور العشرية لا تنتهي في الثنائي.",
+            "en": "To convert any base b to decimal, multiply each digit by its positional weight (b^k for integers, b^-k for fractions) and sum (binary shortcut: add weights under 1s only). To convert decimal to base b: for the integer part, use repeated division by b and read remainders bottom-to-top (first remainder = LSB, last = MSB), or decompose into powers of 2; for the fractional part, multiply the fraction repeatedly by b and read integer carries top-to-bottom, stopping at the desired precision since many decimal fractions never terminate in binary."
           },
           "keyPoints": [
             {
-              "ar": "بعدد n من البتات يمكن العد من 0 إلى 2ⁿ − 1 (مثلاً 4 بتات تعطي 16 احتمالاً من 0 إلى 15).",
-              "en": "With n bits you can count from 0 to 2^n - 1 (4 bits give 16 combinations: 0 to 15)."
+              "ar": "اختصارات التجميع من الفاصلة الثنائية للخارج: Binary ↔ Octal بتجميع كل 3 بتّات (8 = 2^3)، و Binary ↔ Hex بتجميع كل 4 بتّات (16 = 2^4) مع إكمال الأصفار يسار الصحيح ويمين الكسر.",
+              "en": "Grouping shortcuts outward from the binary point: Binary ↔ Octal groups 3 bits (8 = 2^3), and Binary ↔ Hex groups 4 bits (16 = 2^4), padding leading zeros on integers and trailing zeros on fractions."
             },
             {
-              "ar": "في النظام الثماني لا يظهر الرقمان 8 أو 9 أبداً، وفي السداسي عشر A=10 حتى F=15.",
-              "en": "Digits 8 and 9 never appear in Octal; in Hex, A=10, B=11, C=12, D=13, E=14, F=15."
+              "ar": "التحويل المباشر Octal ↔ Hex يتم بالمرور عبر Binary كوسيط: مثلاً 5A8_16 = 0101 1010 1000_2 = 010 110 101 000_2 = 2650_8.",
+              "en": "Octal ↔ Hex conversion routes through Binary as an intermediate step: e.g., 5A8_16 = 0101 1010 1000_2 = 010 110 101 000_2 = 2650_8."
+            },
+            {
+              "ar": "تصحيح خطأ مطبعي في الكتاب: في تحويل 57.4801_10 إلى ثنائي، الجزء الصحيح 57_10 = 111001_2 (6 بتّات: 32+16+8+1) وليس 1110001، والكسر 0.4801_10 ≈ 0.0111101_2.",
+              "en": "Textbook typo correction: in converting 57.4801_10 to binary, the integer part 57_10 = 111001_2 (32+16+8+1 = 57), NOT 1110001; the fraction 0.4801_10 ≈ 0.0111101_2."
             }
           ]
         },
@@ -164,10 +178,149 @@
             "en": "Binary Addition, 1's/2's Complements & Signed Subtraction"
           },
           "body": {
-            "ar": "في الجمع الثنائي: 0+0=0، 0+1=1، 1+0=1، 1+1=0 مع حمل 1 (Carry)، و 1+1+1=1 مع حمل 1. لتنفيذ الطرح بدائرة الجمع نفسها نستخدم المتممات: 1's Complement يعكس كل بت (0↔1)، و 2's Complement يضيف 1 إلى LSB في المتمم الأول. في صيغة True Magnitude (8-bit مثلاً)، يمثل MSB الإشارة (0 موجب، 1 سالب). لطرح A − B نجمع A مع 2's Complement للعدد B ونهمل الحمل الخارج من MSB؛ إذا كان بت الإشارة 0 فالنتيجة موجبة وجاهزة، وإذا كان 1 نأخذ 2's Complement للناتج ثم نثبت بت الإشارة على 1.",
-            "en": "Binary addition rules: 0+0=0, 0+1=1, 1+0=1, 1+1=10 (sum 0, carry 1), 1+1+1=11. Complements let one adder perform subtraction: 1's complement inverts every bit; 2's complement adds 1 to the LSB of the 1's complement. In true-magnitude format, the MSB is the sign bit (0 = +, 1 = -). For A - B, add A + (2's comp of B) and discard any carry out of the MSB: if sign bit = 0, result is positive; if sign bit = 1, take 2's complement of the result and set the sign bit to 1."
+            "ar": "في الجمع الثنائي: 0+0=0، 0+1=1، 1+0=1، 1+1=10 (مجموع 0 وحمل 1)، ومع حمل وارد 1+1+1=11 (مجموع 1 وحمل 1)، وتُجمع الأعداد الكسرية بنفس الطريقة مع محاذاة الفاصلة الثنائية. المتمم الأول (1's Complement) يعكس كل بت (0↔1)، والمتمم الثاني (2's Complement) = المتمم الأول + 1 عند خانة LSB (حتى في الأعداد الكسرية يُضاف 1 لآخر خانة يميناً وليس لخانة الآحاد!). ويُشترط تثبيت طول الكلمة (مثلاً 8 بت) وكتابة الأصفار اليسرى قبل أخذ المتمم.",
+            "en": "In binary addition: 0+0=0, 0+1=1, 1+0=1, 1+1=10 (sum 0, carry 1), and 1+1+1=11 (sum 1, carry 1); fractional binary numbers add identically with aligned binary points. The 1's complement inverts every bit, and the 2's complement adds 1 to the LSB of the 1's complement (even for fractional numbers, add 1 to the rightmost LSB, NOT the units place!). Always fix the bit width (e.g., 8 bits) with leading zeros before complementing."
           },
-          "formulaLatex": "A - B = A + (\\overline{B} + 1) \\quad \\text{(discard carry out of MSB)}"
+          "formulaLatex": "A - B = A + (\\overline{B} + 1) \\quad \\text{(discard carry out of MSB)}",
+          "keyPoints": [
+            {
+              "ar": "في صيغة المقدار الحقيقي بالإشارة (True Magnitude / Sign-Magnitude): البت MSB يمثّل الإشارة (0 موجب، 1 سالب)، مثل 00010011 = +19 و 10010011 = -19.",
+              "en": "In True Magnitude (Sign-Magnitude) format, the MSB is the sign bit (0 = positive, 1 = negative): e.g., 00010011 = +19 and 10010011 = -19."
+            },
+            {
+              "ar": "حالات الطرح بالمتمم الثاني (مع إهمال أي Carry خارج MSB): (1) A - B = A + 2's(B). إذا كان بت الإشارة للناتج = 0 فالناتج موجب وصحيح مباشرة؛ وإذا كان = 1 فالناتج سالب ونأخذ له المتمم الثاني ثم نضع بت الإشارة = 1 لقراءته بـ True Magnitude. (2) -A - B = 2's(A) + 2's(B). (3) -A - (-B) نعيد كتابتها B - A أولاً.",
+              "en": "2's Complement subtraction rules (discard carry out of MSB): (1) A - B = A + 2's(B). If result sign bit = 0, result is positive as-is; if sign bit = 1, result is negative—take 2's complement of the result and set MSB = 1 for true-magnitude reading. (2) -A - B = 2's(A) + 2's(B). (3) Rewrite -A - (-B) as B - A first."
+            },
+            {
+              "ar": "تصحيح خطأ مطبعي في الكتاب: ناتج 1101_2 - 1010_2 (أي 13 - 10) هو 0011_2 = 3 وليس 0010 كما ورد في قائمة إجابات الكتاب.",
+              "en": "Textbook typo correction: 1101_2 - 1010_2 (13 - 10) equals 0011_2 (= 3), NOT 0010 as printed in the textbook answer key."
+            }
+          ]
+        },
+        {
+          "id": "l1-s5",
+          "title": {
+            "ar": "الضرب والقسمة الثنائية وجدول التحويلات (0–15)",
+            "en": "Binary Multiplication, Division & 0–15 Reference Table"
+          },
+          "body": {
+            "ar": "يُنفَّذ الضرب الثنائي بالطريقة المطوّلة على المقادير (بعد فصل بتّات الإشارة): كل ناتج جزئي يكون إما صفراً (عند الضرب في 0) أو نسخة مُزاحة لليسار من المضروب (عند الضرب في 1)، ثم نجمع النواتج الجزئية (مثال: 101 × 11 = 101 + 1010 = 1111 أي 5×3=15). وتُنفَّذ القسمة الثنائية بنفس خطوات القسمة المطوّلة العشرية (1111 ÷ 101 = 11 أي 15÷5=3). ولتحديد إشارة ناتج الضرب أو القسمة نجمع بتّي الإشارة للمعاملين ونحتفظ بخانة LSB فقط (0 → موجب، 1 → سالب).",
+            "en": "Binary multiplication uses long multiplication on magnitudes (sign bits separated): each partial product is either 0 or a left-shifted copy of the multiplicand, then summed (e.g., 101 × 11 = 101 + 1010 = 1111, i.e., 5×3=15). Binary division mirrors decimal long division (1111 ÷ 101 = 11, i.e., 15÷5=3). For the sign of the result, add the two operand sign bits and keep only the LSB (0 → positive, 1 → negative)."
+          },
+          "table": {
+            "headers": {
+              "ar": [
+                "عشري (Dec)",
+                "ثنائي (4-bit)",
+                "ثماني (Oct)",
+                "سداسي عشر (Hex)"
+              ],
+              "en": [
+                "Decimal",
+                "Binary (4-bit)",
+                "Octal",
+                "Hex"
+              ]
+            },
+            "rows": [
+              [
+                "0",
+                "0000",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0001",
+                "1",
+                "1"
+              ],
+              [
+                "2",
+                "0010",
+                "2",
+                "2"
+              ],
+              [
+                "3",
+                "0011",
+                "3",
+                "3"
+              ],
+              [
+                "4",
+                "0100",
+                "4",
+                "4"
+              ],
+              [
+                "5",
+                "0101",
+                "5",
+                "5"
+              ],
+              [
+                "6",
+                "0110",
+                "6",
+                "6"
+              ],
+              [
+                "7",
+                "0111",
+                "7",
+                "7"
+              ],
+              [
+                "8",
+                "1000",
+                "10",
+                "8"
+              ],
+              [
+                "9",
+                "1001",
+                "11",
+                "9"
+              ],
+              [
+                "10",
+                "1010",
+                "12",
+                "A"
+              ],
+              [
+                "11",
+                "1011",
+                "13",
+                "B"
+              ],
+              [
+                "12",
+                "1100",
+                "14",
+                "C"
+              ],
+              [
+                "13",
+                "1101",
+                "15",
+                "D"
+              ],
+              [
+                "14",
+                "1110",
+                "16",
+                "E"
+              ],
+              [
+                "15",
+                "1111",
+                "17",
+                "F"
+              ]
+            ]
+          }
         }
       ],
       "callouts": [
@@ -401,6 +554,11 @@
             "term": "True Magnitude Format",
             "ar": "تمثيل للأعداد ذات الإشارة حيث يحدد MSB الإشارة (0 موجب، 1 سالب) وتمثل بقية البتات المقدار.",
             "en": "Signed representation where the MSB is the sign (0 = +, 1 = -) and remaining bits give the magnitude."
+          },
+          {
+            "term": "ADC / DAC",
+            "ar": "محوّل تناظري-رقمي (ADC) يرقمن الإشارة عند الدخل، ومحوّل رقمي-تناظري (DAC) يعيدها تناظرية عند الخرج.",
+            "en": "Analog-to-Digital Converter (ADC) digitizes analog inputs; Digital-to-Analog Converter (DAC) reconstructs analog outputs."
           }
         ],
         "commonMistakes": [
@@ -525,10 +683,24 @@
             "en": "Combinational vs. Sequential Logic Circuits"
           },
           "body": {
-            "ar": "تنقسم الدوائر الرقمية إلى عائلتين رئيستين: الدوائر التوافقية (Combinational) لا تحتوي على ذاكرة، ويعتمد خرجها على المداخل الحالية فقط ويتغير فوراً عند تغيرها (مثل البوابات، Half/Full Adder، Multiplexer). أما الدوائر التتابعية (Sequential) فتحتوي على عناصر ذاكرة (Flip-Flops) ومسار تغذية راجعة (Feedback)، فيعتمد خرجها على المداخل الحالية والتاريخ السابق معاً (مثل Flip-Flops، Counters، Shift Registers، Latches). اختبار سريع: إذا أمكن التنبؤ بالخرج من المداخل الحالية فقط فهي Combinational.",
-            "en": "Digital circuits split into two families: Combinational circuits have NO memory — outputs depend strictly on present inputs and change immediately (e.g., gates, half/full adders, multiplexers). Sequential circuits contain memory elements (flip-flops) with a feedback path — outputs depend on both present inputs and past history (e.g., latches, flip-flops, counters, shift registers). Synchronous sequential circuits update only on clock instants."
+            "ar": "الدوائر المنطقية (Logic Circuits) تعالج إشارات رقمية (0 و 1) لتعطي مخارج رقمية، وبما أن مجموعة بتّات تمثّل عدداً ثنائياً فبإمكانها الجمع والمقارنة والعدّ والتخزين. تنقسم الدوائر الرقمية إلى عائلتين رئيسيتين: الدوائر التوافقية (Combinational) التي تتكون من بوابات منطقية فقط ويعتمد خرجها على المداخل الحالية فقط ويتغير فوراً عند تغيرها وتُوصف بالكامل بجدول حقيقة (Truth Table)؛ والدوائر التتابعية (Sequential / Synchronous) التي تحتوي بوابات + عناصر ذاكرة (Flip-Flops) وتغذية راجعة (Feedback) فيعتمد خرجها على المداخل الحالية والسابقة معاً وتُوصف بجدول حالة (State Table)، ويتغير خرج التتابعية المتزامنة فقط عند نبضات الساعة (Clock).",
+            "en": "Logic circuits process digital inputs (0 and 1) to produce digital outputs; because bit groups represent binary numbers, they can add, compare, count, and store data. Digital circuits fall into two families: Combinational circuits (gates only, no memory—output depends strictly on present inputs, changes immediately, fully described by a Truth Table) and Sequential/Synchronous circuits (gates + memory elements/flip-flops with feedback—output depends on present and past inputs, described by a State Table, updating on clock pulses in synchronous designs)."
           },
-          "diagramId": "comb-vs-seq"
+          "diagramId": "comb-vs-seq",
+          "keyPoints": [
+            {
+              "ar": "أمثلة التوافقية (Combinational): البوابات البسيطة، الدوائر متعددة البوابات، الجامع النصفي والكامل (Half/Full Adders)، والناخب (Multiplexer).",
+              "en": "Combinational examples: simple gates, multi-gate networks, Half/Full Adders, and Multiplexers."
+            },
+            {
+              "ar": "أمثلة التتابعية (Sequential): دوائر Monostable و Bistable و Astable، الماسكات والقلابات (Latches & Flip-Flops)، العدّادات (Counters)، ومسجلات الإزاحة (Shift Registers).",
+              "en": "Sequential examples: monostable/bistable/astable circuits, latches, flip-flops, counters, and shift registers."
+            },
+            {
+              "ar": "الاختبار السريع: إذا أمكنك التنبؤ بالخرج بمجرد النظر إلى المداخل الآن فهي Combinational؛ أما إذا احتجت معرفة تاريخ الدائرة فهي Sequential.",
+              "en": "Quick test: if you can predict the output solely from current inputs, it is combinational; if you need its history, it is sequential."
+            }
+          ]
         },
         {
           "id": "l2-s2",
@@ -537,8 +709,8 @@
             "en": "Logic Voltage Levels & Undefined Region"
           },
           "body": {
-            "ar": "في الدوائر العملية يُمثَّل Logic 1 بجهد عالٍ و Logic 0 بجهد منخفض، وبينهما منطقة غير معرّفة (Undefined) يجب تجنبها لأن البوابة قد تقرأها 0 أو 1 عشوائياً. في دوائر 5V النموذجية: أقل من 2V يُقرأ Logic 0، وأعلى من 3V يُقرأ Logic 1، وما بين 2V و 3V غير معرّف. وفي دائرة تعمل ببطارية 9V: أقل من 3V هو Logic 0، وأعلى من 6V هو Logic 1، وما بين 3V و 6V غير معرّف.",
-            "en": "In physical circuits, Logic 1 is a high voltage and Logic 0 is a low voltage, separated by an Undefined band that designers must avoid. For a typical 5V gate: < 2V is Logic 0, > 3V is Logic 1, and 2V–3V is Undefined. For a 9V battery circuit: < 3V is Logic 0, > 6V is Logic 1, and 3V–6V is Undefined."
+            "ar": "الإشارة الرقمية لها حالتان فقط: ON = Logic 1 (جهد مرتفع) و OFF = Logic 0 (جهد منخفض)، بينما الإشارة التناظرية تأخذ أي قيمة متصلة ضمن مدى (مثل 0 إلى 9V أو -15V إلى +15V كخرج الميكروفون أو حساس الحرارة). قيم الجهد المنطقي ليست ثابتة مطلقاً بل تتبع جهد التغذية ونوع الدائرة: في دائرة 5V يكون أقل من 2V هو Logic 0، وأعلى من 3V هو Logic 1، وما بين 2V و 3V منطقة غير معرّفة (Undefined Region). أما في دائرة ببطارية 9V فيكون أقل من 3V هو Logic 0، وأعلى من 6V هو Logic 1، وما بين 3V و 6V غير معرّف. ويجب إبقاء الإشارات بعيداً عن المنطقة غير المعرّفة لضمان قراءة سليمة.",
+            "en": "A digital signal has only two states—ON (Logic 1, HIGH) and OFF (Logic 0, LOW)—whereas an analog signal varies continuously over a range (e.g., 0 to 9V or -15V to +15V, like a microphone or temperature sensor). Logic voltage bands depend on supply and circuit family: for a typical 5V gate, <2V is Logic 0, >3V is Logic 1, and 2–3V is Undefined; for a 9V battery circuit, <3V is Logic 0, >6V is Logic 1, and 3–6V is Undefined. Designers keep signals well outside the undefined band."
           },
           "table": {
             "headers": {
@@ -569,7 +741,13 @@
                 "> 6.0 V"
               ]
             ]
-          }
+          },
+          "keyPoints": [
+            {
+              "ar": "مقارنة سريعة: التناظرية (أي قيمة في مدى، مثال الميكروفون، الضوضاء تغيّر قيمتها، تُعالج بالمضخمات والمرشحات) مقابل الرقمية (مستويان 0 و 1، مثال زر الضغط، الضوضاء الصغيرة تُهمَل، تُعالج بالبوابات المنطقية).",
+              "en": "Analog vs. Digital: Analog (continuous range, microphone, noise alters value, processed by amplifiers/filters) vs. Digital (2 levels 0/1, push-button, small noise ignored, processed by logic gates)."
+            }
+          ]
         },
         {
           "id": "l2-s3",
@@ -578,8 +756,8 @@
             "en": "Testing a Gate & Transfer Characteristic"
           },
           "body": {
-            "ar": "لمعرفة نقطة التحول الدقيقة لأي بوابة، نصل مقاومة متغيرة (Potentiometer) كمقسم جهد لتوليد دخل متغير Vin من 0V إلى 5V، ونقيس Vin و Vout بفولتميترين. رسم Vout مقابل Vin يُسمى منحنى النقل (Transfer Characteristic). في بوابة NOT (Inverter)، يكون الخرج عالياً عند دخل منخفض، ثم يهبط بسرعة في منطقة الانتقال (Transition Region) ويصبح منخفضاً عند دخل عالٍ.",
-            "en": "To measure a gate's exact switching threshold, a potentiometer across the supply provides a variable Vin (0V to 5V) while two voltmeters measure Vin and Vout. Plotting Vout vs. Vin yields the Transfer Characteristic. For a 5V NOT gate, Vout stays high for low Vin, drops sharply across the transition (undefined) region, and stays low for high Vin."
+            "ar": "لتحديد نقطة الانتقال الدقيقة لأي بوابة منطقية عملياً نستخدم دائرة الاختبار: مقاومة متغيرة (Potentiometer) متصلة عبر جهد التغذية تعمل كمجزّئ جهد (V_in = نسبة المسار × V_CC)، وفولتميتر أول لقياس V_in، وفولتميتر ثانٍ لقياس V_out. نغيّر V_in ببطء من 0V إلى 5V ونسجّل V_out ثم نرسم العلاقة بينهما فنحصل على منحنى الخصائص الانتقالية (Transfer Characteristic). في بوابة NOT بجهد 5V: الدخل المنخفض يعطي خرجاً مرتفعاً، والدخل المرتفع يعطي خرجاً منخفضاً، وفي المنطقة الرمادية الوسطى (Transition Region) يهبط الخرج بحدة ويكون الخرج غير مؤكد.",
+            "en": "To measure a gate's exact switching threshold, connect a potentiometer across the supply as a potential divider (V_in = track fraction × V_CC) with two voltmeters measuring V_in and V_out. Slowly sweep V_in from 0V to 5V, record V_out, and plot V_out vs. V_in to obtain the Transfer Characteristic. For a 5V NOT gate, low V_in gives high V_out, high V_in gives low V_out, and across the central gray transition region V_out drops steeply with an uncertain logic state."
           },
           "diagramId": "transfer-char"
         },
@@ -590,11 +768,21 @@
             "en": "Floating Inputs, Pull-Up/Pull-Down Resistors & Timing Diagrams"
           },
           "body": {
-            "ar": "ترك طرف دخل غير متصل بأي شيء يُسمى دخلاً عائماً (Floating Input)؛ يلتقط الضوضاء الكهربائية ويسبب تذبذباً عشوائياً في الخرج. القاعدة الذهبية: يجب ربط كل دخل دائماً عبر مقاومة Pull-down (بين الدخل و 0V، تعطي 0 في الوضع الحر و 1 عند الضغط) أو Pull-up (بين التغذية والدخل، تعطي 1 في الوضع الحر و 0 عند الضغط). القيمة القياسية هي 10 kΩ (المدى 1 kΩ – 100 kΩ): تمنع القصر (Short Circuit) عند الضغط دون أن تكون كبيرة جداً فتسقط الجهد بسبب تيار الدخل. أما المخطط الزمني (Timing Diagram) فيعرض تغير المستويات المنطقية مع الزمن كما يظهر على راسم الإشارة (Oscilloscope).",
-            "en": "An unconnected switch wire leaves a Floating Input that picks up electrical noise and causes erratic outputs. Always tie inputs using a Pull-down resistor (input to 0V: idle = 0, pressed = 1) or Pull-up resistor (VCC to input: idle = 1, pressed = 0). Nominally R = 10 kΩ (1 kΩ – 100 kΩ): it prevents a short circuit when pressed while remaining small enough that input leakage current does not cause an excessive voltage drop (Vin = VCC − I·R). Timing Diagrams plot digital HIGH/LOW voltage waveforms versus time."
+            "ar": "القاعدة الذهبية: لا تترك أي مدخل لبوابة منطقية عائماً (Floating Input / غير متصل بشيء) عند استخدام المفاتيح اليدوية، لأن المدخل العائم يلتقط الضوضاء الكهربائية ويعطي خرجاً عشوائياً متذبذباً. لذلك نستخدم مقاومة سحب لأسفل (Pull-Down بين المدخل و 0V: المفتاح مفتوح → 0، مضغوط → 1) أو سحب لأعلى (Pull-Up بين +V والمدخل: المفتاح مفتوح → 1، مضغوط → 0). وتمنع المقاومة حدوث قصر دائرة (Short Circuit) عند ضغط المفتاح وتعمل مع المفتاح كمجزّئ جهد (Potential Divider). القيمة الاسمية 10 kΩ (المدى 1 kΩ – 100 kΩ): لو كانت صغيرة جداً (1 kΩ) تهدر تياراً وقدرة عالية (I = V/R، P = V²/R)، ولو كانت كبيرة جداً (100 kΩ مع تيار دخل 40 μA) تسبب هبوط جهد كبير V_R = I·R فيسقط V_in = 5 - 4 = 1V ويُقرأ خطأً كـ Logic 0!",
+            "en": "Golden rule: never leave a logic input Floating (unconnected) when using manual switches—it picks up electrical noise and causes erratic, flickering outputs. Use a Pull-Down resistor (input to 0V: open → 0, pressed → 1) or Pull-Up resistor (+V to input: open → 1, pressed → 0). The resistor acts with the switch as a potential divider and prevents a direct short circuit when pressed. Typical value is 10 kΩ (range 1–100 kΩ): too small (1 kΩ) wastes current and power (I = V/R, P = V²/R); too large (100 kΩ with 40 μA input current) drops V_R = I·R = 4V, dragging V_in down to 1.0V (faulty Logic 0!)."
           },
           "formulaLatex": "I = \\frac{V_{CC}}{R}, \\quad P = \\frac{V_{CC}^2}{R}, \\quad V_{\\text{in}} = V_{CC} - I_{\\text{in}} R",
-          "diagramId": "pullup-pulldown"
+          "diagramId": "pullup-pulldown",
+          "keyPoints": [
+            {
+              "ar": "المخطط الزمني (Timing Diagram): رسم للجهد (المحور الرأسي) مقابل الزمن (المحور الأفقي) يُعرض على راسم الإشارة (Dual-Trace Oscilloscope) أو محلل المنطق (Logic Analyzer) لتتبع تغير خرج البوابات (مثل AND و OR ثنائية وثلاثية المداخل) مع تغير المداخل زمنياً.",
+              "en": "Timing Diagram: plots voltage (y-axis) vs. time (x-axis), viewed on a dual-trace oscilloscope or logic analyzer to trace gate output waveforms (e.g., 2- and 3-input AND/OR) as inputs change over time."
+            },
+            {
+              "ar": "عند إرسال تسلسل بتّات زمنياً (مثل 1010) قد يُرسل LSB أولاً أو MSB أولاً بشرط اتفاق المرسِل والمستقبِل، ويمكن تحويل عيّنات جهد متتالية إلى عدد ثنائي ثم عشري وسداسي عشر باستخدام عتبات الجهد (مثلاً <2V=0 و >3V=1).",
+              "en": "Serial bit streams (e.g., 1010) may transmit LSB-first or MSB-first as long as both ends agree. Sequential voltage samples convert directly into binary, decimal, and hex using the gate thresholds (<2V=0, >3V=1)."
+            }
+          ]
         }
       ],
       "callouts": [
@@ -934,8 +1122,8 @@
             "en": "Basic Gates & Truth Tables (2^n Rows)"
           },
           "body": {
-            "ar": "البوابة المنطقية دائرة إلكترونية لها دخل واحد أو أكثر وخرج واحد فقط. لأي دائرة لها n من المداخل يوجد 2ⁿ صف في جدول الحقيقة (مثلاً 3 مداخل ← 8 صفوف، 5 مداخل ← 32 صفاً). العمليات الأساسية الثلاث هي: AND (الضرب المنطقي، الخرج 1 فقط عندما تكون كل المداخل 1 — مثل مفاتيح على التوالي)، OR (الجمع المنطقي، الخرج 0 فقط عندما تكون كل المداخل 0 — مثل مفاتيح على التوازي)، و NOT (العاكس/المتمم، يعكس الدخل). أما Buffer فخرجه يساوي دخله ويستخدم لتقوية الإشارة أو العزل (يكافئ عاكسي NOT متتاليين).",
-            "en": "A logic gate has one or more inputs and one output. An n-input truth table has 2^n rows. The three basic operations are AND (logical multiplication, 1 only when all inputs are 1 — switches in series), OR (logical addition, 0 only when all inputs are 0 — switches in parallel), and NOT (inverter/complement). A Buffer (X = A) strengthens or isolates a signal and equals two NOT gates in series."
+            "ar": "البوابة المنطقية دائرة إلكترونية (تُبنى من الترانزستورات مثل عائلة TTL) لها مدخل واحد أو أكثر ومخرج واحد فقط. جدول الحقيقة (Truth Table) يضم 2^n صفاً لكل n مدخل (2→4، 3→8، 4→16، 8→256 صفاً) وتُملأ أعمدة المداخل بالعدّ الثنائي من 0 إلى 2^n - 1. البوابات الخمس الأساسية هي AND (ضرب منطقي، 1 فقط إذا كانت كل المداخل 1، وتكافئ مفاتيح على التوالي)، OR (جمع منطقي، 0 فقط إذا كانت كل المداخل 0، وتكافئ مفاتيح على التوازي، وانتبه 1+1=1)، NOT/Inverter (عاكس يقلب الحالة والدائرة الصغيرة Bubble تعني عكس)، NAND (عكس AND: صفر فقط إذا كانت كل المداخل 1، أشهر IC لها 7400 TTL و 4011 CMOS)، و NOR (عكس OR: واحد فقط إذا كانت كل المداخل 0، أشهر IC لها 7402 TTL و 4001 CMOS).",
+            "en": "A logic gate is an electronic circuit (built from transistors, e.g., TTL) with one or more inputs and a single output. A truth table has 2^n rows for n inputs (2→4, 3→8, 4→16, 8→256), filled in binary counting order 0 to 2^n - 1. The five basic gates are AND (logical multiplication, 1 only when all inputs are 1, series-switch analogy), OR (logical addition, 0 only when all inputs are 0, parallel-switch analogy, 1+1=1), NOT/Inverter (complements input, bubble = inversion), NAND (inverted AND, 0 only when all inputs are 1; ICs 7400 TTL / 4011 CMOS), and NOR (inverted OR, 1 only when all inputs are 0; ICs 7402 TTL / 4001 CMOS)."
           },
           "formulaLatex": "\\text{Rows} = 2^n, \\quad \\text{AND: } A\\cdot B, \\quad \\text{OR: } A+B, \\quad \\text{NOT: } \\overline{A}",
           "table": {
@@ -1004,7 +1192,17 @@
               ]
             ]
           },
-          "diagramId": "all-gates"
+          "diagramId": "all-gates",
+          "keyPoints": [
+            {
+              "ar": "البوابة العازلة (Buffer / BUF): خرجها يساوي دخلها X = A وتُستخدم لتقوية الإشارة (Drive) أو عزل أجزاء الدائرة، وعاكسان متتاليان NOT–NOT يكافئان Buffer لأن A'' = A.",
+              "en": "Buffer (BUF): X = A, used to strengthen/drive a signal or isolate circuit stages; two NOT gates in series equal a buffer since A'' = A."
+            },
+            {
+              "ar": "البوابات متعددة المداخل: يمكن بناء بوابة AND أو OR ثلاثية المداخل بتوصيل بوابتين ثنائيتي المداخل على التوالي (Cascading)، وفي بوابة NAND ثلاثية المداخل إذا ثُبّت المدخل الثالث على C = 1 فإنها تتصرف كبوابة NAND ثنائية Y = (A·B·1)' = (A·B)'.",
+              "en": "Multi-input gates: a 3-input AND or OR can be formed by cascading two 2-input gates. In a 3-input NAND with C tied to 1, it reduces to a 2-input NAND: Y = (A·B·1)' = (A·B)'."
+            }
+          ]
         },
         {
           "id": "l3-s2",
@@ -1013,10 +1211,96 @@
             "en": "XOR, XNOR & Odd/Even Parity"
           },
           "body": {
-            "ar": "بوابة XOR (Exclusive-OR) تعطي 1 عندما يختلف الدخلان: F = X ⊕ Y = XY' + X'Y. ولأي عدد من المداخل، تعطي XOR خرجاً 1 إذا كان عدد الآحاد في المداخل فردياً (Odd Parity)؛ لذا تُستخدم في الجامع الثنائي وفحص التكافؤ. أما XNOR فهي متممة XOR: F = (X ⊕ Y)' = XY + X'Y'، وتعمل ككاشف تساوٍ (Equality Detector) لمدخلين، وتعطي 1 عندما يكون عدد الآحاد زوجياً (Even Parity).",
-            "en": "XOR outputs 1 when inputs differ: X ⊕ Y = XY' + X'Y. For any number of inputs, XOR outputs 1 when the number of 1s is ODD (odd parity). XNOR is the complement: (X ⊕ Y)' = XY + X'Y' — an equality detector for 2 inputs, outputting 1 when the number of 1s is EVEN (even parity)."
+            "ar": "بوابة XOR (Exclusive-OR) تعطي 1 عندما يكون المدخلان مختلفين فقط: F = X ⊕ Y = XY' + X'Y. وبوابة XNOR (Exclusive-NOR) هي عكس XOR وتعمل كاشف تطابق (Equality Detector) تعطي 1 عندما يتساوى المدخلان: F = (X ⊕ Y)' = X ⊙ Y = XY + X'Y' (ويُثبت ذلك جبرياً بدي مورغان). القاعدة العامة لأي عدد من المداخل (مثل 3 أو 4 مداخل): بوابة XOR تعطي 1 عندما يكون عدد الوحايد في المداخل فردياً (Odd Parity: واحد أو ثلاثة)، وبوابة XNOR تعطي 1 عندما يكون عدد الوحايد زوجياً (Even Parity: صفر أو اثنان).",
+            "en": "The XOR (Exclusive-OR) gate outputs 1 only when its two inputs differ: F = X ⊕ Y = XY' + X'Y. The XNOR gate is its complement—an equality detector outputting 1 when inputs match: F = (X ⊕ Y)' = X ⊙ Y = XY + X'Y' (proven algebraically via De Morgan). General rule for any number of inputs (3, 4, …): XOR outputs 1 for an ODD count of 1s (odd parity), while XNOR outputs 1 for an EVEN count of 1s (even parity)."
           },
-          "formulaLatex": "X \\oplus Y = X\\overline{Y} + \\overline{X}Y, \\qquad X \\odot Y = \\overline{X \\oplus Y} = XY + \\overline{X}\\overline{Y}"
+          "formulaLatex": "X \\oplus Y = X\\overline{Y} + \\overline{X}Y, \\qquad X \\odot Y = \\overline{X \\oplus Y} = XY + \\overline{X}\\overline{Y}",
+          "table": {
+            "headers": {
+              "ar": [
+                "A",
+                "B",
+                "C",
+                "عدد الوحايد",
+                "3-Input XOR (فردي)",
+                "3-Input XNOR (زوجي)"
+              ],
+              "en": [
+                "A",
+                "B",
+                "C",
+                "# of 1s",
+                "3-Input XOR (Odd)",
+                "3-Input XNOR (Even)"
+              ]
+            },
+            "rows": [
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "1",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "1",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1",
+                "0",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1",
+                "1",
+                "3",
+                "1",
+                "0"
+              ]
+            ]
+          }
         },
         {
           "id": "l3-s3",
@@ -1025,8 +1309,8 @@
             "en": "Operator Precedence & IEEE/IEC Symbols"
           },
           "body": {
-            "ar": "عند تقييم أو رسم تعبير بولي نلتزم بترتيب الأولوية: (1) الأقواس أولاً، (2) NOT، (3) AND، (4) OR أخيراً. مثلاً (a' + b)·c تختلف كلياً عن a'·b + c! كما يجب التعرف على الرموز القياسية المستطيلة IEEE/IEC: حيث يرمز `&` لبوابة AND، و `≥1` لبوابة OR، و `=1` لبوابة XOR، مع دائرة (Bubble) عند الخرج للعكس.",
-            "en": "Boolean precedence order is strictly: (1) Parentheses, (2) NOT, (3) AND, (4) OR. Thus (a' + b)·c and a'·b + c produce completely different circuits. In IEEE/IEC rectangular symbols, '&' denotes AND, '≥1' denotes OR, and '=1' denotes XOR, with an output bubble for inversion."
+            "ar": "أولوية تنفيذ العمليات المنطقية (Operator Precedence) صارمة: (1) الأقواس Parentheses أولاً، ثم (2) NOT (العكس)، ثم (3) AND، وأخيراً (4) OR. لرسم دائرة منطقية من تعبير بولياني نعمل من العملية الداخلية للخارجية (أو نحدد العملية الأخيرة كـ Output Gate ونعود للخلف نحو المتغيرات). والأقواس تغيّر الدائرة كلياً: فالتعبير (a' + b)·c يبدأ بـ OR ثم AND، بينما a'·b + c يبدأ بـ AND ثم OR!",
+            "en": "Logical operator precedence is strict: (1) Parentheses first, (2) NOT, (3) AND, and (4) OR last. To draw a circuit from a Boolean expression, work from the innermost operation outward (or identify the outermost/last operation as the output gate and work backward). Parentheses completely change the hardware: (a' + b)·c uses OR feeding AND, whereas a'·b + c uses AND feeding OR!"
           }
         },
         {
@@ -1036,10 +1320,24 @@
             "en": "Universal Gates (NAND/NOR) & Bubble Pushing"
           },
           "body": {
-            "ar": "تُسمى NAND (الشرائح 7400 TTL و 4011 CMOS) و NOR (الشرائح 7402 TTL و 4001 CMOS) بالبوابات الشاملة لأن كلاً منهما وحدها تستطيع بناء أي دائرة منطقية. لبناء NOT من NAND نربط المداخل معاً (أو نربط الطرف غير المستخدم بـ 1)، ومن NOR نربطها معاً (أو بـ 0). عدد بوابات NAND المطلوبة: NOT=1، AND=2، OR=3. وبنفس التماثل لـ NOR: NOT=1، OR=2، AND=3. بتقنية Bubble Pushing (إضافة فقاعتين تلغي إحداهما الأخرى على نفس السلك): أي دائرة SOP (AND–OR) تتحول مباشرة إلى NAND–NAND، وأي دائرة POS (OR–AND) تتحول إلى NOR–NOR.",
-            "en": "NAND (ICs 7400 TTL / 4011 CMOS) and NOR (ICs 7402 TTL / 4001 CMOS) are universal gates. From NAND: NOT=1 gate (tie inputs or tie unused to 1), AND=2, OR=3. From NOR: NOT=1 (tie inputs or tie unused to 0), OR=2, AND=3. By bubble pushing (adding cancelling double bubbles on internal wires), any 2-level SOP (AND–OR) becomes NAND–NAND, and any 2-level POS (OR–AND) becomes NOR–NOR."
+            "ar": "بوابتا NAND و NOR هما البوابتان الشاملتان (Universal Gates) لأن كلاً منهما تستطيع بناء أي بوابة أو دائرة منطقية بمفردها، مما يمكّن المصمم من بناء نظام كامل بنوع IC واحد. من NAND: لبناء NOT نربط المداخل معاً (A·A)'=A' أو نربط المدخل الزائد بـ 1 (A·1)'=A' (بوابة 1)؛ AND تحتاج بوابتين؛ OR تحتاج 3 بوابات؛ NOR تحتاج 4 بوابات. ومن NOR: لبناء NOT نربط المداخل معاً (A+A)'=A' أو نربط المدخل الزائد بـ 0 (A+0)'=A' (بوابة 1)؛ OR تحتاج بوابتين؛ AND تحتاج 3 بوابات.",
+            "en": "NAND and NOR are Universal Gates because either alone can build any logic function, allowing an entire circuit to use a single IC type. From NAND: NOT = 1 gate (tie inputs together or tie unused input to 1); AND = 2 gates; OR = 3 gates; NOR = 4 gates. From NOR: NOT = 1 gate (tie inputs together or tie unused input to 0); OR = 2 gates; AND = 3 gates."
           },
-          "diagramId": "universal-nand-nor"
+          "diagramId": "universal-nand-nor",
+          "keyPoints": [
+            {
+              "ar": "تحويل SOP إلى NAND–NAND: ارسم الدائرة بصورة AND–OR، ثم أضف فقاعتين (Bubble Pair) على كل سلك بين المستويين (تُلغي إحداهما الأخرى)؛ فتصبح بوابات AND مع فقاعة خرج NAND، وتصبح بوابة OR بفقاعات دخل مكافئة لـ NAND (بدي مورغان).",
+              "en": "SOP to NAND–NAND: draw the 2-level AND–OR circuit, add bubble pairs on every wire between levels (cancelling each other); AND + output bubble = NAND, and OR + input bubbles = NAND (by De Morgan)."
+            },
+            {
+              "ar": "تحويل POS إلى NOR–NOR: ارسم الدائرة بصورة OR–AND، أضف فقاعتين على كل سلك؛ فتصبح بوابات OR مع فقاعة خرج NOR، وتصبح بوابة AND بفقاعات دخل مكافئة لـ NOR.",
+              "en": "POS to NOR–NOR: draw the 2-level OR–AND circuit, add bubble pairs on every wire; OR + output bubble = NOR, and AND + input bubbles = NOR."
+            },
+            {
+              "ar": "البوابات المتكافئة الخمس (Bubble Pushing — نقل الفقاعات بين الدخل والخرج يبدّل AND ↔ OR): (1) NAND ≡ Inverted-Input OR، (2) AND ≡ Inverted-Input NOR، (3) NOR ≡ Inverted-Input AND، (4) OR ≡ Inverted-Input NAND، (5) NOT–NOT ≡ Buffer.",
+              "en": "Five equivalent gates (moving bubbles between output and inputs swaps AND ↔ OR): (1) NAND ≡ bubbled-input OR, (2) AND ≡ bubbled-input NOR, (3) NOR ≡ bubbled-input AND, (4) OR ≡ bubbled-input NAND, (5) NOT–NOT ≡ Buffer."
+            }
+          ]
         }
       ],
       "callouts": [
@@ -1258,6 +1556,11 @@
             "term": "Bubble Pushing",
             "ar": "إضافة فقاعتي عكس متتاليتين على سلك داخلي لتحويل شبكات AND–OR إلى NAND–NAND أو OR–AND إلى NOR–NOR.",
             "en": "Adding cancelling double bubbles on internal wires to convert AND–OR to NAND–NAND or OR–AND to NOR–NOR."
+          },
+          {
+            "term": "Buffer (BUF)",
+            "ar": "بوابة خرجها يساوي دخلها (X = A) لتقوية الإشارة أو العزل، وتكافئ عاكسين متتاليين.",
+            "en": "Gate whose output equals its input (X = A) for signal driving/isolation; equivalent to two NOTs in series."
           }
         ],
         "commonMistakes": [
@@ -1386,8 +1689,8 @@
             "en": "Postulates & Single-Variable Theorems"
           },
           "body": {
-            "ar": "أسس جورج بول (1849) الجبر البولي لمتغيرات تأخذ 0 أو 1 فقط، وربطه كلود شانون (1930s) بدوائر المفاتيح. تبسيط التعبير يقلل عدد المتغيرات (Literals) والبوابات مما يجعل الدائرة أرخص وأسرع وأكثر موثوقية. يمكن إثبات أي قانون متغير واحد بالتعويض المباشر x=0 و x=1 (Perfect Induction).",
-            "en": "Formulated by George Boole (1849) and applied to switching circuits by Claude Shannon (1930s), Boolean algebra reduces gate counts and literals. Single-variable laws are proven by Perfect Induction (testing x = 0 and x = 1)."
+            "ar": "وضع جورج بول (George Boole, 1849) الجبر البولياني لوصف القضايا المنطقية، وأثبت كلود شانون (Claude Shannon, 1930s) استخدامه في تحليل وتصميم دوائر المفاتيح والمنطق. المتغير أو متممه يسمى حرفاً (Literal مثل A, B')، وحاصل ضرب الأحرف يسمى Product Term (بوابة AND)، ومجموعها يسمى Sum Term (بوابة OR). يبنى الجبر على مسلّمات أساسية (Postulates/Axioms: القيم 0 و 1 فقط، وعمليات · و + و ') وتكفي مسلّمات هنتنغتون الأربع (Theorems 5, 8, 10, 12) لاشتقاق جميع القوانين الأخرى، ومنها قواعد المتغير الواحد (Null, Identity, Idempotent, Complement, Involution) وقاعدة الإنذار الشهيرة A·0 = 0.",
+            "en": "George Boole (1849) formulated Boolean algebra for logical propositions, and Claude Shannon (1930s) applied it to switching circuits. A variable or its complement is a Literal (e.g., A, B'); ANDed literals form a Product Term; ORed literals form a Sum Term. Boolean algebra rests on postulates (binary values 0/1, ·, +, '), and Huntington's minimal postulates (Theorems 5, 8, 10, 12) suffice to derive all single-variable theorems (Null, Identity, Idempotent, Complement, Involution)."
           },
           "table": {
             "headers": {
@@ -1438,8 +1741,8 @@
             "en": "Key Simplification Theorems (2 & 3 Variables)"
           },
           "body": {
-            "ar": "إلى جانب التبديل (Commutative) والتجميع (Associative) والتوزيع، يتميز الجبر البولي بقانون التوزيع الثاني الذي لا يوجد في الجبر العادي: x + yz = (x + y)(x + z). كما تُعد قوانين الامتصاص (Absorption) والدمج (Combining) والمتغير الزائد (Redundant Literal) ونظرية الإجماع (Consensus) الأدوات الأساسية لاختصار التعبيرات الطويلة في خطوات معدودة.",
-            "en": "Beyond Commutative and Associative laws, Boolean algebra has a second Distributive law unique to logic: x + yz = (x + y)(x + z). Absorption, Combining, Redundant Literal, and Consensus theorems are the workhorses of algebraic reduction."
+            "ar": "قوانين المتغيرين والثلاثة هي أداة الاختصار الفعلية لتقليل عدد الأحرف والبوابات: التبديل (Commutative 10a/b)، التجميع (Associative 11a/b)، التوزيع (Distributive 12a: x(y+z)=xy+xz، و 12b الفريدة في البولياني: x+yz=(x+y)(x+z) التي لا نظير لها في الجبر العادي)، الامتصاص (Absorption 13a/b: x+xy=x و x(x+y)=x)، الدمج (Combining 14a/b: xy+xy'=x و (x+y)(x+y')=x)، المتغير الزائد (Redundant Literal 16a/b / Rule 10: x+x'y=x+y و x(x'+y)=xy)، ونظرية الإجماع (Consensus: xy+x'z+yz=xy+x'z وقرينها الثنائي).",
+            "en": "Two- and three-variable properties do the heavy lifting in circuit simplification: Commutative (10a/b), Associative (11a/b), Distributive (12a: x(y+z)=xy+xz and Boolean-only 12b: x+yz=(x+y)(x+z)), Absorption (13a/b: x+xy=x, x(x+y)=x), Combining (14a/b: xy+xy'=x, (x+y)(x+y')=x), Redundant Literal / Rule 10 (16a/b: x+x'y=x+y, x(x'+y)=xy), and Consensus (xy+x'z+yz=xy+x'z and its dual)."
           },
           "table": {
             "headers": {
@@ -1490,8 +1793,8 @@
             "en": "De Morgan's Theorem & Duality vs. Complement"
           },
           "body": {
-            "ar": "قاعدة De Morgan الذهبية: «اكسر الشرطة وغيّر الإشارة» (Break the bar, change the sign): (AB)' = A' + B' و (A + B)' = A'·B'. انتبه للفرق الجوهري بين الازدواجية (Duality) والمتمم (Complement): للحصول على Dual نبدّل فقط (· ↔ +) و (0 ↔ 1) دون المساس بالمتغيرات أو شرطاتها، مع الحفاظ على الأقواس (مثلاً dual لـ A + BC هو A(B + C)). أما للحصول على Complement (F') فنأخذ الـ Dual ثم نعكس كل متغير (Literal)!",
-            "en": "De Morgan's rule of thumb: 'Break the bar, change the sign' — (AB)' = A' + B' and (A + B)' = A'B'. Crucial distinction: the Dual swaps (· ↔ +) and (0 ↔ 1) without complementing literals (preserving precedence with brackets, e.g., dual of A + BC is A(B + C)). The Complement F' is obtained by taking the Dual AND complementing every literal."
+            "ar": "مبدأ الثنائية (Duality Principle): لإيجاد الثنائي (Dual) لأي تعبير نبدّل كل + ↔ · وكل 0 ↔ 1 دون تغيير المتغيرات أو المتممات، مع ضرورة إضافة أقواس للحفاظ على ترتيب الأولويات (مثال: ثنائي A + BC هو A·(B + C) وليس AB + C!). وإذا كانت المعادلة صحيحة فإن ثنائيها صحيح تلقائياً. أما نظريتا دي مورغان (De Morgan's Theorems): (A·B)' = A' + B' و (A + B)' = A'·B' بقاعدة «اكسر الشرطة وغيّر الإشارة» (Break the bar, change the sign) وتُعمّمان لأي عدد من المتغيرات. ولاختصار إيجاد متمم دالة F' مباشرة: خذ الـ Dual للدالة ثم اعكس (كمّل) كل Literal فيها!",
+            "en": "Duality Principle: to form the dual of an expression, swap + ↔ · and 0 ↔ 1 while keeping variables and complements unchanged, adding parentheses to preserve precedence (dual of A + BC is A·(B + C)!). The dual of any valid identity is also valid. De Morgan's Theorems—(A·B)' = A' + B' and (A + B)' = A'·B'—follow 'Break the bar, change the sign' and generalize to any number of variables. Shortcut for complementing a function F': take the dual of F and complement every literal!"
           },
           "formulaLatex": "\\overline{A \\cdot B} = \\overline{A} + \\overline{B}, \\qquad \\overline{A + B} = \\overline{A} \\cdot \\overline{B}"
         },
@@ -1502,10 +1805,24 @@
             "en": "Practical Circuit Reductions"
           },
           "body": {
-            "ar": "في مثال جرس تحذير السيارة: يعمل الجرس (B) إذا كانت المصابيح مضاءة والباب مفتوحاً (HD)، أو المفتاح في الكونتاكت والباب مفتوحاً (KD). المعادلة B = KD + HD تحتاج 3 بوابات (بوابتا AND وبوابة OR). بإخراج D عاملاً مشتركاً بالتوزيع: B = D(K + H)، فنحقق الوظيفة نفسها ببوابتين فقط (OR ثم AND)! وبنفس الفكرة في إنذار البنك: A = HF + HV تُختصر إلى A = H(F + V) لتوفير بوابة كاملة.",
-            "en": "Car warning buzzer: activates if key is in ignition AND door open (KD), OR headlights on AND door open (HD) → B = KD + HD (3 gates). Factoring by distribution gives B = D(K + H) — identical logic with only 2 gates! Similarly, bank burglar alarm A = HF + HV reduces to A = H(F + V)."
+            "ar": "نثبت أي متطابقة بوليانية بطريقتين: (1) الاستقراء التام (Perfect Induction) بعمل جدول حقيقة ومقارنة الطرفين في كل الصفوف (مضمون لكنه ينمو كـ 2^n)، أو (2) المعالجة الجبرية (Algebraic Manipulation) بتطبيق القوانين خطوة بخطوة (أقصر وتُظهر كيف نختصر الدائرة). لوصف دائرة منطقية جبرياً نسمّي خرج كل بوابة ونعوّض للخلف حتى نصل للمداخل. ولوصف جدول حقيقة جبرياً نكتب لكل صف يكون فيه الخرج Q = 1 حدّاً مضروباً (Minterm: نضع متمم للمتغير الذي قيمته 0) ثم نجمع الحدود بـ OR للحصول على صيغة SOP ثم نختصرها.",
+            "en": "Prove identities two ways: (1) Perfect Induction (truth table comparing all 2^n rows—foolproof but exponential) or (2) Algebraic Manipulation (step-by-step theorem application—shorter and reveals simplification). To derive an equation from a circuit, label each gate output and substitute backward. To derive SOP from a truth table, write one product term (minterm, complementing 0-variables) per Q = 1 row, OR them together, and simplify."
           },
-          "diagramId": "boolean-reduction"
+          "diagramId": "boolean-reduction",
+          "keyPoints": [
+            {
+              "ar": "تطبيق عملي 1 — جرس تحذير السيارة: يعمل الجرس B إذا كان الباب مفتوحاً D مع وجود المفتاح K أو تشغيل المصابيح H: B = KD + HD (3 بوابات) → بالاختصار B = D(K + H) (بوابتان فقط! ولا تنسَ الأقواس عندما يدخل خرج OR إلى AND).",
+              "en": "Practical Reduction 1 — Auto Warning Buzzer: B = KD + HD (3 gates) reduces via distributive law to B = D(K + H) (2 gates; parentheses are mandatory when an OR feeds an AND)."
+            },
+            {
+              "ar": "تطبيق عملي 2 — إنذار سرقة البنك: يعمل الإنذار A بعد ساعات العمل H عند فتح الباب الأمامي F أو باب الخزنة V: A = HF + HV (3 بوابات) → بالاختصار A = H(F + V) (بوابتان فقط).",
+              "en": "Practical Reduction 2 — Bank Burglar Alarm: A = HF + HV (3 gates) reduces to A = H(F + V) (2 gates)."
+            },
+            {
+              "ar": "سلسلة المتغير الزائد الشهيرة: A + A'B + A'B'C + A'B'C'D + A'B'C'D'E تختصر بالتتابع عبر 16a إلى A + B + C + D + E.",
+              "en": "Chain of redundant literals: A + A'B + A'B'C + A'B'C'D + A'B'C'D'E repeatedly applies 16a to collapse into A + B + C + D + E."
+            }
+          ]
         }
       ],
       "callouts": [
@@ -1836,8 +2153,8 @@
             "en": "BJT Structure & Common-Emitter Equations"
           },
           "body": {
-            "ar": "يتكون الترانزستور npn BJT من ثلاث مناطق مطعّمة وثلاثة أطراف: الباعث Emitter (E)، القاعدة Base (B)، والمجمع Collector (C). يُسمى ثنائي القطب (Bipolar) لأن التيار يُحمل بواسطة الإلكترونات الحرة والفجوات معاً. تُصنع القاعدة رقيقة جداً وخفيفة التطعيم بحيث يتحكم تيار قاعدة صغير IB في تيار مجمع أكبر بكثير IC = β·IB (حيث β = hFE معامل الكسب النموذجي 50–300). بتطبيق كيرشوف على دائرة الباعث المشترك: VBB = IB·RB + VBE و VCC = IC·RC + VCE، مع VBE ≈ 0.7 V للسيليكون عند التوصيل.",
-            "en": "An npn BJT has Emitter (E), thin lightly doped Base (B), and Collector (C). Current is carried by both electrons and holes (bipolar). In the active region, IC = β·IB and IE = IB + IC. Applying KVL to the CE input and output loops gives VBB = IB·RB + VBE (VBE ≈ 0.7 V for silicon) and VCC = IC·RC + VCE."
+            "ar": "الترانزستور ثنائي القطبية (BJT) يتكون من ثلاث مناطق مشوّبة وثلاثة أطراف: الباعث (Emitter E) والقاعدة (Base B) والمجمّع (Collector C)؛ في النوع npn تقع قاعدة رقيقة جداً من النوع p وخفيفة التشويب بين منطقتي n. وسُمّي ثنائي القطبية (Bipolar) لأن التيار يحمله كل من الإلكترونات الحرة والفجوات معاً. وبسبب رقة القاعدة وخفة تشويبها تصل معظم حاملات الشحنة من الباعث للمجمّع فيتحكم تيار قاعدة صغير جداً I_B في تيار مجمّع كبير I_C. يشير سهم الباعث لاتجاه التيار الاصطلاحي (خارجاً من الباعث في npn). وفي توصيلة الباعث المشترك (CE) تنطبق معادلتا كيرشوف: V_BB = I_B R_B + V_BE و V_CC = I_C R_C + V_CE، وتيار الباعث I_E = I_B + I_C، وفي المنطقة الفعالة I_C = β·I_B (حيث β = h_FE تتراوح عادة بين 50 و 300).",
+            "en": "A Bipolar Junction Transistor (BJT) has three doped regions and terminals: Emitter (E), Base (B), and Collector (C); in an npn device, a very thin, lightly doped p-type base sits between two n-type regions. It is 'bipolar' because current is carried by both free electrons and holes. Because the base is thin and lightly doped, a tiny I_B controls a much larger I_C. The emitter arrow points in the conventional current direction (outward for npn). In Common-Emitter (CE) mode: V_BB = I_B R_B + V_BE, V_CC = I_C R_C + V_CE, I_E = I_B + I_C, and in the active region I_C = β·I_B (β = h_FE typically 50–300)."
           },
           "formulaLatex": "I_E = I_B + I_C, \\quad I_C = \\beta I_B, \\quad V_{BB} = I_B R_B + V_{BE}, \\quad V_{CC} = I_C R_C + V_{CE}",
           "diagramId": "bjt-ce-switch"
@@ -1849,8 +2166,8 @@
             "en": "Input/Output Characteristics & DC Load Line"
           },
           "body": {
-            "ar": "منحنى خواص الدخل (IB مقابل VBE عند ثبات VCE) يشبه منحنى الدايود الأمامي (ينطلق عند 0.7V) ومقاومته Rin = ΔVBE/ΔIB صغيرة. منحنى خواص الخرج (IC مقابل VCE لكل IB) ذو مقاومة خرج كبيرة Rout = ΔVCE/ΔIC. معادلة خط الحمل المستمر هي IC = −(1/RC)·VCE + VCC/RC بميل −1/RC، ويصل بين نقطتين: نقطة التشبع على محور IC عند VCE = 0 وهي IC(sat) = VCC/RC، ونقطة القطع على محور VCE عند IC = 0 وهي VCE(cut-off) = VCC. تقاطع خط الحمل مع منحنى IB الفعلي هو نقطة التشغيل (Q-point).",
-            "en": "The DC Load Line is IC = -(1/RC)·VCE + VCC/RC (slope -1/RC), joining the Saturation endpoint (0 V, VCC/RC) and Cut-off endpoint (VCC, 0 mA). Where the load line intersects the actual IB curve is the quiescent Q-point."
+            "ar": "خصائص الدخل (Input Characteristics) ترسم I_B مقابل V_BE عند ثبات V_CE، وتشبه منحنى دايود أمامي (لا يمر تيار تقريباً حتى V_BE ≈ 0.7V للسيليكون ثم يرتفع بشدة)، وزيادة V_CE تزيح المنحنى قليلاً لليمين؛ ومقاومة الدخل R_in = ΔV_BE / ΔI_B صغيرة (مئات الأوم إلى بضعة كيلو أوم). أما خصائص الخرج (Output Characteristics) فترسم I_C مقابل V_CE عند ثبات I_B؛ وتكون شبه أفقية في المنطقة الفعالة لذا مقاومة الخرج R_out = ΔV_CE / ΔI_C كبيرة. ومن معادلة دائرة المجمّع نرسم خط الحمل المستمر (DC Load Line): I_C = -(1/R_C)·V_CE + V_CC/R_C بميل -1/R_C ونقطتي طرف: نقطة القطع (Cut-off: V_CE = V_CC, I_C = 0) ونقطة التشبع (Saturation: I_C(sat) = V_CC/R_C, V_CE = 0). وتقاطعه مع منحنى I_B الفعلي هو نقطة التشغيل الساكنة (Q-point).",
+            "en": "CE Input Characteristics plot I_B vs. V_BE at constant V_CE, resembling a forward-biased diode (negligible current until V_BE ≈ 0.7V for silicon, then steep rise; higher V_CE shifts curves slightly right), giving a small R_in = ΔV_BE / ΔI_B. Output Characteristics plot I_C vs. V_CE at constant I_B; curves are nearly flat in the active region, giving a large R_out = ΔV_CE / ΔI_C. From V_CC = I_C R_C + V_CE, the DC Load Line I_C = -(1/R_C)·V_CE + V_CC/R_C has slope -1/R_C and endpoints Cut-off (V_CC, 0) and Saturation (0, V_CC/R_C). Its intersection with the actual I_B curve is the Quiescent point (Q-point)."
           },
           "formulaLatex": "I_C = -\\frac{1}{R_C}V_{CE} + \\frac{V_{CC}}{R_C}, \\quad I_{C(\\text{sat})} = \\frac{V_{CC}}{R_C}, \\quad V_{CE(\\text{cut-off})} = V_{CC}",
           "diagramId": "bjt-load-line"
@@ -1862,8 +2179,8 @@
             "en": "The Three Operating Regions & Transistor Inverter"
           },
           "body": {
-            "ar": "تستخدم الدوائر الرقمية طرفي خط الحمل فقط: القطع (Cut-off = مفتاح مفتوح OFF) حيث IB = 0 و IC ≈ 0 و Vout ≈ VCC؛ والتشبع (Saturation = مفتاح مغلق ON) حيث IB ≥ IC(sat)/β و VCE(sat) ≈ 0.2 V (تُهمل ≈ 0 V). وبذلك يعمل الترانزستور كبوابة NOT: دخل 0V يعطي خرج VCC (Logic 1)، ودخل عالٍ يعطي خرج ≈ 0V (Logic 0). كما أن العمل في القطع والتشبع يقلل القدرة المبددة P = VCE·IC بشكل هائل مقارنة بمنتصف المنطقة الفعالة (Active Region).",
-            "en": "Digital circuits use only the two ends of the load line: Cut-off (open switch, OFF: Vin=0 → Vout ≈ VCC) and Saturation (closed switch, ON: Vin HIGH → Vout = VCE(sat) ≈ 0.2 V ≈ 0 V). Thus a single BJT switch acts as a NOT gate (inverter), while dissipating minimal power P = VCE·IC compared to the active region."
+            "ar": "يعمل الترانزستور كمضخم خطي عندما تقع نقطة Q في منتصف خط الحمل (المنطقة الفعالة Active)، أما في الدوائر الرقمية فيعمل كمفتاح بالتبديل بين طرفي خط الحمل فقط: (1) منطقة القطع (Cut-off / OFF): عند V_in = 0V يكون I_B = 0 وتتسع مناطق الاستنزاف فيكون I_C ≈ 0 و V_out = V_CE ≈ V_CC (مفتاح مفتوح، خرج HIGH = 1). (2) منطقة التشبع (Saturation / ON): عند جهد دخل كافٍ يكون V_BE ≈ 0.7V وتضيق مناطق الاستنزاف لأقصى حد فيمر أقصى تيار I_C(sat) = V_CC/R_C ويهبط V_out = V_CE(sat) ≈ 0.1–0.3V ≈ 0V (مفتاح مغلق، خرج LOW = 0). وبذلك يعمل مفتاح الترانزستور كبوابة NOT (Inverter) وهو أساس كل البوابات المنطقية!",
+            "en": "For linear amplification the Q-point sits mid-load-line (Active region), whereas digital switching uses only the two endpoints: (1) Cut-off (OFF): V_in = 0V → I_B = 0, wide depletion layers, I_C ≈ 0, V_out = V_CE ≈ V_CC (open switch, Logic 1). (2) Saturation (ON): sufficient V_in → V_BE ≈ 0.7V, minimal depletion layers, maximum I_C(sat) = V_CC/R_C, V_out = V_CE(sat) ≈ 0.1–0.3V ≈ 0V (closed switch, Logic 0). Thus the transistor switch acts as a NOT gate (inverter)—the foundation of all digital gates."
           },
           "table": {
             "headers": {
@@ -1905,7 +2222,13 @@
                 "Closed switch (ON) — Logic"
               ]
             ]
-          }
+          },
+          "keyPoints": [
+            {
+              "ar": "لماذا يهدر المفتاح الرقمي قدرة ضئيلة جداً؟ لأن القدرة المبددة P = V_CE · I_C: في القطع I_C ≈ 0 فـ P ≈ 0؛ وفي التشبع V_CE ≈ 0.2V فـ P ضئيلة جداً (مثلاً 1.96 mW مقابل 25 mW في منتصف المنطقة الفعالة — أقل بـ 13 مرة!)، كما يصبح غير حساس لتغيرات β أو الضوضاء.",
+              "en": "Why switches waste minimal power (P = V_CE · I_C): in Cut-off I_C ≈ 0 so P ≈ 0 W; in Saturation V_CE ≈ 0.2V so P is tiny (e.g., 1.96 mW vs. 25 mW at mid-load-line—13× lower!), and the output becomes insensitive to β variations and noise."
+            }
+          ]
         },
         {
           "id": "l5-s4",
@@ -1914,8 +2237,8 @@
             "en": "Designing RB(max) for Guaranteed Saturation"
           },
           "body": {
-            "ar": "لضمان دخول الترانزستور في التشبع التام: (1) احسب IC(sat) = VCC/RC (أو تيار الحمل المطلوب)، (2) احسب أقل تيار قاعدة IB(min) = IC(sat)/β، (3) احسب أكبر مقاومة قاعدة مسموحة RB(max) = (Vin − 0.7)/IB(min). عملياً نختار RB أصغر قليلاً من RB(max) لزيادة IB وضمان التشبع حتى لو انخفضت β.",
-            "en": "To guarantee saturation: (1) Find IC(sat) = VCC/RC (or load current), (2) Find IB(min) = IC(sat)/β, (3) Compute RB(max) = (Vin − 0.7 V)/IB(min). In practice, choose RB < RB(max) so IB > IB(min) even if β varies."
+            "ar": "خطوات تصميم مقاومة القاعدة R_B لضمان التشبع الكامل: (1) احسب تيار التشبع الأقصى I_C(sat) = V_CC / R_C (أو استخدم تيار الحمل المطلوب). (2) احسب أقل تيار قاعدة لازم للتشبع I_B(min) = I_C(sat) / β. (3) احسب أقصى مقاومة قاعدة مسموحة R_B(max) = (V_in - 0.7) / I_B(min). (4) الممارسة الهندسية الصحيحة: اختر R_B أصغر من R_B(max) حتى يكون I_B الفعلي أكبر من I_B(min) (معامل زيادة Overdrive) فيبقى الترانزستور في التشبع حتى لو انخفضت β. (5) للتحقق من هل الدائرة متشبعة أم فعالة: احسب I_B الفعلي = (V_in - 0.7)/R_B وقارنه بـ I_B(min) (أو قارن β·I_B مع I_C(sat))؛ إذا كان I_B ≥ I_B(min) فهي في التشبع، وإلا فهي في المنطقة الفعالة و I_C = β·I_B و V_CE = V_CC - I_C R_C.",
+            "en": "5-step base resistor R_B design for guaranteed saturation: (1) Compute I_C(sat) = V_CC / R_C (or use the required load current). (2) Compute I_B(min) = I_C(sat) / β. (3) Compute maximum allowed R_B(max) = (V_in - 0.7) / I_B(min). (4) Good practice: choose R_B somewhat smaller than R_B(max) so actual I_B > I_B(min), keeping the transistor saturated even if β drops. (5) To test saturation vs. active: compute actual I_B = (V_in - 0.7)/R_B; if I_B ≥ I_B(min) (equivalently β·I_B ≥ I_C(sat)), it is saturated (V_CE ≈ 0.2V); otherwise it is active with I_C = β·I_B and V_CE = V_CC - I_C R_C."
           },
           "formulaLatex": "I_{B(\\text{min})} = \\frac{I_{C(\\text{sat})}}{\\beta}, \\qquad R_{B(\\text{max})} = \\frac{V_{\\text{in}} - 0.7}{I_{B(\\text{min})}}, \\qquad P = V_{CE} \\cdot I_C"
         }
@@ -2139,6 +2462,16 @@
             "term": "DC Current Gain (β / hFE)",
             "ar": "النسبة بين تيار المجمع وتيار القاعدة في المنطقة الفعالة (عادة 50–300).",
             "en": "Ratio IC / IB in the active region (typically 50–300)."
+          },
+          {
+            "term": "Q-Point",
+            "ar": "نقطة التشغيل الساكنة (تقاطع خط الحمل المستمر مع منحنى تيار القاعدة I_B الفعلي).",
+            "en": "Quiescent operating point where the DC load line intersects the actual I_B output curve."
+          },
+          {
+            "term": "R_in & R_out",
+            "ar": "مقاومة الدخل ΔV_BE/ΔI_B (صغيرة) ومقاومة الخرج ΔV_CE/ΔI_C (كبيرة) في توصيلة الباعث المشترك.",
+            "en": "CE input resistance ΔV_BE/ΔI_B (small) and output resistance ΔV_CE/ΔI_C (large)."
           }
         ],
         "commonMistakes": [
@@ -2259,8 +2592,8 @@
             "en": "IC Packages, DIP Pinout & Scale of Integration"
           },
           "body": {
-            "ar": "الدائرة المتكاملة (IC) تدمج مئات إلى ملايين الترانزستورات والمقاومات على رقاقة سيليكون واحدة تُسمى Die وتُربط بأسلاك ذهبية دقيقة إلى أرجل الغلاف (SIP بصف واحد، DIP بصفين متوازيين، Flatpack، و Metal Can / TO). جميع الـ ICs مستقطبة وتُميَّز الرجل 1 بثلمة (Notch) أو نقطة (Dot). عند وضع الثلمة يساراً، نبدأ بالرجل 1 في الزاوية السفلى اليسرى ونعد عكس عقارب الساعة. الرجل المقابلة للرجل p في غلاف DIP ذي N رجلاً هي N + 1 − p. وتُصنّف حسب عدد البوابات: SSI (3–30)، MSI (30–300)، LSI (300–3000)، VLSI (>3000).",
-            "en": "An IC integrates transistors, diodes, resistors, and capacitors on a silicon die connected via gold bond wires to package pins (SIP, DIP, Flatpack, Metal Can/TO). With the notch on the left (top view), DIP Pin 1 is bottom-left and numbers increase counter-clockwise; the pin opposite p is N + 1 − p. Integration scales: SSI (3–30 gates), MSI (30–300), LSI (300–3000), VLSI (>3000)."
+            "ar": "الدائرة المتكاملة (Integrated Circuit / IC) هي دائرة تكون كل أو بعض عناصرها (مئات إلى ملايين الترانزستورات والدايودات والمقاومات والمكثفات) مرتبطة ومتصلة كهربياً بشكل غير قابل للفصل على شريحة سيليكون واحدة تُسمى الرقاقة (Die) مقطوعة من رقاقة Wafer، وتربطها أسلاك ذهبية دقيقة (Gold Bond Wires) بأطراف الغلاف (Pins). نتعامل معها في الرسوم كصندوق أسود (Black Box). أشهر الأغلفة: SIP (صف واحد)، DIP (صفان متوازيان)، Flatpack، و Metal Can (TO). وكل ICs مستقطبة (Polarized) ويُحدَّد الطرف 1 بثلمة (Notch) أو نقطة (Dot) وتُرقَّم DIP عكس عقارب الساعة عند وضع الثلمة يساراً، والطرف المقابل للطرف p في غلاف N-pin هو N + 1 - p.",
+            "en": "An Integrated Circuit (IC) has all or some elements (hundreds to millions of transistors, diodes, resistors, capacitors) inseparably associated and electrically interconnected on a single silicon chip (the Die, cut from a wafer), wired by tiny gold bond wires to package pins. Schematics treat an IC as a Black Box. Common packages: SIP, DIP, Flatpack, and Metal Can (TO). All ICs are polarized with Pin 1 marked by a notch/dot; DIP pins number counter-clockwise with the notch on the left, and the pin directly opposite pin p in an N-pin DIP is N + 1 - p."
           },
           "formulaLatex": "\\text{Opposite Pin} = N + 1 - p",
           "table": {
@@ -2298,7 +2631,13 @@
                 "Microprocessors, large memories"
               ]
             ]
-          }
+          },
+          "keyPoints": [
+            {
+              "ar": "مقياس التكامل (Scale of Integration): SSI (3–30 بوابة، مثل 4011)، MSI (30–300 بوابة، عدّادات ومفككات وناخبات — وتتميز أحياناً بقدرة بواباتها على تحمّل تيارات أكبر)، LSI (300–3000 بوابة، ذواكر صغيرة وآلات حاسبة)، VLSI (> 3000 بوابة، معالجات وذواكر ضخمة). ويذكر الكتاب تقسيماً بديلاً أيضاً: MSI = 10–100 و LSI = 100–1000. والحد الفيزيائي المطلق للتصغير هو البنية الذرية.",
+              "en": "Scale of Integration: SSI (3–30 gates, e.g., 4011), MSI (30–300 gates, counters/decoders/MUXes—can handle higher per-gate currents), LSI (300–3000 gates, small memories/calculators), VLSI (>3000 gates, microprocessors). Alternative textbook convention: MSI 10–100, LSI 100–1000. Atomic structure sets the absolute miniaturization limit."
+            }
+          ]
         },
         {
           "id": "l6-s2",
@@ -2307,10 +2646,20 @@
             "en": "Advantages, Limitations & Linear ICs (Op-Amp)"
           },
           "body": {
-            "ar": "تتميز الـ ICs بصغر الحجم، التكلفة المنخفضة، السرعة العالية، قلة استهلاك القدرة، الموثوقية العالية (لا لحامات داخلية ومغلقة ضد الرطوبة والغبار)، وسهولة الصيانة بالاستبدال. لكن حدودها: استحالة تصنيع ملفات حث (Inductors) كبيرة على الشريحة، والقدرة المحدودة (أقل من ~10 W لصعوبة تبديد الحرارة)، وعدم قابليتها للإصلاح الداخلي. أهم الدوائر الخطية مضخم العمليات (Op-Amp) بتغذية راجعة سالبة (Closed-Loop): الكسب العاكس A = −Rf/Rin (فرق طور 180°) وغير العاكس A = 1 + Rf/Rin (نفس الطور). كما تشمل منظم الجهد (Voltage Regulator)، المؤقت (Timer)، الـ Analog MUX، والمقارن (Comparator).",
-            "en": "ICs are compact, low-cost, fast, low-power, highly reliable, and easy to replace, but cannot integrate large inductors or handle mega-power (>~10 W). Key linear ICs include the Op-Amp (closed-loop negative feedback gives stable gain: Inverting A = -Rf/Rin, Non-inverting A = 1 + Rf/Rin), Voltage Regulator, Timer (counts oscillator pulses, adjusted by external R and C), Analog MUX, and Comparator (outputs +5V when A > B)."
+            "ar": "تتفوق الدوائر المتكاملة بـ 6 مميزات رئيسية: (1) الحجم الصغير جداً، (2) التكلفة المنخفضة بالإنتاج الكمي، (3) السرعة العالية لقصر التوصيلات وصغر السعة الطفيلية (Parasitic Capacitance)، (4) انخفاض القدرة والحرارة وانجراف التردد والضوضاء، (5) الموثوقية العالية لغياب اللحامات الداخلية وإحكام الإغلاق ضد الغبار والتآكل، (6) سهولة الصيانة باستبدال الشريحة أو الكارت مباشرة. أما عيوبها ومحدداتها الخمسة: (1) استحالة تصنيع الملفات والمحولات الكبيرة داخل الشريحة (فتُستبدل بدوائر RC أو تُوصل خارجياً)، (2) عدم تحمّل القدرات العالية (غالباً أقل من 10W)، (3) جهد تشغيل منخفض، (4) تُستبدل ولا تُصلَّح داخلياً، (5) اعتماد المقاومات والمكثفات الداخلية على الجهد.",
+            "en": "ICs offer 6 major advantages: (1) compact size, (2) low mass-production cost, (3) high speed due to short paths and tiny parasitic capacitance, (4) low power/heat/frequency drift/noise, (5) high reliability (no internal solder joints, sealed against dust/corrosion), and (6) easy maintenance by swapping the IC/card. Five limitations: (1) large inductors/transformers cannot be fabricated on-chip (use external parts or RC circuits), (2) low power limit (~<10W), (3) low operating voltage, (4) replaced rather than repaired, and (5) voltage dependence of on-chip R and C."
           },
-          "formulaLatex": "A_{\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\qquad A_{\\text{non-inv}} = 1 + \\frac{R_f}{R_{\\text{in}}}, \\qquad \\text{Delay} = N_{\\text{pulses}} \\cdot T"
+          "formulaLatex": "A_{\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\qquad A_{\\text{non-inv}} = 1 + \\frac{R_f}{R_{\\text{in}}}, \\qquad \\text{Delay} = N_{\\text{pulses}} \\cdot T",
+          "keyPoints": [
+            {
+              "ar": "مضخم العمليات (Op-Amp): دائرة خطية (Linear IC — الخرج يتناسب خطياً مع الدخل) ذات كسب جهد هائل بمدخلين: غير عاكس (+) في الطور، وعاكس (-) بفرق طور 180°، وتغذية V_CC و V_EE. بالحلقة المغلقة والتغذية الراجعة السالبة (Negative Feedback) نستقر بالكسب ونمنع التشبع والضوضاء: للعاكس A = -R_f / R_in، ولغير العاكس A = 1 + R_f / R_in. وإضافة شبكات RC في التغذية الراجعة تعطي مرشحات Low-pass و High-pass و Resonant-peak و Resonant-notch.",
+              "en": "Op-Amp (Linear IC): DC-coupled high-gain differential amplifier with non-inverting (+) in-phase and inverting (-) 180°-out-of-phase inputs, powered by V_CC/V_EE. Closed-loop negative feedback stabilizes gain and avoids open-loop noise/overload: inverting A = -R_f / R_in, non-inverting A = 1 + R_f / R_in. RC feedback networks produce low-pass, high-pass, resonant-peak, and resonant-notch responses."
+            },
+            {
+              "ar": "دوائر خطية أخرى: منظم الجهد (Voltage Regulator — 3 أطراف يثبت جهد التغذية)، المؤقّت (Timer IC — يعدّ نبضات مذبذب بفترة T = 1/f ليعطي تأخيراً Delay = N × T يُضبط بـ R و C خارجيين)، الناخب التناظري (Analog MUX/DEMUX بتقسيم الزمن TDM)، والمقارن (Comparator — إذا كان A أكبر بوضوح من B يعطي +5V / Logic 1 وإلا Logic 0 لتشغيل الريليهات).",
+              "en": "Other Linear ICs: Voltage Regulator (typically 3-terminal power stabilizer), Timer IC (counts oscillator pulses of period T = 1/f for Delay = N × T tuned by external R & C), Analog Multiplexer (TDM mux/demux), and Comparator (outputs ~+5V / Logic 1 when A >> B, else Logic 0, to trigger relays/switches)."
+            }
+          ]
         },
         {
           "id": "l6-s3",
@@ -2319,10 +2668,20 @@
             "en": "Digital IC Families & The 4011 Quad NAND"
           },
           "body": {
-            "ar": "تنقسم العائلات الرقمية إلى ثنائية القطب: TTL (تعمل بين القطع والتشبع ← مناعة ممتازة للضوضاء) و ECL (لا تدخل التشبع ← الأسرع على الإطلاق لكنها أكثر حساسية للضوضاء)؛ وعائلات MOS ذات الاستهلاك الأقل: CMOS (تجمع N-channel و P-channel ← استهلاك تيار ضئيل جداً، مناعة عالية للضوضاء، وتصغير فائق) و NMOS/PMOS. الشريحة الشهيرة 4011 هي CMOS DIP-14 تضم أربع بوابات NAND ثنائية الدخل: الرجل 14 = VDD (+التغذية)، الرجل 7 = VSS (0V)، والبوابات: A (1,2→3)، B (5,6→4)، C (8,9→10)، D (12,13→11).",
-            "en": "Bipolar families: TTL (cut-off/saturation → excellent noise immunity) and ECL (unsaturated → fastest, but more noise-sensitive). MOS families use less power: CMOS (complementary N & P devices → ultra-low current, high noise immunity, superior miniaturization) and NMOS/PMOS. The CMOS 4011 (14-pin DIP) contains four 2-input NAND gates: Pin 14 = VDD, Pin 7 = VSS; Gates: (1,2→3), (5,6→4), (8,9→10), (12,13→11)."
+            "ar": "تنقسم عائلات الدوائر الرقمية إلى ثنائية القطبية (Bipolar) و MOS: (1) TTL (Transistor-Transistor Logic): مصفوفات ترانزستورات ثنائية بعضها متعدد البواعث، تعمل في القطع والتشبع الكامل فتتميز بمناعة ممتازة ضد الضوضاء. (2) ECL (Emitter-Coupled Logic): ترانزستورات غير متشبعة لذا هي الأسرع على الإطلاق، لكنها أكثر تأثراً بالضوضاء. (3) CMOS (Complementary MOS): تجمع ترانزستورات N-type و P-type على نفس الشريحة، فتعطي أقل استهلاك للتيار والطاقة على الإطلاق مع سرعة عالية ومناعة ممتازة وتصغير فائق. (4) NMOS و PMOS: استهلاك طاقة أقل من Bipolar، و NMOS أبسط وأسرع من PMOS.",
+            "en": "Digital IC families split into Bipolar and MOS: (1) TTL (Transistor-Transistor Logic): multi-emitter bipolar arrays operating in full cut-off/saturation for excellent noise immunity. (2) ECL (Emitter-Coupled Logic): unsaturated bipolar transistors—fastest of all, but more sensitive to noise. (3) CMOS (Complementary MOS): N-type + P-type FETs on one chip—ultra-low current drain, high speed, strong noise immunity, superior miniaturization. (4) NMOS & PMOS: lower power than bipolar; NMOS is simpler and faster than PMOS."
           },
-          "diagramId": "dip-4011-pinout"
+          "diagramId": "dip-4011-pinout",
+          "keyPoints": [
+            {
+              "ar": "توزيع أطراف الشريحة 4011 (CMOS Quad 2-Input NAND — غلاف 14-pin DIP): الطرف 14 = V_DD (موجب التغذية) والطرف 7 = V_SS (0V/الأرضي) في ركنين متقابلين قطرياً. البوابة A: (1,2 → 3)، البوابة B: (5,6 → 4)، البوابة C: (8,9 → 10)، البوابة D: (12,13 → 11).",
+              "en": "4011 CMOS Quad 2-Input NAND (14-pin DIP) pinout: Pin 14 = V_DD (+supply), Pin 7 = V_SS (0V/ground) at diagonally opposite corners. Gate A: (1,2 → 3), Gate B: (5,6 → 4), Gate C: (8,9 → 10), Gate D: (12,13 → 11)."
+            },
+            {
+              "ar": "مشروع اختبار 4011 العملي: نربط مدخلي بوابة NAND بزرَّي ضغط مع مقاومتَي Pull-Down والخرج بـ LED عبر مقاومة؛ يظل الـ LED مضاءً (1) في كل الحالات وينطفئ (0) فقط عند ضغط الزرين معاً! ولحساب عدد شرائح 4011 اللازمة نقسم إجمالي بوابات NAND المطلوبة على 4 ونقرّب لأعلى (مثلاً 3 بوابات OR تحتاج 9 NAND → 3 شرائح 4011 مع 3 بوابات احتياطية).",
+              "en": "Practical 4011 LED test: connect two push-buttons (with pull-down resistors) to a NAND gate and an LED (with series resistor) to its output—LED stays ON unless BOTH buttons are pressed. Chip count = ceil(total NANDs / 4): e.g., three OR gates need 9 NANDs → 3 × 4011 ICs (3 spare gates)."
+            }
+          ]
         },
         {
           "id": "l6-s4",
@@ -2331,10 +2690,52 @@
             "en": "Memory (RAM/ROM), Storage Media & Capacity"
           },
           "body": {
-            "ar": "تُخزن المعلومات في الذاكرة على هيئة كلمات (Words) طول كل منها n بت. ذاكرة بها k خط عنوان (Address Lines) تحتوي على 2^k كلمة، وسعتها الكلية بالبتات = 2^k × n (حيث 1 KB = 2¹⁰ = 1024 B، 1 MB = 2²⁰ B، 1 GB = 2³⁰ B). ذاكرة RAM للقراءة والكتابة ومتطايرة (Volatile)، بينما ROM للقراءة فقط وغير متطايرة؛ وأنواعها القابلة للبرمجة: PROM (تُبرمج مرة واحدة بحرق فيوزات)، EPROM (تُمسح بالأشعة فوق البنفسجية UV)، و EEPROM/Flash (تُمسح كهربائياً). وسائط التخزين: أشباه موصلات (RAM/SSD/Flash)، مغناطيسية (Hard Disk/Tape)، وضوئية (CD/DVD/Blu-ray).",
-            "en": "A memory with k address lines holds 2^k words of n bits each (total bits = 2^k × n; 1 KB = 2^10 B, 1 MB = 2^20 B, 1 GB = 2^30 B). RAM is read/write and volatile; ROM is read-only and non-volatile. Programmable ROMs: PROM (one-time fuse blowing), EPROM (UV-erased), EEPROM/Flash (electrically erased). Storage media: Semiconductor (fast, no moving parts), Magnetic (large capacity, low cost/bit), Optical (laser pits/lands, removable)."
+            "ar": "وحدة الذاكرة (Memory Unit) تخزّن البيانات في كلمات (Words) طول كل منها n بت (عدد خطوط البيانات Data Lines = n)، وإذا كان لديها k خط عنوان (Address Lines) فإنها تعنون 2^k كلمة، فالسعة الإجمالية = 2^k × n بت. عملية الكتابة (Write) تخزّن بيانات جديدة، والقراءة (Read) تسترجعها. تنقسم الذواكر إلى RAM (قراءة وكتابة، متطايرة Volatile تفقد محتواها بانقطاع الكهرباء) و ROM (قراءة فقط، غير متطايرة Non-volatile) ومن أنواعها القابلة للبرمجة: PROM (تُبرمج مرة واحدة بحرق الفييوزات)، EPROM (تُمسح بالأشعة فوق البنفسجية UV)، و EEPROM / Flash (تُمسح وتُبرمج كهربياً).",
+            "en": "A Memory Unit stores binary data in n-bit words (requiring n data lines). With k address lines it addresses 2^k words, giving total capacity 2^k × n bits. Write stores new data; Read retrieves it. RAM (Random-Access Memory) supports read/write and is volatile (lost when power turns off). ROM (Read-Only Memory) is non-volatile, with programmable variants: PROM (one-time fuse-blown), EPROM (UV-erased), and EEPROM / Flash (electrically erased)."
           },
-          "formulaLatex": "\\text{Words} = 2^k, \\qquad \\text{Total Bits} = 2^k \\times n"
+          "formulaLatex": "\\text{Words} = 2^k, \\qquad \\text{Total Bits} = 2^k \\times n",
+          "keyPoints": [
+            {
+              "ar": "وحدات قياس السعة (قوى العدد 2): 1 Byte = 8 bits، 1 KB = 2^10 = 1024 bytes، 1 MB = 2^20 bytes، 1 GB = 2^30 bytes (فذاكرة 4 GB تحتاج 2^2 × 2^30 = 2^32 → 32 خط عنوان).",
+              "en": "Powers-of-2 memory units: 1 Byte = 8 bits, 1 KB = 2^10 = 1024 B, 1 MB = 2^20 B, 1 GB = 2^30 B (e.g., 4 GB = 2^32 bytes → 32 address lines)."
+            }
+          ],
+          "table": {
+            "headers": {
+              "ar": [
+                "الوسيط (Medium)",
+                "كيف يُخزَّن البت؟",
+                "أمثلة",
+                "المميزات"
+              ],
+              "en": [
+                "Medium",
+                "Bit Storage Mechanism",
+                "Examples",
+                "Key Features"
+              ]
+            },
+            "rows": [
+              [
+                "أشباه الموصلات (Semiconductor)",
+                "شحنة أو حالة ترانزستور داخل خلية IC",
+                "RAM, ROM, Flash, SSD, USB",
+                "سريعة جداً، بدون أجزاء متحركة"
+              ],
+              [
+                "المغناطيسي (Magnetic)",
+                "اتجاه مغنطة السطح المغناطيسي",
+                "Hard Disk, Magnetic Tape",
+                "سعة ضخمة، تكلفة منخفضة للبت"
+              ],
+              [
+                "الضوئي (Optical)",
+                "حفر ومسطحات (Pits & Lands) تُقرأ بالليزر",
+                "CD, DVD, Blu-ray",
+                "قابلة للإزالة، عمر طويل"
+              ]
+            ]
+          }
         }
       ],
       "callouts": [
@@ -2546,6 +2947,16 @@
             "term": "EEPROM vs. EPROM",
             "ar": "EPROM تُمسح بالأشعة فوق البنفسجية (UV)، بينما EEPROM/Flash تُمسح وتُبرمج كهربائياً.",
             "en": "EPROM is erased by UV light; EEPROM/Flash is erased electrically."
+          },
+          {
+            "term": "PROM / EPROM / EEPROM",
+            "ar": "أنواع ROM القابلة للبرمجة: PROM مرة واحدة بالفيوزات، EPROM تُمسح بالـ UV، و EEPROM/Flash تُمسح كهربياً.",
+            "en": "Programmable ROM variants: PROM (one-time fuse), EPROM (UV-erasable), EEPROM/Flash (electrically erasable)."
+          },
+          {
+            "term": "Timer & Comparator",
+            "ar": "المؤقّت يعدّ نبضات مذبذب لتوليد تأخير زمني (N×T)، والمقارن يقارن جهدين A و B ليعطي خرجاً منطقياً 1 أو 0.",
+            "en": "Timer counts oscillator pulses for a delay (N×T); Comparator compares voltages A and B to output Logic 1 or 0."
           }
         ],
         "commonMistakes": [
@@ -2670,45 +3081,60 @@
             "en": "Minterms (Σm) & Programmable Logic Devices (PLDs)"
           },
           "body": {
-            "ar": "المينتيرم m_i هو حد ضرب يضم جميع المتغيرات ويساوي 1 في الصف i فقط؛ فنكتب مثلاً F = Σm(1,2,4,7). تتكون أجهزة PLD من مصفوفة AND تليها مصفوفة OR وتُبرمج بحرق الفيوزات: في PROM تكون مصفوفة AND ثابتة (تولّد كل الـ 2^n minterms كمفكك) ومصفوفة OR قابلة للبرمجة؛ في PAL تكون AND قابلة للبرمجة و OR ثابتة؛ وفي PLA تكون كلتا المصفوفتين قابلتين للبرمجة (الأكثر مرونة وتسمح بمشاركة حدود الضرب بين عدة مخارج).",
-            "en": "A minterm m_i is a product term equal to 1 for row i only (e.g., F = Σm(1,2,4,7)). PLDs pair an AND array with an OR array: PROM has a fixed AND (decoder) + programmable OR; PAL has a programmable AND + fixed OR; PLA has BOTH arrays programmable (most flexible, sharing product terms across outputs)."
+            "ar": "الدائرة التوافقية (Combinational Circuit) لها n مدخل و m مخرج، ويعتمد كل مخرج على المداخل الحالية فقط (بوابات فقط بلا ذاكرة). الحد الأصغر (Minterm m_i) هو حدّ ضرب يضم كل المتغيرات مرة واحدة (أصلي أو متمم) ويساوي 1 في صف واحد فقط رقمه i (مثال لـ 3 متغيرات: m_0 = X'Y'Z' ... m_7 = XYZ)، ونكتب الدالة كمجموع حدود صغرى مثل F = Σm(1, 2, 4, 7). أجهزة المنطق القابلة للبرمجة (PLDs) هي شرائح تحتوي مصفوفة بوابات AND تليها مصفوفة بوابات OR وتُبرمج عتادياً (Hardware Programming) بحرق الفييوزات غير المرغوبة؛ في الرسوم ترمز × لوصلة قابلة للبرمجة و • لوصلة ثابتة.",
+            "en": "A Combinational Circuit has n inputs and m outputs, where outputs depend strictly on present inputs (gates only, no memory). A Minterm (m_i) is a product term containing every variable once (true or complemented) that equals 1 for exactly one row i (e.g., m_0 = X'Y'Z' .. m_7 = XYZ), written as F = Σm(1, 2, 4, 7). Programmable Logic Devices (PLDs) contain an AND array feeding an OR array, hardware-programmed by blowing unwanted internal fuses; in schematics, × marks a programmable link and • marks a fixed connection."
           },
           "table": {
             "headers": {
               "ar": [
-                "الجهاز",
+                "نوع PLD",
                 "مصفوفة AND",
                 "مصفوفة OR",
-                "المرونة"
+                "المرونة ومشاركة الحدود",
+                "مثال من المحاضرة"
               ],
               "en": [
                 "PLD Type",
                 "AND Array",
                 "OR Array",
-                "Flexibility"
+                "Flexibility & Sharing",
+                "Lecture Example"
               ]
             },
             "rows": [
               [
                 "PROM",
-                "Fixed (n×2ⁿ Decoder)",
-                "Programmable",
-                "All minterms generated"
+                "ثابتة (Fixed = n×2^n Decoder)",
+                "قابلة للبرمجة (Programmable)",
+                "تولّد كل الـ 2^n minterms، ونوصل المطلوب لكل OR",
+                "A=Σm(5,6,7), B=Σm(3,5,6,7)"
               ],
               [
                 "PAL",
-                "Programmable",
-                "Fixed",
-                "Only needed product terms"
+                "قابلة للبرمجة (Programmable)",
+                "ثابتة (Fixed)",
+                "تولّد الحدود المطلوبة فقط؛ كل OR له حدود ثابتة ولا مشاركة",
+                "A=XY+XZ', B=XY'+YZ'"
               ],
               [
                 "PLA",
-                "Programmable",
-                "Programmable",
-                "Most flexible (shares terms)"
+                "قابلة للبرمجة (Programmable)",
+                "قابلة للبرمجة (Programmable)",
+                "الأكثر مرونة؛ يمكن مشاركة نفس حد AND بين عدة مخارج!",
+                "A=XY+XZ', B=XY'+YZ+XZ' (XZ' مشترك)"
               ]
             ]
-          }
+          },
+          "keyPoints": [
+            {
+              "ar": "في مثال PROM: للدوال A = Σm(5,6,7) و B = Σm(3,5,6,7) نستخدم مفكك 3×8 (يولّد m_0..m_7) وبوابتَي OR قابلتين للبرمجة (لاحظ أن B هي دالة الأغلبية Majority: XY + XZ + YZ).",
+              "en": "PROM example: A = Σm(5,6,7) and B = Σm(3,5,6,7) use a 3-to-8 decoder (all 8 minterms) + 2 programmable OR gates (note B = XY + XZ + YZ is the majority function)."
+            },
+            {
+              "ar": "في مثال PLA: الحد XZ' مشترك بين الدالتين A و B، لذا نحتاج 4 بوابات AND قابلة للبرمجة فقط (XY, XZ', XY', YZ) بدلاً من 5، مما يوفّر بوابات.",
+              "en": "PLA example: product term XZ' is shared by both A and B, so only 4 programmable AND gates (XY, XZ', XY', YZ) are needed instead of 5."
+            }
+          ]
         },
         {
           "id": "l7-s2",
@@ -2717,11 +3143,117 @@
             "en": "Adders, Subtractors & 4-Bit Adder/Subtractor (Mode M)"
           },
           "body": {
-            "ar": "نصف الجامع (Half Adder) يجمع بتين: S = X ⊕ Y و C = X·Y. الجامع الكامل (Full Adder) يجمع ثلاث بتات (X, Y, Cin): S = X ⊕ Y ⊕ Cin و Cout = XY + Cin(X ⊕ Y)، ويُبنى من نصفي جامع وبوابة OR. نصف الطارح (Half Subtractor): D = X ⊕ Y و B = X'·Y. الطارح الكامل (Full Subtractor): D = A ⊕ B ⊕ Bin و Bout = A'B + (A ⊕ B)'Bin. بربط 4 جوامع كاملة مع بوابات XOR على مداخل B وإشارة وضع M (تُدخل أيضاً إلى C0): عند M = 0 يكون B ⊕ 0 = B و C0 = 0 ← جمع (A + B)؛ وعند M = 1 يكون B ⊕ 1 = B' و C0 = 1 ← طرح (A + B' + 1 = A − B).",
-            "en": "Half Adder: S = X ⊕ Y, C = XY. Full Adder: S = X ⊕ Y ⊕ Cin, Cout = XY + Cin(X ⊕ Y) (built from 2 HAs + OR). Half Subtractor: D = X ⊕ Y, B = X'Y. Full Subtractor: D = A ⊕ B ⊕ Bin, Bout = A'B + (A ⊕ B)'Bin. In a 4-bit Adder/Subtractor with mode M feeding XOR gates on B and C0: M=0 computes A + B; M=1 computes A + B' + 1 = A − B."
+            "ar": "الجامع النصفي (Half Adder) يجمع بتّين X, Y فقط (لا يقبل حمل سابق): S = X ⊕ Y و C = X·Y (بوابة XOR + بوابة AND). أما الجامع الكامل (Full Adder) فيجمع 3 بتّات (X, Y, C_in): S = Σm(1,2,4,7) = X ⊕ Y ⊕ C_in و C_out = Σm(3,5,6,7) = XY + XC_in + YC_in = XY + C_in(X ⊕ Y)، ويمكن بناؤه من جامعين نصفيين (2 Half Adders) + بوابة OR واحدة. الطارح النصفي (Half Subtractor) يطرح X - Y (المطروح منه Minuend ناقص المطروح Subtrahend): D = X ⊕ Y و B = X'·Y (استلاف فقط عند 0 - 1). والطارح الكامل (Full Subtractor) يحسب A - B - B_in (عندما يكون الناتج سالباً نضيف 2 ونضع B_out = 1): D = Σm(1,2,4,7) = A ⊕ B ⊕ B_in و B_out = Σm(1,2,3,7) = A'B + A'B_in + BB_in = A'B + (A ⊕ B)'B_in ويُبنى من طارحين نصفيين + بوابة OR.",
+            "en": "A Half Adder adds two bits X, Y (no carry-in): S = X ⊕ Y, C = X·Y (1 XOR + 1 AND). A Full Adder adds three bits (X, Y, C_in): S = Σm(1,2,4,7) = X ⊕ Y ⊕ C_in and C_out = Σm(3,5,6,7) = XY + XC_in + YC_in = XY + C_in(X ⊕ Y), buildable from 2 Half Adders + 1 OR gate. A Half Subtractor computes X - Y: D = X ⊕ Y, B = X'·Y. A Full Subtractor computes A - B - B_in (when negative, add 2 and set B_out = 1): D = Σm(1,2,4,7) = A ⊕ B ⊕ B_in and B_out = Σm(1,2,3,7) = A'B + A'B_in + BB_in = A'B + (A ⊕ B)'B_in, buildable from 2 Half Subtractors + 1 OR gate."
           },
           "formulaLatex": "S = X \\oplus Y \\oplus C_{\\text{in}}, \\quad C_{\\text{out}} = XY + C_{\\text{in}}(X \\oplus Y), \\quad B_{\\text{out}} = \\overline{A}B + \\overline{(A \\oplus B)}B_{\\text{in}}",
-          "diagramId": "adder-subtractor-4bit"
+          "diagramId": "adder-subtractor-4bit",
+          "keyPoints": [
+            {
+              "ar": "الجامع الموازي 4-Bit Ripple-Carry Adder: يستخدم 4 جوامع كاملة (FA0..FA3) حيث C_0 = 0 ويتدفق الحمل (Ripples) من كل مرحلة للتالية C_1→C_2→C_3→C_4، والناتج الكامل 5 بتّات هو C_4 S_3 S_2 S_1 S_0.",
+              "en": "4-Bit Parallel (Ripple-Carry) Adder: cascades 4 Full Adders (C_0 = 0) where carry ripples stage-by-stage C_1→C_2→C_3→C_4; the complete 5-bit sum is C_4 S_3 S_2 S_1 S_0."
+            },
+            {
+              "ar": "دائرة الجمع/الطرح 4-Bit Adder/Subtractor بمدخل الوضع M: نمرّر كل بت B_i عبر بوابة XOR مع M ونربط C_0 = M. عند M = 0 يكون B ⊕ 0 = B و C_0 = 0 فتجمع الدائرة A + B؛ وعند M = 1 يكون B ⊕ 1 = B' و C_0 = 1 فتحسب A + B' + 1 = A - B (وبالنسبة للأعداد غير المؤشّرة A ≥ B يُهمَل الحمل النهائي C_4 = 1).",
+              "en": "4-Bit Adder/Subtractor with Mode M: XOR each B_i with M and set C_0 = M. When M = 0: B ⊕ 0 = B, C_0 = 0 → computes A + B. When M = 1: B ⊕ 1 = B', C_0 = 1 → computes A + B' + 1 = A - B (for unsigned A ≥ B, discard final carry C_4 = 1)."
+            }
+          ],
+          "table": {
+            "headers": {
+              "ar": [
+                "A / X",
+                "B / Y",
+                "C_in / B_in",
+                "FA: S",
+                "FA: C_out",
+                "FS: D",
+                "FS: B_out"
+              ],
+              "en": [
+                "A / X",
+                "B / Y",
+                "C_in / B_in",
+                "FA: S",
+                "FA: C_out",
+                "FS: D",
+                "FS: B_out"
+              ]
+            },
+            "rows": [
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "1",
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            ]
+          }
         },
         {
           "id": "l7-s3",
@@ -2730,10 +3262,16 @@
             "en": "Decoders, 7-Segment Display & Encoders"
           },
           "body": {
-            "ar": "مفكك الشفرة n-to-2ⁿ له n مدخل و 2ⁿ مخرج يفعّل مخرجاً واحداً فقط (يمثل المينتيرم المقابل) عند تفعيل E = 1؛ ويمكن بناء مفكك 3×8 من مفككين 2×4 باستخدام MSB كإشارة تمكين (X' و X)، وتنفيذ أي دالة بولية بربط مخارج المينتيرم المطلوبة ببوابة OR. في مفكك BCD-to-7-Segment (مداخل ABCD حيث A = MSB و 10–15 حالات Don't Care): a = A + C + BD + B'D' و g = A + BC' + CD' + B'C. المشفر (2ⁿ-to-n Encoder) يعمل عكس المفكك (في 4-to-2: X = D2 + D3 و Y = D1 + D3)، بينما يتعامل مشفر الأولوية (Priority Encoder) مع تفعيل أكثر من دخل باختيار الأعلى أولوية.",
-            "en": "An n-to-2^n Decoder activates one output (minterm) at a time when Enable E=1; any Boolean function can be built from a decoder + OR gates. For BCD-to-7-Segment (A=MSB, 10–15 don't cares): a = A + C + BD + B'D' and g = A + BC' + CD' + B'C. An Encoder is the inverse (4-to-2: X = D2 + D3, Y = D1 + D3); a Priority Encoder resolves multiple simultaneous active inputs by encoding the highest-priority one."
+            "ar": "مفكك التشفير (Decoder) يحوّل n مدخل إلى 2^n مخرج بحيث يفعّل مخرجاً واحداً فقط يطابق القيمة الثنائية للمدخل (مع مدخل تمكين Enable E: عند E=1 يعمل وعند E=0 تتوقف المخارج). في مفكك 2-to-4 تكون المخارج هي الـ minterms الأربعة (F_0=X'Y', F_1=X'Y, F_2=XY', F_3=XY). ويُستخدم في فك عناوين الذاكرة وشاشات 7-Segment وبناء أي دالة منطقية بإضافة بوابة OR لكل مخرج (مثال: بناء Full Adder بمفكك 3×8 وبوابتَي OR: S = m_1+m_2+m_4+m_7 و C_out = m_3+m_5+m_6+m_7). كما يمكن توسيع المفككات بتوصيلها معاً: مفكك 3×8 يُبنى من مفككين 2×4 يُفعَّل العلوي بـ E=X' والسفلي بـ E=X؛ ومفكك 4×16 يُبنى من 5 مفككات 2×4 (أربعة لـ LSBs وخامس لـ MSBs يفعّل أحدها).",
+            "en": "A binary n-to-2^n Decoder activates exactly one of 2^n outputs matching the binary input value (controlled by Enable E). A 2-to-4 decoder outputs all four minterms (F_0=X'Y' .. F_3=XY). Decoders are used in memory address decoding, 7-segment displays, and implementing any Boolean function via one OR gate per output (e.g., Full Adder from 3×8 decoder + two 4-input ORs). Larger decoders cascade from smaller ones: a 3×8 decoder uses two 2×4 decoders enabled by X' and X; a 4×16 decoder uses five 2×4 decoders (four for LSBs enabled by a fifth decoding the two MSBs)."
           },
-          "formulaLatex": "a = A + C + BD + \\overline{B}\\overline{D}, \\qquad g = A + B\\overline{C} + C\\overline{D} + \\overline{B}C"
+          "formulaLatex": "a = A + C + BD + \\overline{B}\\overline{D}, \\qquad g = A + B\\overline{C} + C\\overline{D} + \\overline{B}C",
+          "keyPoints": [
+            {
+              "ar": "المشفّر (Encoder) عكس المفكك (2^n مدخل → n مخرج، مدخل واحد فقط = 1): في مشفّر 4-to-2 يكون X = D_2 + D_3 و Y = D_1 + D_3 (المدخل D_0 لا يحتاج بوابة لأن خرجه 00). وفي مشفّر 8-to-3: X = D_4+D_5+D_6+D_7 (وزن 4)، Y = D_2+D_3+D_6+D_7 (وزن 2)، Z = D_1+D_3+D_5+D_7 (وزن 1). أما Priority Encoder فيتعامل مع تفعيل أكثر من مدخل معاً بتشفير الأعلى أولوية.",
+              "en": "An Encoder (2^n-to-n) is the inverse of a decoder: for 4-to-2, X = D_2 + D_3 and Y = D_1 + D_3 (D_0 needs no gate). For 8-to-3: X = D_4+D_5+D_6+D_7, Y = D_2+D_3+D_6+D_7, Z = D_1+D_3+D_5+D_7. A Priority Encoder handles multiple simultaneous active inputs by encoding the highest-priority one."
+            }
+          ]
         },
         {
           "id": "l7-s4",
@@ -2742,11 +3280,173 @@
             "en": "Multiplexers (MUX) & Demultiplexers (DEMUX)"
           },
           "body": {
-            "ar": "المضاعف (Multiplexer — «كثير إلى واحد») يختار أحد 2ⁿ مدخل بيانات لتمريره إلى مخرج واحد عبر n خطوط اختيار (Select Lines). في 4-to-1 MUX (الشريحة 74153، ولـ 16-to-1 الشريحة 74150): Y = S1'S0'·I0 + S1'S0·I1 + S1S0'·I2 + S1S0·I3. ويمكن تنفيذ أي دالة بـ 3 متغيرات باستخدام 4-to-1 MUX فقط بوضع متغيرين على Select والتعبير عن المداخل بدلالة المتغير الثالث (0 أو 1 أو C أو C'). أما مزيل المضاعفة (DEMUX — «واحد إلى كثير»، الشرائح 74155 لـ 1-to-4 و 74154 لـ 1-to-16) فيوجّه دخلاً واحداً D إلى أحد 2ⁿ مخارج حسب خطوط Select.",
-            "en": "A MUX ('many into one') routes one of 2^n inputs to 1 output via n select lines (4-to-1 IC: 74153; 16-to-1 IC: 74150). A 4-to-1 MUX implements any 3-variable Boolean function directly using 2 variables as selects and feeding 0, 1, C, or C' to I0–I3. A DEMUX ('one to many', ICs: 74155 1-to-4, 74154 1-to-16) steers one data input D to one of 2^n outputs."
+            "ar": "الناخب (Multiplexer / MUX = «كثير إلى واحد») يختار أحد 2^n مدخل بيانات ويوجهه لمخرج واحد Y بناءً على n خطوط اختيار (Select Lines). في 2-to-1 MUX: Y = S'I_0 + SI_1. وفي 4-to-1 MUX (شريحة 74153): Y = S_1'S_0'I_0 + S_1'S_0I_1 + S_1S_0'I_2 + S_1S_0I_3. وتُبنى الناخبات الأكبر من الأصغر: 8-to-1 MUX من اثنين 4-to-1 (يشتركان في S_1 S_0) + واحد 2-to-1 يتحكم فيه S_2؛ و 16-to-1 MUX (شريحة 74150) من خمسة 4-to-1 MUX. كما يُستخدم الـ MUX لتنفيذ أي دالة بوليانية مباشرة دون بوابات إضافية (باستثناء عاكس للمتغير الأخير): مثلاً لتنفيذ F(A,B,C) = Σm(1,2,6,7) بـ 4-to-1 MUX نضع S_1=A, S_0=B ونقارن كل زوج صفوف مع C فنجد I_0=C, I_1=C', I_2=0, I_3=1!",
+            "en": "A Multiplexer (MUX, 'many into one') routes one of 2^n data inputs to a single output Y via n select lines. 2-to-1 MUX: Y = S'I_0 + SI_1. 4-to-1 MUX (IC 74153): Y = S_1'S_0'I_0 + S_1'S_0I_1 + S_1S_0'I_2 + S_1S_0I_3. Cascading: an 8-to-1 MUX uses two 4-to-1 MUXes (sharing S_1 S_0) feeding a 2-to-1 MUX (select S_2); a 16-to-1 MUX (IC 74150) uses five 4-to-1 MUXes. Implementing Boolean functions with a MUX: e.g., F(A,B,C) = Σm(1,2,6,7) on a 4-to-1 MUX with S_1=A, S_0=B gives I_0=C, I_1=C', I_2=0, I_3=1 (only one inverter for C'!)."
           },
           "formulaLatex": "Y_{4:1} = \\overline{S_1}\\overline{S_0}I_0 + \\overline{S_1}S_0I_1 + S_1\\overline{S_0}I_2 + S_1S_0I_3",
-          "diagramId": "mux-4to1"
+          "diagramId": "mux-4to1",
+          "keyPoints": [
+            {
+              "ar": "موزّع البيانات (Demultiplexer / DEMUX = «واحد إلى كثير»): عكس الـ MUX، يوجّه مدخل بيانات واحد D إلى أحد 2^n مخارج حسب خطوط الاختيار. في 1-to-4 DEMUX: Y_0 = S_1'S_0'D، Y_1 = S_1'S_0D، Y_2 = S_1S_0'D، Y_3 = S_1S_0D (وكل المخارج الأخرى = 0). أشهر الشرائح: 74155 (1-to-4) و 74154 (1-to-16). تطبيقاته: طرف الاستقبال في الاتصالات مع MUX، توجيه خرج ALU لأحد المسجلات، وتحويل التسلسلي إلى متوازٍ (Serial-to-Parallel) بربط خطوط الاختيار بعدّاد.",
+              "en": "Demultiplexer (DEMUX, 'one to many'): reverses a MUX, steering 1 input D to one of 2^n outputs. 1-to-4 DEMUX: Y_0=S_1'S_0'D, Y_1=S_1'S_0D, Y_2=S_1S_0'D, Y_3=S_1S_0D (unselected outputs = 0). Commercial ICs: 74155 (1-to-4) and 74154 (1-to-16). Applications: communication receivers paired with a MUX, routing ALU outputs to registers, and serial-to-parallel conversion using a counter on select lines."
+            }
+          ]
+        },
+        {
+          "id": "l7-s5",
+          "title": {
+            "ar": "مفكك شاشة القطاعات السبعة (BCD to 7-Segment Decoder)",
+            "en": "Seven-Segment Decoder (BCD to 7-Segment)"
+          },
+          "body": {
+            "ar": "تعرض شاشة 7-Segment الأرقام العشرية 0–9 بإضاءة توليفة من سبعة قطاعات LED أو LCD (من a إلى g). المداخل هي شيفرة BCD المكوّنة من 4 بتّات ABCD (حيث A هو MSB بوزن 8 و D هو LSB بوزن 1). وبما أن القيم 10–15 (1010 إلى 1111) لا تحدث أبداً في BCD، نعاملها كحالات غير مهمة (Don't Cares) عند التبسيط بخريطة كارنو فنحصل على أبسط معادلات ممكنة، ومن أشهرها القطاع العلوي a = A + C + BD + B'D' والقطاع الأوسط g = A + BC' + CD' + B'C.",
+            "en": "A seven-segment display shows decimal digits 0–9 by illuminating combinations of seven LED/LCD segments (a through g). Inputs are the 4-bit BCD code ABCD (A = MSB weight 8, D = LSB weight 1). Since codes 10–15 (1010–1111) never occur in BCD, they are treated as Don't Cares during K-map simplification, yielding compact equations such as top segment a = A + C + BD + B'D' and middle segment g = A + BC' + CD' + B'C."
+          },
+          "formulaLatex": "a = A + C + BD + B'D', \\qquad g = A + BC' + CD' + B'C",
+          "table": {
+            "headers": {
+              "ar": [
+                "الرقم",
+                "ABCD (BCD)",
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              "en": [
+                "Digit",
+                "ABCD (BCD)",
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ]
+            },
+            "rows": [
+              [
+                "0",
+                "0000",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0001",
+                "0",
+                "1",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "2",
+                "0010",
+                "1",
+                "1",
+                "0",
+                "1",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "3",
+                "0011",
+                "1",
+                "1",
+                "1",
+                "1",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "4",
+                "0100",
+                "0",
+                "1",
+                "1",
+                "0",
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "5",
+                "0101",
+                "1",
+                "0",
+                "1",
+                "1",
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "6",
+                "0110",
+                "1",
+                "0",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "7",
+                "0111",
+                "1",
+                "1",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "8",
+                "1000",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "9",
+                "1001",
+                "1",
+                "1",
+                "1",
+                "1",
+                "0",
+                "1",
+                "1"
+              ]
+            ]
+          },
+          "keyPoints": [
+            {
+              "ar": "تحقق سريع من المعادلات: للرقم 4 (0100): a = 0+0+(1·0)+(0·1) = 0 ✓ (العلوي مطفأ)؛ وللرقم 7 (0111): g = 0+(1·0)+(1·0)+(0·1) = 0 ✓ (الأوسط مطفأ)؛ وللرقم 6 (0110): كل القطاعات مضاءة عدا b.",
+              "en": "Quick equation check: for digit 4 (0100), a = 0+0+0+0 = 0 ✓; for digit 7 (0111), g = 0+0+0+0 = 0 ✓; for digit 6 (0110), all segments are ON except b."
+            }
+          ]
         }
       ],
       "callouts": [
@@ -2952,6 +3652,16 @@
             "term": "Priority Encoder",
             "ar": "مشفر يتعامل مع تفعيل عدة مداخل في آن واحد بتشفير المدخل ذي الأولوية الأعلى.",
             "en": "An encoder that handles multiple active inputs by outputting the binary code of the highest-priority one."
+          },
+          {
+            "term": "PROM / PAL / PLA",
+            "ar": "أنواع PLDs: في PROM مصفوفة AND ثابتة و OR مبرمجة؛ في PAL العكس؛ وفي PLA كلتاهما قابلتان للبرمجة مع مشاركة الحدود.",
+            "en": "PLD types: PROM (fixed AND, programmable OR), PAL (programmable AND, fixed OR), PLA (both programmable with shared terms)."
+          },
+          {
+            "term": "DEMUX",
+            "ar": "موزّع بيانات (واحد إلى كثير): يوجّه مدخلاً واحداً D إلى أحد 2^n مخارج حسب خطوط الاختيار (مثل 74155 و 74154).",
+            "en": "Demultiplexer (1-to-many): steers a single data input D to one of 2^n outputs via select lines (e.g., 74155, 74154)."
           }
         ],
         "commonMistakes": [

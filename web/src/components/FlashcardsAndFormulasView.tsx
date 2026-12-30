@@ -177,7 +177,7 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
             </button>
 
             <span className="badge badge-section mono" style={{ padding: "6px 14px", fontSize: "0.86rem" }}>
-              {safeIdx + 1} / {deck.length} • {activeCard.lectureId} • {activeCard.id}
+              {safeIdx + 1} / {deck.length} • {activeCard.lectureId}
             </span>
 
             <button type="button" className="btn-outline" onClick={goNext}>
@@ -191,7 +191,7 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
               {/* FRONT */}
               <div className="neu-card flip-face">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span className="badge badge-blue mono">{activeCard.lectureId} • {activeCard.id}</span>
+                  <span className="badge badge-blue mono">{activeCard.lectureId}</span>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span className="badge badge-amber">{lang === "ar" ? "السؤال / المصطلح" : "Question / Term"}</span>
                     <button
@@ -228,7 +228,7 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span className="badge badge-green">{lang === "ar" ? "الإجابة والشرح" : "Answer & Explanation"}</span>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <span className="badge badge-blue mono">{activeCard.lectureId} • {activeCard.id}</span>
+                    <span className="badge badge-blue mono">{activeCard.lectureId}</span>
                     <button
                       type="button"
                       className="icon-squircle"
