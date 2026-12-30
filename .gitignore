@@ -3,6 +3,7 @@ web/node_modules/
 web/dist/
 web/public/pdfs/
 web/public/summaries/
+web/public/qbank/
 web/public/pdfjs/
 
 # OS / Editor

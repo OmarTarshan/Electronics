@@ -1,0 +1,3390 @@
+{
+  "groups": [
+    {
+      "id": "L1-L2",
+      "titleAr": "المحاضرتان 1 و 2 (الأنظمة العددية ومقدمة الدوائر)",
+      "titleEn": "Lectures 1–2 (Number Systems & Logic Circuits)",
+      "total": 150,
+      "unsolvedPdf": "qbank-L1-L2-unsolved.pdf",
+      "solvedPdf": "qbank-L1-L2-solved.pdf"
+    },
+    {
+      "id": "L3-L4",
+      "titleAr": "المحاضرتان 3 و 4 (البوابات المنطقية والجبر البولياني)",
+      "titleEn": "Lectures 3–4 (Logic Gates & Boolean Algebra)",
+      "total": 150,
+      "unsolvedPdf": "qbank-L3-L4-unsolved.pdf",
+      "solvedPdf": "qbank-L3-L4-solved.pdf"
+    },
+    {
+      "id": "L5-L7",
+      "titleAr": "المحاضرات 5 إلى 7 (الترانزستور، ICs، والدوائر التوافقية)",
+      "titleEn": "Lectures 5–7 (BJT Switch, ICs & Combinational Circuits)",
+      "total": 120,
+      "unsolvedPdf": "qbank-L5-L7-unsolved.pdf",
+      "solvedPdf": "qbank-L5-L7-solved.pdf"
+    }
+  ],
+  "items": [
+    {
+      "id": "qb-L1-L2-tf-1",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #1",
+      "prompt": "(101)2 and (101)8 represent the same value.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: لأن (101)2 = 4 + 1 = 5 بالعشري، بينما (101)8 = 64 + 1 = 65 بالعشري؛ الأساس يغيّر قيمة العدد كلياً."
+    },
+    {
+      "id": "qb-L1-L2-tf-2",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #2",
+      "prompt": "The digit 8 can appear in a valid octal number.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: النظام الثماني (Base 8) يستخدم الأرقام من 0 إلى 7 فقط، لذا لا يمكن ظهور الرقم 8 أو 9 فيه."
+    },
+    {
+      "id": "qb-L1-L2-tf-3",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #3",
+      "prompt": "The largest unsigned number that can be written with 7 bits is 127.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: أكبر عدد غير مؤشّر بـ n بت هو 2^n − 1، ومع n = 7 يكون 2^7 − 1 = 128 − 1 = 127."
+    },
+    {
+      "id": "qb-L1-L2-tf-4",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #4",
+      "prompt": "One hexadecimal digit replaces exactly 3 bits.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: كل خانة سداسي عشر (Hex, base 16 = 2^4) تمثّل 4 بتّات، أما 3 بتّات فتخص النظام الثماني (Octal)."
+    },
+    {
+      "id": "qb-L1-L2-tf-5",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #5",
+      "prompt": "In the octal system, the weight of position −2 (second place after the point) is 1/64.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: في الأساس 8 وزن الموضع −2 بعد الفاصلة هو 8^(−2) = 1 / 64."
+    },
+    {
+      "id": "qb-L1-L2-tf-6",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #6",
+      "prompt": "(FF)16 = (377)8.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: (FF)16 = 1111 1111 بالثنائي، نجمّع كل 3 بتّات من اليمين: 011 111 111 = (377)8 (= 255 بالعشري)."
+    },
+    {
+      "id": "qb-L1-L2-tf-7",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #7",
+      "prompt": "The decimal fraction 0.1 has a finite (terminating) binary representation.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: الكسر 0.1 = 1/10 يحتوي على العامل الأولي 5 في المقام (وليس قوة للعدد 2)، لذا يتكرر إلى ما لا نهاية في الثنائي: 0.0001100110011..."
+    },
+    {
+      "id": "qb-L1-L2-tf-8",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #8",
+      "prompt": "(0.375)10 = (0.011)2.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: 0.011 بالثنائي = 0×0.5 + 1×0.25 + 1×0.125 = 0.375 بالعشري."
+    },
+    {
+      "id": "qb-L1-L2-tf-9",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #9",
+      "prompt": "When a decimal integer is converted to binary by repeated division by 2, the first remainder obtained is the MSB.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: عند القسمة المتكررة على 2، أول باقٍ نحصل عليه هو البت الأقل أهمية (LSB)، وآخر باقٍ هو MSB."
+    },
+    {
+      "id": "qb-L1-L2-tf-10",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #10",
+      "prompt": "When a decimal fraction is converted by repeated multiplication by the base, the integer carries are read from top to bottom.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: في تحويل الكسور بالضرب المتكرر في الأساس نأخذ الأجزاء الصحيحة (Carries) بالترتيب من أعلى إلى أسفل."
+    },
+    {
+      "id": "qb-L1-L2-tf-11",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #11",
+      "prompt": "To convert binary to octal, the bits are grouped in threes starting from the binary point.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: نبدأ التجميع ثلاثياً من الفاصلة الثنائية للخارج (يساراً للصحيح ويميناً للكسر) لأن 8 = 2^3."
+    },
+    {
+      "id": "qb-L1-L2-tf-12",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #12",
+      "prompt": "(2B)16 = (53)8.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: (2B)16 = 0010 1011 بالثنائي، بتجميع كل 3 بتّات من اليمين: 101 011 = (53)8 (= 43 بالعشري)."
+    },
+    {
+      "id": "qb-L1-L2-tf-13",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #13",
+      "prompt": "Octal-to-hexadecimal conversion can be done directly digit by digit, without an intermediate step.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: لأن 16 ليست قوة صحيحة للعدد 8؛ نحول عبر الثنائي كوسيط (Octal → Binary → Hex)."
+    },
+    {
+      "id": "qb-L1-L2-tf-14",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #14",
+      "prompt": "In binary addition, 1 + 1 + 1 = 11 (sum 1, carry 1).",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: 1 + 1 + 1 = 3 بالعشري = (11)2، أي المجموع 1 والحمل (Carry) 1."
+    },
+    {
+      "id": "qb-L1-L2-tf-15",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #15",
+      "prompt": "(10110)2 + (01101)2 = (100011)2.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: 10110 (22) + 01101 (13) = 35 بالعشري = (100011)2 (32 + 2 + 1)."
+    },
+    {
+      "id": "qb-L1-L2-tf-16",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #16",
+      "prompt": "The 8-bit 2's complement of 00000000 is 00000000 (the carry out of the MSB is discarded).",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: المتمم الأول لـ 00000000 هو 11111111، وبإضافة 1 نحصل على 1 00000000 ونهمل الحمل خارج MSB فيبقى 00000000."
+    },
+    {
+      "id": "qb-L1-L2-tf-17",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #17",
+      "prompt": "The 1's complement of a number is obtained by adding 1 to its 2's complement.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: العكس هو الصحيح؛ المتمم الثاني = المتمم الأول + 1 عند خانة LSB."
+    },
+    {
+      "id": "qb-L1-L2-tf-18",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #18",
+      "prompt": "The 8-bit 2's complement of 00101101 is 11010010.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: المتمم الأول لـ 00101101 هو 11010010، وبإضافة 1 يكون المتمم الثاني هو 11010011."
+    },
+    {
+      "id": "qb-L1-L2-tf-19",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #19",
+      "prompt": "In 8-bit true magnitude format, 10101010 represents −42.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: في صيغة True Magnitude البت MSB = 1 (سالب)، والمقدار 0101010 = 32 + 8 + 2 = 42، إذن الناتج −42."
+    },
+    {
+      "id": "qb-L1-L2-tf-20",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #20",
+      "prompt": "In 2's complement subtraction, the carry out of the MSB is added back to the LSB.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: في الطرح بالمتمم الثاني يُهمَل (يُتجاهل) أي حمل يخرج من خانة MSB ولا يُضاف إلى LSB."
+    },
+    {
+      "id": "qb-L1-L2-tf-21",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #21",
+      "prompt": "If the sign bit of a 2's complement sum is 1, the result is negative and its magnitude is found by taking the 2's complement of the sum.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: إذا كان بت الإشارة للناتج = 1 فالناتج سالب، ولإيجاد مقداره نأخذ المتمم الثاني للناتج."
+    },
+    {
+      "id": "qb-L1-L2-tf-22",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #22",
+      "prompt": "The operation −A − (−B) is evaluated by rewriting it as B − A.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: رياضياً −A − (−B) = −A + B = B − A، فنحوّلها لعملية طرح مباشرة B + 2's(A)."
+    },
+    {
+      "id": "qb-L1-L2-tf-23",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #23",
+      "prompt": "(10010)2 ÷ (110)2 = (11)2.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: (10010)2 = 18 و (110)2 = 6، وناتج القسمة 18 ÷ 6 = 3 = (11)2."
+    },
+    {
+      "id": "qb-L1-L2-tf-24",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #24",
+      "prompt": "(101)2 × (111)2 = (100011)2.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: (101)2 = 5 و (111)2 = 7، وحاصل الضرب 5 × 7 = 35 = (100011)2 (32 + 2 + 1)."
+    },
+    {
+      "id": "qb-L1-L2-tf-25",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #25",
+      "prompt": "If both operands have a sign bit of 1, their product is negative.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: سالب × سالب = موجب؛ وبقاعدة بت الإشارة 1 + 1 = 10 فنأخذ LSB = 0 أي موجب."
+    },
+    {
+      "id": "qb-L1-L2-tf-26",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #26",
+      "prompt": "Any 3-digit hexadecimal number is at most 4095 in decimal.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: أكبر عدد من 3 خانات سداسي عشر هو (FFF)16 = 16^3 − 1 = 4096 − 1 = 4095."
+    },
+    {
+      "id": "qb-L1-L2-tf-27",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #27",
+      "prompt": "(17.4)8 = (15.5)10.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: (17.4)8 = 1×8 + 7×1 + 4/8 = 8 + 7 + 0.5 = 15.5."
+    },
+    {
+      "id": "qb-L1-L2-tf-28",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #28",
+      "prompt": "(1101.11)2 = (13.3)10.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: (1101.11)2 = 8 + 4 + 1 + 0.5 + 0.25 = 13.75 وليس 13.3."
+    },
+    {
+      "id": "qb-L1-L2-tf-29",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #29",
+      "prompt": "A 16-bit binary number can always be written with exactly 4 hexadecimal digits.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: كل 4 بتّات تقابل خانة Hex واحدة، لذا 16 ÷ 4 = 4 خانات Hex بالضبط."
+    },
+    {
+      "id": "qb-L1-L2-tf-30",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #30",
+      "prompt": "(100)16 = (256)10 = (400)8.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: (100)16 = 1×16^2 = 256، وفي الثماني 4×8^2 = 4×64 = 256 = (400)8."
+    },
+    {
+      "id": "qb-L1-L2-tf-31",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #31",
+      "prompt": "The output of a combinational logic circuit depends only on its present inputs.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: الدائرة التوافقية (Combinational) بلا ذاكرة، فخرجها يعتمد على المداخل الحالية فقط."
+    },
+    {
+      "id": "qb-L1-L2-tf-32",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #32",
+      "prompt": "A full adder is a sequential circuit because it produces a carry output.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: الجامع الكامل (Full Adder) دائرة توافقية (Combinational) لأن السّم والحمل يعتمدان على المداخل الحالية فقط بلا ذاكرة."
+    },
+    {
+      "id": "qb-L1-L2-tf-33",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #33",
+      "prompt": "A shift register is a sequential circuit.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: مسجّل الإزاحة (Shift Register) يخزّن البتّات داخل قلابات (Flip-Flops) فهو دائرة تتابعية (Sequential)."
+    },
+    {
+      "id": "qb-L1-L2-tf-34",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #34",
+      "prompt": "A multiplexer contains memory elements.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: الناخب (Multiplexer) دائرة توافقية تتكون من بوابات منطقية فقط بدون أي عناصر ذاكرة."
+    },
+    {
+      "id": "qb-L1-L2-tf-35",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #35",
+      "prompt": "In a synchronous sequential circuit, the memory changes state only at instants set by a clock signal.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: في الدوائر التتابعية المتزامنة (Synchronous) تتغير حالة الذاكرة فقط عند لحظات نبضة الساعة (Clock)."
+    },
+    {
+      "id": "qb-L1-L2-tf-36",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #36",
+      "prompt": "An analogue signal can take any value between two limits.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: الإشارة التناظرية (Analogue) متصلة ويمكنها أخذ أي قيمة ضمن المدى بين الحدّين."
+    },
+    {
+      "id": "qb-L1-L2-tf-37",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #37",
+      "prompt": "Small amounts of noise change the logic value of a digital signal.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: من أهم مميزات الإشارة الرقمية أنها تتجاهل الضوضاء الصغيرة ما دام الجهد لم يدخل المنطقة غير المعرّفة."
+    },
+    {
+      "id": "qb-L1-L2-tf-38",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #38",
+      "prompt": "For a typical 5 V logic gate, an input of 2.6 V is read reliably as Logic 1.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: في بوابة 5V، القيم بين 2V و 3V تقع في المنطقة غير المعرّفة (Undefined)، لذا 2.6V لا يُقرأ بشكل موثوق."
+    },
+    {
+      "id": "qb-L1-L2-tf-39",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #39",
+      "prompt": "In the 9 V example circuit (Logic 0 below 3 V, Logic 1 above 6 V), an input of 6.5 V is Logic 1.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بما أن Logic 1 فوق 6V و 6.5V > 6V، فإن المدخل يُقرأ Logic 1."
+    },
+    {
+      "id": "qb-L1-L2-tf-40",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #40",
+      "prompt": "An input left floating is effectively at Logic 0.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: المدخل العائم (Floating) ليس عند 0 ولا عند 1؛ إنه غير معرّف ويلتقط الضوضاء ويعطي خرجاً عشوائياً."
+    },
+    {
+      "id": "qb-L1-L2-tf-41",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #41",
+      "prompt": "With a pull-down resistor, pressing the button gives Logic 1 at the input.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: مع مقاومة Pull-Down يكون المدخل 0 عند فتح المفتاح، وعند ضغطه يتصل بالموجب فيصبح Logic 1."
+    },
+    {
+      "id": "qb-L1-L2-tf-42",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #42",
+      "prompt": "With a pull-up resistor, an unpressed button gives Logic 0 at the input.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: مع مقاومة Pull-Up يكون المدخل موصولاً بالموجب عبر المقاومة عند عدم الضغط فيقرأ Logic 1."
+    },
+    {
+      "id": "qb-L1-L2-tf-43",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #43",
+      "prompt": "In a pull-down circuit, the resistor prevents a short circuit between the supply and 0 V when the button is pressed.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: عند ضغط المفتاح تمنع المقاومة اتصال +VCC مباشرة بالأرضي 0V (تمنع قصر الدائرة Short Circuit)."
+    },
+    {
+      "id": "qb-L1-L2-tf-44",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #44",
+      "prompt": "A 2 kΩ pull-down resistor on a 5 V supply carries 2.5 mA when the button is pressed.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بقانون أوم I = V / R = 5V / 2000Ω = 0.0025A = 2.5 mA."
+    },
+    {
+      "id": "qb-L1-L2-tf-45",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #45",
+      "prompt": "Increasing a pull-up resistor from 10 kΩ to 100 kΩ always makes the Logic 1 level more reliable.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: المقاومة الكبيرة جداً (100 kΩ) تسبب هبوط جهد كبيراً I·R بسبب تيار الدخل، ما قد يُسقط الجهد للمنطقة غير المعرّفة أو Logic 0."
+    },
+    {
+      "id": "qb-L1-L2-tf-46",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #46",
+      "prompt": "The transfer characteristic of a logic gate is a graph of output current against input voltage.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: منحنى Transfer Characteristic هو رسم جهد الخرج Vout مقابل جهد الدخل Vin (وليس تيار الخرج)."
+    },
+    {
+      "id": "qb-L1-L2-tf-47",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #47",
+      "prompt": "For a NOT gate, the transfer characteristic falls from a high output to a low output as Vin increases.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: لأن بوابة NOT تعكس الدخل؛ يبدأ Vout مرتفعاً عند Vin المنخفض ثم يهبط إلى المنخفض عند ارتفاع Vin."
+    },
+    {
+      "id": "qb-L1-L2-tf-48",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #48",
+      "prompt": "The undefined (transition) region of a transfer characteristic is where the output changes most rapidly.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: في منطقة الانتقال (Transition Region) يتغير جهد الخرج بأقصى انحدار وسرعة بين حالتَي 1 و 0."
+    },
+    {
+      "id": "qb-L1-L2-tf-49",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #49",
+      "prompt": "The output of a latch can remain unchanged after its inputs change.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: الماسك (Latch) دائرة تتابعية ذات ذاكرة، لذا قد يحتفظ بحالته السابقة حتى بعد تغير المداخل."
+    },
+    {
+      "id": "qb-L1-L2-tf-50",
+      "group": "L1-L2",
+      "kind": "tf",
+      "num": "T/F #50",
+      "prompt": "Eight samples read as 1, 1, 0, 0, 1, 0, 1, 0 (first sample = MSB) represent the hexadecimal number CA.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: نقسم البتّات إلى مجموعتين رباعيتين: 1100 = 12 (C) و 1010 = 10 (A) → (CA)16."
+    },
+    {
+      "id": "qb-L1-L2-mcq-1",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #1",
+      "prompt": "(11011011)2 in decimal is:",
+      "options": [
+        "219",
+        "218",
+        "237",
+        "203"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نجمع أوزان خانات الـ 1 فقط: 128 + 64 + 16 + 8 + 2 + 1 = 219."
+    },
+    {
+      "id": "qb-L1-L2-mcq-2",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #2",
+      "prompt": "(0.6875)10 in binary is:",
+      "options": [
+        "0.1011",
+        "0.1101",
+        "0.0111",
+        "0.1110"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نضرب الكسر تكراراً في 2: 0.6875×2=1.375 (1)، 0.375×2=0.75 (0)، 0.75×2=1.5 (1)، 0.5×2=1.0 (1) ← نقرأ من أعلى لأسفل: 0.1011."
+    },
+    {
+      "id": "qb-L1-L2-mcq-3",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #3",
+      "prompt": "(473)8 in hexadecimal is:",
+      "options": [
+        "13B",
+        "1DB",
+        "13D",
+        "31B"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نحوّل للثنائي (كل خانة 3 بتّات): 4=100, 7=111, 3=011 ← 100111011، ثم نجمّع أربعات من اليمين: 0001 0011 1011 = 13B."
+    },
+    {
+      "id": "qb-L1-L2-mcq-4",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #4",
+      "prompt": "(A3.C)16 in decimal is:",
+      "options": [
+        "163.75",
+        "163.12",
+        "173.75",
+        "163.075"
+      ],
+      "correctIndex": 0,
+      "arExplain": "A=10 و C=12: القيمة = 10×16 + 3×1 + 12/16 = 160 + 3 + 0.75 = 163.75."
+    },
+    {
+      "id": "qb-L1-L2-mcq-5",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #5",
+      "prompt": "(1023)10 in hexadecimal is:",
+      "options": [
+        "3FF",
+        "3FE",
+        "400",
+        "1FF"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بالقسمة على 16: 1023÷16=63 والباقي 15 (F)، 63÷16=3 والباقي 15 (F)، 3÷16=0 والباقي 3 ← نقرأ من أسفل لأعلى: 3FF."
+    },
+    {
+      "id": "qb-L1-L2-mcq-6",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #6",
+      "prompt": "What is the minimum number of bits needed to write the unsigned decimal number 1000?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correctIndex": 1,
+      "arExplain": "بـ 9 بتّات أقصى عدد هو 2^9 − 1 = 511 (غير كافٍ)، وبـ 10 بتّات أقصى عدد هو 2^10 − 1 = 1023 ≥ 1000 ← إذن 10 بتّات."
+    },
+    {
+      "id": "qb-L1-L2-mcq-7",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #7",
+      "prompt": "The largest number that can be written with three octal digits is (in decimal):",
+      "options": [
+        "511",
+        "777",
+        "512",
+        "4095"
+      ],
+      "correctIndex": 0,
+      "arExplain": "أكبر عدد من 3 خانات ثمانية هو (777)8 = 8^3 − 1 = 512 − 1 = 511 بالعشري."
+    },
+    {
+      "id": "qb-L1-L2-mcq-8",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #8",
+      "prompt": "Which of the following is NOT a valid octal number?",
+      "options": [
+        "7031",
+        "7381",
+        "0",
+        "1777"
+      ],
+      "correctIndex": 1,
+      "arExplain": "العدد 7381 يحتوي على الرقم 8، وهو غير مسموح في النظام الثماني (المسموح 0–7 فقط)."
+    },
+    {
+      "id": "qb-L1-L2-mcq-9",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #9",
+      "prompt": "Which of the following equals 100 in decimal?",
+      "options": [
+        "(64)16",
+        "(144)8",
+        "(1100100)2",
+        "All of the above"
+      ],
+      "correctIndex": 3,
+      "arExplain": "نتحقق من الكل: (64)16 = 6×16+4 = 100، و (144)8 = 64+32+4 = 100، و (1100100)2 = 64+32+4 = 100 ← إذن All of the above."
+    },
+    {
+      "id": "qb-L1-L2-mcq-10",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #10",
+      "prompt": "The 8-bit 2's complement of 01101000 is:",
+      "options": [
+        "10011000",
+        "10010111",
+        "10011001",
+        "01101001"
+      ],
+      "correctIndex": 0,
+      "arExplain": "المتمم الأول لـ 01101000 هو 10010111، نضيف 1 لخانة LSB فنحصل على 10011000."
+    },
+    {
+      "id": "qb-L1-L2-mcq-11",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #11",
+      "prompt": "The 2's complement of the fractional number 0110.1100 is:",
+      "options": [
+        "1001.0100",
+        "1010.0011",
+        "1001.0011",
+        "1001.1100"
+      ],
+      "correctIndex": 0,
+      "arExplain": "المتمم الأول لـ 0110.1100 هو 1001.0011، ثم نضيف 1 لآخر بت يميناً (LSB) وليس للآحاد: 1001.0011 + 0.0001 = 1001.0100."
+    },
+    {
+      "id": "qb-L1-L2-mcq-12",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #12",
+      "prompt": "(1011.011)2 + (110.101)2 equals:",
+      "options": [
+        "10010.000",
+        "10001.000",
+        "10010.100",
+        "10001.110"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بالمحاذاة والجمع: 1011.011 (11.375) + 0110.101 (6.625) = 18.000 = 10010.000."
+    },
+    {
+      "id": "qb-L1-L2-mcq-13",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #13",
+      "prompt": "The 8-bit true magnitude representation of −37 is:",
+      "options": [
+        "10100101",
+        "11011011",
+        "11011010",
+        "00100101"
+      ],
+      "correctIndex": 0,
+      "arExplain": "المقدار 37 = 32 + 4 + 1 = 0100101 (7 بتّات)، وبما أنه سالب نضع بت الإشارة MSB = 1 ← 10100101."
+    },
+    {
+      "id": "qb-L1-L2-mcq-14",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #14",
+      "prompt": "The result of 50 − 75 in 8-bit true magnitude format is:",
+      "options": [
+        "10011001",
+        "11100111",
+        "00011001",
+        "11100110"
+      ],
+      "correctIndex": 0,
+      "arExplain": "50 − 75 = −25. المقدار 25 = 0011001 (7 بتّات) ومع بت الإشارة السالب 1 يصبح في True Magnitude: 10011001."
+    },
+    {
+      "id": "qb-L1-L2-mcq-15",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #15",
+      "prompt": "To compute 90 − 35 by the 2's complement method (8 bits), which number is added to 01011010?",
+      "options": [
+        "11011101",
+        "11011100",
+        "00100011",
+        "10100011"
+      ],
+      "correctIndex": 0,
+      "arExplain": "لحساب 90 − 35 نضيف إلى 90 المتمم الثاني للعدد 35: 35 = 00100011 ← المتمم الأول 11011100 ← +1 = 11011101."
+    },
+    {
+      "id": "qb-L1-L2-mcq-16",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #16",
+      "prompt": "(0.3)10 converted to octal (three fractional digits) is:",
+      "options": [
+        "0.231",
+        "0.246",
+        "0.213",
+        "0.324"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بالضرب المتكرر في 8: 0.3×8=2.4 (2)، 0.4×8=3.2 (3)، 0.2×8=1.6 (1) ← نقرأ من أعلى لأسفل: 0.231."
+    },
+    {
+      "id": "qb-L1-L2-mcq-17",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #17",
+      "prompt": "The weight of the MSB of a 12-bit unsigned binary integer is:",
+      "options": [
+        "2048",
+        "4096",
+        "1024",
+        "12"
+      ],
+      "correctIndex": 0,
+      "arExplain": "في عدد من 12 بتاً (المواضع 0 إلى 11)، وزن MSB هو 2^11 = 2048."
+    },
+    {
+      "id": "qb-L1-L2-mcq-18",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #18",
+      "prompt": "(1101)2 × (101)2 equals:",
+      "options": [
+        "1000001",
+        "111001",
+        "1000011",
+        "110001"
+      ],
+      "correctIndex": 0,
+      "arExplain": "(1101)2 = 13 و (101)2 = 5، والناتج 13 × 5 = 65 = 64 + 1 = (1000001)2."
+    },
+    {
+      "id": "qb-L1-L2-mcq-19",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #19",
+      "prompt": "(1100100)2 ÷ (101)2 equals:",
+      "options": [
+        "10100",
+        "10010",
+        "11001",
+        "1010"
+      ],
+      "correctIndex": 0,
+      "arExplain": "(1100100)2 = 100 و (101)2 = 5، وناتج القسمة 100 ÷ 5 = 20 = 16 + 4 = (10100)2."
+    },
+    {
+      "id": "qb-L1-L2-mcq-20",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #20",
+      "prompt": "Using the sign-bit rule, the product of an operand with sign bit 1 and one with sign bit 0 is:",
+      "options": [
+        "Negative",
+        "Positive",
+        "Zero",
+        "Cannot be determined"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نجمع بتّي الإشارة: 1 + 0 = 1 (الـ LSB هو 1)، إذن إشارة الناتج سالبة (Negative)."
+    },
+    {
+      "id": "qb-L1-L2-mcq-21",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #21",
+      "prompt": "Which decimal fraction has an exact, finite binary representation?",
+      "options": [
+        "0.1",
+        "0.2",
+        "0.625",
+        "0.3"
+      ],
+      "correctIndex": 2,
+      "arExplain": "0.625 = 5/8 = 5 / 2^3 (مقامه قوة للعدد 2)، لذا ينتهي بالثنائي بدقة: 0.101، أما 0.1 و 0.2 و 0.3 فلا تنتهي."
+    },
+    {
+      "id": "qb-L1-L2-mcq-22",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #22",
+      "prompt": "The 12-bit number 110110111011 written in octal and in hexadecimal is:",
+      "options": [
+        "66738 and DBB16",
+        "65738 and DBB16",
+        "66738 and DAB16",
+        "37668 and BBD16"
+      ],
+      "correctIndex": 0,
+      "arExplain": "للثماني (ثلاثيات): 110 110 111 011 = (6673)8. وللسداسي عشر (رباعيات): 1101 1011 1011 = (DBB)16."
+    },
+    {
+      "id": "qb-L1-L2-mcq-23",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #23",
+      "prompt": "How many hexadecimal digits are needed to write a 10-bit binary number?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "10"
+      ],
+      "correctIndex": 1,
+      "arExplain": "كل خانة Hex تمثّل 4 بتّات؛ 10 ÷ 4 = 2.5 ← نحتاج 3 خانات Hex (تغطي حتى 12 بتاً)."
+    },
+    {
+      "id": "qb-L1-L2-mcq-24",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #24",
+      "prompt": "(2026)10 in hexadecimal is:",
+      "options": [
+        "7EA",
+        "7AE",
+        "7DA",
+        "6EA"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بالقسمة على 16: 2026÷16=126 ر 10 (A)، 126÷16=7 ر 14 (E)، 7÷16=0 ر 7 ← من أسفل لأعلى: 7EA."
+    },
+    {
+      "id": "qb-L1-L2-mcq-25",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #25",
+      "prompt": "(1E.8)16 in binary is:",
+      "options": [
+        "11110.1",
+        "11101.1",
+        "11110.01",
+        "1110.1"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نستبدل كل خانة بـ 4 بتّات: 1=0001، E=1110، و 8=1000 بعد الفاصلة ← 11110.1000 = 11110.1."
+    },
+    {
+      "id": "qb-L1-L2-mcq-26",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #26",
+      "prompt": "The 1's complement of 1011.0010 is:",
+      "options": [
+        "0100.1101",
+        "0100.1110",
+        "1011.1101",
+        "0100.0010"
+      ],
+      "correctIndex": 0,
+      "arExplain": "المتمم الأول يعكس كل بت (0↔1): 1011.0010 تصبح 0100.1101."
+    },
+    {
+      "id": "qb-L1-L2-mcq-27",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #27",
+      "prompt": "In 8-bit true magnitude format, 11111111 represents:",
+      "options": [
+        "−127",
+        "−1",
+        "255",
+        "−128"
+      ],
+      "correctIndex": 0,
+      "arExplain": "MSB = 1 (سالب) والبتّات السبعة الباقية 1111111 = 127 ← إذن −127."
+    },
+    {
+      "id": "qb-L1-L2-mcq-28",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #28",
+      "prompt": "The range of numbers that can be represented in 8-bit true magnitude format is:",
+      "options": [
+        "−127 to +127",
+        "−128 to +127",
+        "0 to 255",
+        "−255 to +255"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بـ 7 بتّات للمقدار (0 إلى 127) وبت للإشارة يكون المدى من −127 إلى +127."
+    },
+    {
+      "id": "qb-L1-L2-mcq-29",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #29",
+      "prompt": "Taking the 2's complement of 00110110 twice gives:",
+      "options": [
+        "00110110",
+        "11001010",
+        "11001001",
+        "00110111"
+      ],
+      "correctIndex": 0,
+      "arExplain": "أخذ المتمم الثاني مرتين يعيد العدد الأصلي كما هو: −(−X) = X ← 00110110."
+    },
+    {
+      "id": "qb-L1-L2-mcq-30",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #30",
+      "prompt": "When 157 is converted to binary by repeated division by 2, the remainders in the order obtained (LSB first) are:",
+      "options": [
+        "1, 0, 1, 1, 1, 0, 0, 1",
+        "1, 0, 0, 1, 1, 1, 0, 1",
+        "1, 1, 0, 1, 1, 0, 0, 1",
+        "0, 1, 1, 1, 0, 0, 1, 1"
+      ],
+      "correctIndex": 0,
+      "arExplain": "157÷2=78 ر1، 78÷2=39 ر0، 39÷2=19 ر1، 19÷2=9 ر1، 9÷2=4 ر1، 4÷2=2 ر0، 2÷2=1 ر0، 1÷2=0 ر1 ← بالترتيب (LSB أولاً): 1,0,1,1,1,0,0,1."
+    },
+    {
+      "id": "qb-L1-L2-mcq-31",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #31",
+      "prompt": "Which of the following is a combinational circuit?",
+      "options": [
+        "Latch",
+        "Counter",
+        "Half adder",
+        "Shift register"
+      ],
+      "correctIndex": 2,
+      "arExplain": "الجامع النصفي (Half Adder) يتكون من بوابتي XOR و AND بلا ذاكرة، بينما Latch و Counter و Shift Register تتابعية."
+    },
+    {
+      "id": "qb-L1-L2-mcq-32",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #32",
+      "prompt": "Which of the following is a sequential circuit?",
+      "options": [
+        "Multiplexer",
+        "Full adder",
+        "Astable circuit",
+        "3-input AND gate"
+      ],
+      "correctIndex": 2,
+      "arExplain": "الدائرة غير المستقرة (Astable) من أمثلة الدوائر التتابعية، أما الباقي فدوائر توافقية."
+    },
+    {
+      "id": "qb-L1-L2-mcq-33",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #33",
+      "prompt": "The feature that makes a circuit sequential is:",
+      "options": [
+        "It contains more than two gates",
+        "A feedback path through memory elements",
+        "It uses NAND gates",
+        "It has more than one output"
+      ],
+      "correctIndex": 1,
+      "arExplain": "وجود مسار تغذية راجعة عبر عناصر ذاكرة (Feedback path through memory) هو ما يجعل الدائرة تتابعية."
+    },
+    {
+      "id": "qb-L1-L2-mcq-34",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #34",
+      "prompt": "For a typical 5 V gate, an input of 2.4 V is:",
+      "options": [
+        "Logic 0",
+        "Logic 1",
+        "Undefined",
+        "A short circuit"
+      ],
+      "correctIndex": 2,
+      "arExplain": "لبوابة 5V: أقل من 2V هو 0، وأعلى من 3V هو 1، إذن 2.4V في المنطقة غير المعرّفة (Undefined)."
+    },
+    {
+      "id": "qb-L1-L2-mcq-35",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #35",
+      "prompt": "In the 9 V example circuit, Logic 0 is any voltage:",
+      "options": [
+        "Below 3 V",
+        "Below 4.5 V",
+        "Between 3 V and 6 V",
+        "Above 6 V"
+      ],
+      "correctIndex": 0,
+      "arExplain": "في مثال دائرة 9V بالمحاضرة: Logic 0 أقل من 3V، و Logic 1 أعلى من 6V."
+    },
+    {
+      "id": "qb-L1-L2-mcq-36",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #36",
+      "prompt": "With a ±15 V power supply, an analogue signal can take:",
+      "options": [
+        "Only −15 V or +15 V",
+        "Any value between −15 V and +15 V",
+        "Only positive values up to 15 V",
+        "Only 0 V or 15 V"
+      ],
+      "correctIndex": 1,
+      "arExplain": "الإشارة التناظرية تتغير بشكل متصل وتأخذ أي قيمة بين حدّي التغذية −15V و +15V."
+    },
+    {
+      "id": "qb-L1-L2-mcq-37",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #37",
+      "prompt": "The nominal value of a pull-up or pull-down resistor, and its usual range, are:",
+      "options": [
+        "10 kΩ; 1–100 kΩ",
+        "100 Ω; 10–1000 Ω",
+        "1 MΩ; 0.5–10 MΩ",
+        "10 Ω; 1–100 Ω"
+      ],
+      "correctIndex": 0,
+      "arExplain": "القيمة الاسمية لمقاومة Pull-Up/Pull-Down هي 10 kΩ، والمدى المعتاد بين 1 kΩ و 100 kΩ."
+    },
+    {
+      "id": "qb-L1-L2-mcq-38",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #38",
+      "prompt": "With a pull-up resistor, pressing the button gives:",
+      "options": [
+        "Logic 1",
+        "Logic 0",
+        "An undefined level",
+        "A floating input"
+      ],
+      "correctIndex": 1,
+      "arExplain": "في دائرة Pull-Up، ضغط الزر يوصل المدخل مباشرة بالأرضي 0V فيعطي Logic 0."
+    },
+    {
+      "id": "qb-L1-L2-mcq-39",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #39",
+      "prompt": "A 3.3 kΩ pull-up resistor on a 5 V supply carries what current when the button is pressed?",
+      "options": [
+        "1.52 mA",
+        "0.66 mA",
+        "15.2 mA",
+        "16.5 mA"
+      ],
+      "correctIndex": 0,
+      "arExplain": "التيار عند ضغط الزر I = V / R = 5V / 3300Ω ≈ 1.52 mA."
+    },
+    {
+      "id": "qb-L1-L2-mcq-40",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #40",
+      "prompt": "The power dissipated in a 4.7 kΩ pull-down resistor (5 V supply) while the button is pressed is:",
+      "options": [
+        "5.32 mW",
+        "1.06 mW",
+        "0.94 mW",
+        "23.5 mW"
+      ],
+      "correctIndex": 0,
+      "arExplain": "القدرة المبددة P = V² / R = 25 / 4700 ≈ 5.32 mW."
+    },
+    {
+      "id": "qb-L1-L2-mcq-41",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #41",
+      "prompt": "A gate input draws 30 μA through a 47 kΩ pull-up resistor from 5 V. The input voltage and logic level are:",
+      "options": [
+        "3.59 V, Logic 1",
+        "1.41 V, Logic 0",
+        "3.59 V, undefined",
+        "4.97 V, Logic 1"
+      ],
+      "correctIndex": 0,
+      "arExplain": "هبوط الجهد VR = I·R = 30×10^(−6) × 47×10^3 = 1.41V ← إذن Vin = 5 − 1.41 = 3.59V (> 3V) أي Logic 1."
+    },
+    {
+      "id": "qb-L1-L2-mcq-42",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #42",
+      "prompt": "A gate input draws 50 μA. What is the largest pull-up resistor (5 V supply) that keeps the input at or above 3 V?",
+      "options": [
+        "40 kΩ",
+        "60 kΩ",
+        "100 kΩ",
+        "20 kΩ"
+      ],
+      "correctIndex": 0,
+      "arExplain": "لإبقاء Vin ≥ 3V يجب أن يكون VR = I·R ≤ 5 − 3 = 2V ← R_max = 2V / 50μA = 40 kΩ."
+    },
+    {
+      "id": "qb-L1-L2-mcq-43",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #43",
+      "prompt": "In the gate-test circuit, the potentiometer wiper is at 45 % of a 5 V track and feeds a NOT gate. The input voltage and output are:",
+      "options": [
+        "2.25 V, output uncertain",
+        "2.25 V, output 1",
+        "2.75 V, output 0",
+        "1.25 V, output 1"
+      ],
+      "correctIndex": 0,
+      "arExplain": "Vin = 0.45 × 5V = 2.25V، وهو داخل المنطقة غير المعرّفة (2–3V) لذا خرج البوابة غير مؤكد (Uncertain)."
+    },
+    {
+      "id": "qb-L1-L2-mcq-44",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #44",
+      "prompt": "At what fraction of the potentiometer track (5 V supply) is Vin exactly at the 2 V Logic-0 threshold?",
+      "options": [
+        "40 %",
+        "20 %",
+        "60 %",
+        "25 %"
+      ],
+      "correctIndex": 0,
+      "arExplain": "النسبة = Vin / VCC = 2V / 5V = 0.40 = 40%."
+    },
+    {
+      "id": "qb-L1-L2-mcq-45",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #45",
+      "prompt": "The transfer characteristic of a logic gate is a graph of:",
+      "options": [
+        "Vout against Vin",
+        "Iout against Vin",
+        "Vin against time",
+        "Power against supply voltage"
+      ],
+      "correctIndex": 0,
+      "arExplain": "منحنى Transfer Characteristic يرسم جهد الخرج Vout على الرأسي مقابل جهد الدخل Vin على الأفقي."
+    },
+    {
+      "id": "qb-L1-L2-mcq-46",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #46",
+      "prompt": "The main problem with a floating input is that it:",
+      "options": [
+        "Draws a large current",
+        "Has no defined level, picks up noise and gives erratic outputs",
+        "Always reads as Logic 1",
+        "Short-circuits the supply"
+      ],
+      "correctIndex": 1,
+      "arExplain": "المدخل العائم بلا مستوى محدد ويلتقط الضوضاء الكهربائية مسبباً خرجاً عشوائياً متذبذباً."
+    },
+    {
+      "id": "qb-L1-L2-mcq-47",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #47",
+      "prompt": "Six samples of a 5 V digital line read 0.3, 4.7, 4.9, 0.1, 4.8 and 0.2 V (first = MSB). The number is:",
+      "options": [
+        "2610 = 1A16",
+        "2210 = 1616",
+        "3710 = 2516",
+        "1310 = D16"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نصنّف العيّنات (<2V→0، >3V→1): 0, 1, 1, 0, 1, 0 ← 011010 بالثنائي = 16+8+2 = 26 بالعشري = 1A بالسداسي عشر."
+    },
+    {
+      "id": "qb-L1-L2-mcq-48",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #48",
+      "prompt": "One sample of a 5 V digital line reads 2.5 V. This bit:",
+      "options": [
+        "Is Logic 1",
+        "Is Logic 0",
+        "Cannot be decoded reliably",
+        "Is a parity error"
+      ],
+      "correctIndex": 2,
+      "arExplain": "الجهد 2.5V يقع في منتصف المنطقة غير المعرّفة (2–3V) فلا يمكن فك تشفير البت بشكل موثوق."
+    },
+    {
+      "id": "qb-L1-L2-mcq-49",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #49",
+      "prompt": "In the potential-divider view of a pull-down circuit, the push-button acts as:",
+      "options": [
+        "The upper resistor R1, either 0 Ω or virtually infinite",
+        "The lower resistor R2, fixed at 10 kΩ",
+        "A capacitor",
+        "The load resistor of the gate"
+      ],
+      "correctIndex": 0,
+      "arExplain": "في دائرة Pull-Down يعمل المفتاح كمقاومة علوية R1 قيمتها 0Ω عند الضغط وما لا نهاية تقريباً عند الفتح."
+    },
+    {
+      "id": "qb-L1-L2-mcq-50",
+      "group": "L1-L2",
+      "kind": "mcq",
+      "num": "MCQ #50",
+      "prompt": "A circuit gives output 0 for inputs 00 at one moment and output 1 for the same inputs 00 later. The circuit is:",
+      "options": [
+        "Combinational",
+        "Sequential",
+        "Analogue",
+        "Faulty, since logic circuits cannot do this"
+      ],
+      "correctIndex": 1,
+      "arExplain": "تغيّر الخرج لنفس المدخل 00 يعني أن الدائرة تعتمد على الحالة السابقة (لها ذاكرة) فهي Sequential."
+    },
+    {
+      "id": "qb-L3-L4-tf-1",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #1",
+      "prompt": "A logic gate with 6 inputs has a truth table of 64 rows.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: عدد صفوف جدول الحقيقة = 2^n، ومع n = 6 يكون 2^6 = 64 صفاً."
+    },
+    {
+      "id": "qb-L3-L4-tf-2",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #2",
+      "prompt": "A 4-input XNOR gate outputs 1 when exactly three of its inputs are 1.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: بوابة XNOR تعطي 1 عندما يكون عدد الوحايد زوجياً؛ ومع 3 وحايد (عدد فردي) يكون الخرج 0."
+    },
+    {
+      "id": "qb-L3-L4-tf-3",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #3",
+      "prompt": "A NAND gate whose inputs are all tied together behaves as an inverter.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: عند ربط مداخل NAND معاً نحصل على (A·A)' = A' وهو عمل العاكس (Inverter)."
+    },
+    {
+      "id": "qb-L3-L4-tf-4",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #4",
+      "prompt": "Three 2-input NAND gates are the minimum needed to build a 2-input AND gate.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: لبناء AND من NAND نحتاج بوابتين فقط (NAND ثم NAND كعاكس)، أما 3 بوابات فلبناء OR."
+    },
+    {
+      "id": "qb-L3-L4-tf-5",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #5",
+      "prompt": "A NOR gate is equivalent to an AND gate with inverted inputs.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بدي مورغان (A + B)' = A'·B'، فبوابة NOR تكافئ AND بمداخل معكوسة."
+    },
+    {
+      "id": "qb-L3-L4-tf-6",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #6",
+      "prompt": "An OR gate with bubbled (inverted) inputs is equivalent to a NOR gate.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: بوابة OR بمداخل معكوسة تعطي A' + B' = (A·B)' وهي تكافئ NAND وليس NOR."
+    },
+    {
+      "id": "qb-L3-L4-tf-7",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #7",
+      "prompt": "The identity x + yz = (x + y)(x + z) is valid in Boolean algebra even though it has no counterpart in ordinary algebra.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: قانون التوزيع الثاني (12b: توزيع OR على AND) صحيح في البولياني ولا نظير له في الجبر العادي."
+    },
+    {
+      "id": "qb-L3-L4-tf-8",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #8",
+      "prompt": "The dual of x + x'y = x + y is x(x' + y) = xy.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: نبدّل كل + ↔ · مع الحفاظ على المتغيرات والمتممات والأقواس فنحصل على x(x' + y) = xy."
+    },
+    {
+      "id": "qb-L3-L4-tf-9",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #9",
+      "prompt": "The dual of A + BC is AB + C.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: يجب وضع أقواس لحفظ الأولوية؛ ثنائي A + (BC) هو A·(B + C) وليس AB + C."
+    },
+    {
+      "id": "qb-L3-L4-tf-10",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #10",
+      "prompt": "The complement of F = AB + C'D is F' = A'B' + CD'.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: بدي مورغان نبدّل أيضاً + ↔ · فيكون F' = (A' + B')(C + D') وليس A'B' + CD'."
+    },
+    {
+      "id": "qb-L3-L4-tf-11",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #11",
+      "prompt": "(A + B)' = A' + B'.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: بدي مورغان (A + B)' = A'·B' (نكسر الشرطة ونبدّل + إلى ·)."
+    },
+    {
+      "id": "qb-L3-L4-tf-12",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #12",
+      "prompt": "XY + X'Z + YZ = XY + X'Z.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: هذه هي نظرية الإجماع (Consensus Theorem) حيث الحد YZ زائد ويمكن حذفه."
+    },
+    {
+      "id": "qb-L3-L4-tf-13",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #13",
+      "prompt": "A'B + AB' + AB simplifies to AB.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: A'B + AB' + AB = A'B + A(B' + B) = A'B + A = A + B وليس AB."
+    },
+    {
+      "id": "qb-L3-L4-tf-14",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #14",
+      "prompt": "x(x' + y) = x + y.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: بالتوزيع x·x' + xy = 0 + xy = xy (قانون 16b)، وليس x + y."
+    },
+    {
+      "id": "qb-L3-L4-tf-15",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #15",
+      "prompt": "Proving a 4-variable identity by perfect induction requires checking 16 input combinations.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: الاستقراء التام لـ 4 متغيرات يختبر كل صفوف جدول الحقيقة 2^4 = 16 حالة."
+    },
+    {
+      "id": "qb-L3-L4-tf-16",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #16",
+      "prompt": "A 3-input XNOR gate outputs 1 for the input combination 111.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: في 111 يوجد 3 وحايد (فردي)، وبوابة XNOR تعطي 1 فقط لعدد وحايد زوجي ← إذن الخرج 0."
+    },
+    {
+      "id": "qb-L3-L4-tf-17",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #17",
+      "prompt": "The function F = (AB)'·(A' + B) does not depend on B.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بدي مورغان (A' + B')(A' + B) = A' + B'B = A'، فلا تعتمد على B إطلاقاً."
+    },
+    {
+      "id": "qb-L3-L4-tf-18",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #18",
+      "prompt": "If one input of a 2-input XOR gate is held at 1, the gate inverts the other input.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: A ⊕ 1 = A·0 + A'·1 = A'، فتعمل البوابة كعاكس للمدخل الآخر."
+    },
+    {
+      "id": "qb-L3-L4-tf-19",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #19",
+      "prompt": "If one input of a 2-input XNOR gate is held at 0, the output equals the other input.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: A ⊙ 0 = A·0 + A'·1 = A' (تعكس المدخل الآخر)، وتمرّره كما هو فقط عند تثبيت المدخل على 1."
+    },
+    {
+      "id": "qb-L3-L4-tf-20",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #20",
+      "prompt": "A 2-input NOR gate with one input tied to logic 1 acts as an inverter for the other input.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: (A + 1)' = 1' = 0 دائماً؛ لتعمل NOR كعاكس يجب ربط المدخل الثاني بـ 0 وليس 1."
+    },
+    {
+      "id": "qb-L3-L4-tf-21",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #21",
+      "prompt": "A 2-input NAND gate with one input tied to logic 0 always outputs 1.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: (A·0)' = 0' = 1 دائماً بغض النظر عن قيمة A."
+    },
+    {
+      "id": "qb-L3-L4-tf-22",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #22",
+      "prompt": "When AB + C'D is evaluated, the complement of C is formed before any AND operation is performed.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: حسب أولوية العمليات، NOT تُنفَّذ قبل AND و OR."
+    },
+    {
+      "id": "qb-L3-L4-tf-23",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #23",
+      "prompt": "(A + B)(A + C) = AB + AC.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: بقانون 12b، (A + B)(A + C) = A + BC وليس AB + AC."
+    },
+    {
+      "id": "qb-L3-L4-tf-24",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #24",
+      "prompt": "A'B'C + A'BC + AB'C + ABC simplifies to C.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بأخذ C عاملاً مشتركاً C(A'B' + A'B + AB' + AB) = C(1) = C."
+    },
+    {
+      "id": "qb-L3-L4-tf-25",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #25",
+      "prompt": "(x + y)(x' + z)(y + z) = (x + y)(x' + z).",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: هذه الصورة الثنائية لنظرية الإجماع (Dual Consensus) حيث القوس (y + z) زائد."
+    },
+    {
+      "id": "qb-L3-L4-tf-26",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #26",
+      "prompt": "Any two-level AND–OR circuit can be converted into a NAND–NAND circuit of the same shape without changing its function.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بإضافة فقاعتين على كل سلك بين مستويي AND و OR تتحول الدائرة مباشرة إلى NAND–NAND."
+    },
+    {
+      "id": "qb-L3-L4-tf-27",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #27",
+      "prompt": "A product-of-sums (POS) expression maps naturally onto a two-level NAND–NAND circuit.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: صيغة POS (OR–AND) تتحول طبيعياً إلى NOR–NOR، بينما SOP تتحول إلى NAND–NAND."
+    },
+    {
+      "id": "qb-L3-L4-tf-28",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #28",
+      "prompt": "The XOR function can be written as (X + Y)(X' + Y').",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بفك الأقواس (X+Y)(X'+Y') = XX' + XY' + X'Y + YY' = XY' + X'Y = X ⊕ Y."
+    },
+    {
+      "id": "qb-L3-L4-tf-29",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #29",
+      "prompt": "The XNOR function can be written as XY' + X'Y.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: XY' + X'Y هي معادلة XOR، أما XNOR فهي XY + X'Y'."
+    },
+    {
+      "id": "qb-L3-L4-tf-30",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #30",
+      "prompt": "A ⊕ A' = 0.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: A و A' مختلفان دائماً، وبوابة XOR تعطي 1 للمدخلين المختلفين ← A ⊕ A' = 1."
+    },
+    {
+      "id": "qb-L3-L4-tf-31",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #31",
+      "prompt": "A ⊕ B ⊕ A = B.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بالتبديل والتجميع (A ⊕ A) ⊕ B = 0 ⊕ B = B."
+    },
+    {
+      "id": "qb-L3-L4-tf-32",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #32",
+      "prompt": "Huntington's basic postulates include the associative law (property 11).",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: مسلّمات هنتنغتون الأساسية هي النظريات 5 و 8 والخاصيتان 10 و 12 فقط (بدون التجميع 11)."
+    },
+    {
+      "id": "qb-L3-L4-tf-33",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #33",
+      "prompt": "In Boolean algebra AND distributes over OR, and OR also distributes over AND.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: في البولياني تتوزع AND على OR (12a) وتتوزع OR على AND (12b)."
+    },
+    {
+      "id": "qb-L3-L4-tf-34",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #34",
+      "prompt": "If A = 1, 0, 1, 1 and B = 0, 0, 1, 1 are applied in successive time slots to a 2-input NOR gate, the output sequence is 0, 1, 0, 0.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: NOR تعطي 1 فقط عند 00؛ في الأزواج (1,0)→0، (0,0)→1، (1,1)→0، (1,1)→0."
+    },
+    {
+      "id": "qb-L3-L4-tf-35",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #35",
+      "prompt": "(A'B'C')' = ABC.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: بدي مورغان (A'B'C')' = A'' + B'' + C'' = A + B + C وليس ABC."
+    },
+    {
+      "id": "qb-L3-L4-tf-36",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #36",
+      "prompt": "A + A'B + A'B'C = A + B + C.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: نطبّق 16a مرتين: A + A'(B + B'C) = A + B + B'C = A + B + C."
+    },
+    {
+      "id": "qb-L3-L4-tf-37",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #37",
+      "prompt": "(A + B')'·(A' + B)' = 0 for every combination of A and B.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بدي مورغان (A'B)(AB') = (A'A)(BB') = 0·0 = 0 دائماً."
+    },
+    {
+      "id": "qb-L3-L4-tf-38",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #38",
+      "prompt": "A'B'C' + A'B'C + A'BC' + A'BC = A'.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: نأخذ A' عاملاً مشتركاً A'(B'C' + B'C + BC' + BC) = A'·1 = A'."
+    },
+    {
+      "id": "qb-L3-L4-tf-39",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #39",
+      "prompt": "The truth table of an 8-input OR gate has exactly one row whose output is 1.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: بوابة OR تعطي 0 في صف واحد فقط (كلها أصفار) وتعطي 1 في 255 صفاً."
+    },
+    {
+      "id": "qb-L3-L4-tf-40",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #40",
+      "prompt": "A 5-input NAND gate gives an output of 0 in 31 of its 32 rows.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: بوابة NAND تعطي 0 في صف واحد فقط (كلها وحايد) وتعطي 1 في 31 صفاً."
+    },
+    {
+      "id": "qb-L3-L4-tf-41",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #41",
+      "prompt": "In the truth table of a 4-input XOR gate, exactly 8 of the 16 rows give an output of 1.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: في أي بوابة XOR متعددة المداخل، نصف الصفوف بالضبط (8 من 16) يكون عدد الوحايد فيها فردياً فيعطي 1."
+    },
+    {
+      "id": "qb-L3-L4-tf-42",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #42",
+      "prompt": "The circuit Q = (AB + B)' reduces to a single inverter driven by B.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بالامتصاص AB + B = B، إذن Q = B' أي عاكس واحد فقط على B."
+    },
+    {
+      "id": "qb-L3-L4-tf-43",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #43",
+      "prompt": "The complement of a function can be obtained by taking its dual and complementing every literal.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: قاعدة الاختصار لإيجاد متمم الدالة F' هي أخذ الـ Dual ثم عكس كل Literal."
+    },
+    {
+      "id": "qb-L3-L4-tf-44",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #44",
+      "prompt": "(X ⊕ Y)' = X ⊕ Y'.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: X ⊕ Y' = X(Y')' + X'Y' = XY + X'Y' = (X ⊕ Y)' = X ⊙ Y."
+    },
+    {
+      "id": "qb-L3-L4-tf-45",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #45",
+      "prompt": "The NAND operation is associative, i.e. ((AB)'C)' = (A(BC)')'.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: عملية NAND ليست تجميعية؛ مثلاً عند A=0, B=0, C=0 يكون ((0·0)'·0)' = 1 بينما (0·(0·0)')' = 1 لكن عند A=1, B=0, C=0 الطرفان 1 و 0 مختلفان!"
+    },
+    {
+      "id": "qb-L3-L4-tf-46",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #46",
+      "prompt": "The XOR operation is associative: (A ⊕ B) ⊕ C = A ⊕ (B ⊕ C).",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: عملية XOR تجميعية وتبديلية، وهو ما يسمح ببناء 3-input XOR من بوابتين ثنائيتين."
+    },
+    {
+      "id": "qb-L3-L4-tf-47",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #47",
+      "prompt": "The absorption law x(x + y) = x is the dual of x + xy = x.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بتبديل + ↔ · في x + xy = x نحصل على x(x + y) = x."
+    },
+    {
+      "id": "qb-L3-L4-tf-48",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #48",
+      "prompt": "A 2-input OR function requires three 2-input NOR gates.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: لبناء OR من NOR نحتاج بوابتين فقط (NOR ثم عاكس NOR)، أما 3 بوابات NOR فلبناء AND."
+    },
+    {
+      "id": "qb-L3-L4-tf-49",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #49",
+      "prompt": "AB + A'C + B'C simplifies to AB + C.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: A'C + B'C = C(A' + B') = C(AB)'، ثم AB + (AB)'C = AB + C بقانون 16a."
+    },
+    {
+      "id": "qb-L3-L4-tf-50",
+      "group": "L3-L4",
+      "kind": "tf",
+      "num": "T/F #50",
+      "prompt": "(A + B)(A' + C) = AC + A'B.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بفك الأقواس AA' + AC + A'B + BC = AC + A'B + BC، ثم نحذف الحد الإجماعي BC فتصبح AC + A'B."
+    },
+    {
+      "id": "qb-L3-L4-mcq-1",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #1",
+      "prompt": "How many rows does the truth table of a 7-input logic gate contain?",
+      "options": [
+        "14",
+        "49",
+        "128",
+        "256"
+      ],
+      "correctIndex": 2,
+      "arExplain": "عدد الصفوف = 2^7 = 128 صفاً."
+    },
+    {
+      "id": "qb-L3-L4-mcq-2",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #2",
+      "prompt": "What is the output of a 5-input XOR gate when its inputs are 1, 0, 1, 1, 1?",
+      "options": [
+        "0",
+        "1",
+        "The same as a 5-input XNOR gate",
+        "It cannot be determined without the input order"
+      ],
+      "correctIndex": 0,
+      "arExplain": "عدد الوحايد في (1,0,1,1,1) هو 4 (عدد زوجي)، وبوابة XOR تعطي 1 فقط للعدد الفردي ← إذن الخرج 0."
+    },
+    {
+      "id": "qb-L3-L4-mcq-3",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #3",
+      "prompt": "What is the minimum number of 2-input NAND gates needed to realise a 2-input OR function?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2,
+      "arExplain": "نحتاج 3 بوابات NAND: اثنتان لعكس A و B وواحدة لـ NAND الخرجين: (A'·B')' = A + B."
+    },
+    {
+      "id": "qb-L3-L4-mcq-4",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #4",
+      "prompt": "What is the minimum number of 2-input NOR gates needed to realise a 2-input AND function?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correctIndex": 1,
+      "arExplain": "نحتاج 3 بوابات NOR: اثنتان لعكس A و B وواحدة لـ NOR الخرجين: (A' + B')' = A·B."
+    },
+    {
+      "id": "qb-L3-L4-mcq-5",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #5",
+      "prompt": "An OR gate with bubbles (inversions) on both inputs is equivalent to which gate?",
+      "options": [
+        "AND",
+        "NOR",
+        "NAND",
+        "XNOR"
+      ],
+      "correctIndex": 2,
+      "arExplain": "بدي مورغان A' + B' = (A·B)'، وهي تماماً بوابة NAND."
+    },
+    {
+      "id": "qb-L3-L4-mcq-6",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #6",
+      "prompt": "A NOR gate is equivalent to which of the following?",
+      "options": [
+        "An OR gate with inverted inputs",
+        "An AND gate with inverted inputs",
+        "A NAND gate with inverted output",
+        "An XOR gate with inverted inputs"
+      ],
+      "correctIndex": 1,
+      "arExplain": "بدي مورغان (A + B)' = A'·B'، أي بوابة AND بمداخل معكوسة."
+    },
+    {
+      "id": "qb-L3-L4-mcq-7",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #7",
+      "prompt": "Which expression is the dual of (A + 0)(B·1 + C)?",
+      "options": [
+        "A·1 + (B + 0)·C",
+        "(A·1)(B + 0 + C)",
+        "A·0 + (B + 1)·C",
+        "A'·1 + (B' + 0)·C'"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نبدّل + ↔ · و 0 ↔ 1 مع حفظ الأقواس: (A + 0) → A·1 و (B·1 + C) → (B + 0)·C، والضرب بينهما يصبح + ← A·1 + (B + 0)·C."
+    },
+    {
+      "id": "qb-L3-L4-mcq-8",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #8",
+      "prompt": "The complement of F = AB' + A'C is:",
+      "options": [
+        "(A' + B)(A + C')",
+        "A'B + AC'",
+        "(A + B')(A' + C)",
+        "A'B' + AC'"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نأخذ الـ Dual ثم نعكس كل حرف: (A + B')(A' + C) ← نعكس الأحرف: (A' + B)(A + C')."
+    },
+    {
+      "id": "qb-L3-L4-mcq-9",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #9",
+      "prompt": "F = A'B'C + A'BC + AB'C' + AB'C simplifies to:",
+      "options": [
+        "A'C + AB'",
+        "C + AB'",
+        "A'B + B'C",
+        "A ⊕ B"
+      ],
+      "correctIndex": 0,
+      "arExplain": "A'B'C + A'BC = A'C(B'+B) = A'C، و AB'C' + AB'C = AB'(C'+C) = AB' ← الناتج A'C + AB'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-10",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #10",
+      "prompt": "F = AB + A'C + BC + AB'C simplifies to:",
+      "options": [
+        "AB + A'C",
+        "AB + C",
+        "A + C",
+        "AC + B"
+      ],
+      "correctIndex": 1,
+      "arExplain": "نجمع حدود C: C(A' + B + AB') = C(A' + A + B) = C(1) = C ← إذن F = AB + C."
+    },
+    {
+      "id": "qb-L3-L4-mcq-11",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #11",
+      "prompt": "The expression (A + B)(A' + C)(B + C) equals:",
+      "options": [
+        "AC + A'B",
+        "AB + A'C",
+        "AC + B",
+        "(A + C)(A' + B)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بالصورة الثنائية للإجماع نحذف (B + C)، ثم نفك (A + B)(A' + C) = AC + A'B + BC = AC + A'B."
+    },
+    {
+      "id": "qb-L3-L4-mcq-12",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #12",
+      "prompt": "The expression (A + B')' + (A' + B')' equals:",
+      "options": [
+        "A",
+        "B",
+        "A ⊕ B",
+        "A'B"
+      ],
+      "correctIndex": 1,
+      "arExplain": "بدي مورغان A'B + AB = B(A' + A) = B."
+    },
+    {
+      "id": "qb-L3-L4-mcq-13",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #13",
+      "prompt": "Which of the following is equal to A ⊕ B?",
+      "options": [
+        "(A + B)(AB)'",
+        "A'B' + AB",
+        "(A + B)(A + B')",
+        "AB + A'B"
+      ],
+      "correctIndex": 0,
+      "arExplain": "(A + B)(AB)' = (A + B)(A' + B') = AB' + A'B = A ⊕ B."
+    },
+    {
+      "id": "qb-L3-L4-mcq-14",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #14",
+      "prompt": "A ⊕ B' is equal to:",
+      "options": [
+        "A' ⊕ B'",
+        "(A ⊕ B)'",
+        "A' + B",
+        "(A ⊙ B)'"
+      ],
+      "correctIndex": 1,
+      "arExplain": "A ⊕ B' = AB + A'B' = (A ⊕ B)'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-15",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #15",
+      "prompt": "A 2-input circuit gives Q = 1 only for AB = 00 and AB = 11. Its expression is:",
+      "options": [
+        "A'B + AB'",
+        "A'B' + AB",
+        "A' + B",
+        "(A + B)'"
+      ],
+      "correctIndex": 1,
+      "arExplain": "صفّ 00 هو A'B' وصفّ 11 هو AB ← A'B' + AB (بوابة XNOR)."
+    },
+    {
+      "id": "qb-L3-L4-mcq-16",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #16",
+      "prompt": "A 3-input circuit gives Q = 1 for ABC = 001, 011, 101 and 111 only. Q equals:",
+      "options": [
+        "A",
+        "B'C",
+        "C",
+        "A ⊕ C"
+      ],
+      "correctIndex": 2,
+      "arExplain": "في جميع الصفوف الأربعة المذكورة يكون C = 1 وبغض النظر عن A و B ← إذن Q = C."
+    },
+    {
+      "id": "qb-L3-L4-mcq-17",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #17",
+      "prompt": "A 3-input circuit gives Q = 1 for ABC = 000, 010, 100, 101 and 110. The minimum SOP expression is:",
+      "options": [
+        "C' + AB'",
+        "C' + AB",
+        "A + C'",
+        "B' + C'"
+      ],
+      "correctIndex": 0,
+      "arExplain": "الأصفار هي 001, 011, 111؛ كل صفوف C=0 تعطي 1 (أي C') بالإضافة للصف 101 (AB'C)، و C' + AB'C = C' + AB'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-18",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #18",
+      "prompt": "Inputs A and B drive an AND gate; the AND output and A drive a 2-input NOR gate whose output is Q. Q equals:",
+      "options": [
+        "A",
+        "A'",
+        "(A + B)'",
+        "A'B"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خرج AND هو AB، ثم NOR مع A يعطي (A + AB)' = A' (بالامتصاص A + AB = A)."
+    },
+    {
+      "id": "qb-L3-L4-mcq-19",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #19",
+      "prompt": "In the expression F = A + B'C, which operation is carried out first?",
+      "options": [
+        "The OR",
+        "The AND of B and C",
+        "The complement of B",
+        "The AND of B' and C"
+      ],
+      "correctIndex": 2,
+      "arExplain": "وفق أولوية العمليات: NOT (متمم B) تُنفَّذ قبل AND و OR."
+    },
+    {
+      "id": "qb-L3-L4-mcq-20",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #20",
+      "prompt": "For F = (A + B'C)'·D + A'B, what are the values of F for (A, B, C, D) = (1, 0, 1, 1) and (0, 1, 0, 0), respectively?",
+      "options": [
+        "(0, 0)",
+        "(0, 1)",
+        "(1, 0)",
+        "(1, 1)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "عند (1,0,1,1): (1+1)'·1 + 0 = 0. وعند (0,1,0,0): (0+0)'·0 + 1·1 = 1 ← إذن (0, 1)."
+    },
+    {
+      "id": "qb-L3-L4-mcq-21",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #21",
+      "prompt": "Which law justifies the step (A + B)(A + C) = A + BC?",
+      "options": [
+        "Absorption",
+        "Distributive law (OR over AND)",
+        "Associative law",
+        "Consensus theorem"
+      ],
+      "correctIndex": 1,
+      "arExplain": "هذا هو قانون التوزيع الثاني (توزيع OR على AND): x + yz = (x + y)(x + z)."
+    },
+    {
+      "id": "qb-L3-L4-mcq-22",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #22",
+      "prompt": "Huntington's basic postulates consist of:",
+      "options": [
+        "Theorems 5 and 8 with properties 10 and 12",
+        "Theorems 6 and 7 with properties 11 and 13",
+        "All seventeen laws and theorems",
+        "Theorems 5 and 9 with properties 10 and 15"
+      ],
+      "correctIndex": 0,
+      "arExplain": "مسلّمات هنتنغتون الأساسية في المحاضرة 4 هي النظريات 5 و 8 مع الخاصيتين 10 و 12."
+    },
+    {
+      "id": "qb-L3-L4-mcq-23",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #23",
+      "prompt": "How many literals are in the minimum SOP form of A'C' + ABC + AC'?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correctIndex": 1,
+      "arExplain": "A'C' + AC' + ABC = C'(A'+A) + ABC = C' + ABC = C' + AB ← يحتوي على 3 أحرف (C', A, B)."
+    },
+    {
+      "id": "qb-L3-L4-mcq-24",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #24",
+      "prompt": "The complement of F = (A + B'C)·D is:",
+      "options": [
+        "A'(B + C') + D'",
+        "A'B + C' + D'",
+        "(A' + BC')·D'",
+        "A'(B + C')·D'"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بدي مورغان: (A + B'C)' + D' = A'(B'C)' + D' = A'(B + C') + D'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-25",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #25",
+      "prompt": "The consensus term of AB and A'C is:",
+      "options": [
+        "BC",
+        "AC",
+        "B'C",
+        "ABC"
+      ],
+      "correctIndex": 0,
+      "arExplain": "الحدان AB و A'C يحتويان A و A'، فحد الإجماع (Consensus) هو حاصل ضرب الباقي: BC."
+    },
+    {
+      "id": "qb-L3-L4-mcq-26",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #26",
+      "prompt": "A 3-input NAND gate has C = 1 permanently, while A = 1, 0, 1, 1 and B = 1, 1, 0, 1 in four successive slots. The output sequence is:",
+      "options": [
+        "0, 1, 1, 0",
+        "1, 0, 0, 1",
+        "1, 1, 1, 0",
+        "0, 0, 0, 1"
+      ],
+      "correctIndex": 0,
+      "arExplain": "مع C = 1 تصبح Y = (AB)'؛ تعطي 0 فقط عند (1,1): (1,1)→0، (0,1)→1، (1,0)→1، (1,1)→0."
+    },
+    {
+      "id": "qb-L3-L4-mcq-27",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #27",
+      "prompt": "A 3-input NOR gate outputs 1 only when:",
+      "options": [
+        "All inputs are 1",
+        "All inputs are 0",
+        "An odd number of inputs are 1",
+        "At least one input is 0"
+      ],
+      "correctIndex": 1,
+      "arExplain": "بوابة NOR تعطي 1 فقط عندما تكون كل مداخلها صفراً (000)."
+    },
+    {
+      "id": "qb-L3-L4-mcq-28",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #28",
+      "prompt": "In the truth table of a 4-input XNOR gate, how many rows give an output of 1?",
+      "options": [
+        "1",
+        "4",
+        "8",
+        "15"
+      ],
+      "correctIndex": 2,
+      "arExplain": "في جدول من 16 صفاً، نصف الصفوف بالضبط (8 صفوف) بها عدد زوجي من الوحايد فتعطي 1."
+    },
+    {
+      "id": "qb-L3-L4-mcq-29",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #29",
+      "prompt": "In the truth table of a 4-input NAND gate, how many rows give an output of 1?",
+      "options": [
+        "1",
+        "8",
+        "15",
+        "16"
+      ],
+      "correctIndex": 2,
+      "arExplain": "بوابة NAND ذات 4 مداخل تعطي 0 في صف واحد فقط (1111)، وتعطي 1 في الـ 15 صفاً الأخرى."
+    },
+    {
+      "id": "qb-L3-L4-mcq-30",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #30",
+      "prompt": "Which gate acts as an equality detector, giving 1 only when its two inputs are equal?",
+      "options": [
+        "XOR",
+        "XNOR",
+        "NAND",
+        "NOR"
+      ],
+      "correctIndex": 1,
+      "arExplain": "بوابة XNOR هي كاشف التطابق (Equality Detector) تعطي 1 عند 00 و 11."
+    },
+    {
+      "id": "qb-L3-L4-mcq-31",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #31",
+      "prompt": "A'B + AB' + AB'C simplifies to:",
+      "options": [
+        "A ⊕ B",
+        "A + B",
+        "A'B + C",
+        "AB'"
+      ],
+      "correctIndex": 0,
+      "arExplain": "AB' + AB'C = AB'(1 + C) = AB' بالامتصاص ← فيبقى A'B + AB' = A ⊕ B."
+    },
+    {
+      "id": "qb-L3-L4-mcq-32",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #32",
+      "prompt": "The expression (AB)'·(A + B) equals:",
+      "options": [
+        "A ⊙ B",
+        "A ⊕ B",
+        "A' + B'",
+        "A + B"
+      ],
+      "correctIndex": 1,
+      "arExplain": "(AB)'(A + B) = (A' + B')(A + B) = A'B + AB' = A ⊕ B."
+    },
+    {
+      "id": "qb-L3-L4-mcq-33",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #33",
+      "prompt": "The expression (A + B)(A' + B')(A + B') equals:",
+      "options": [
+        "A'B",
+        "AB'",
+        "A ⊕ B",
+        "A"
+      ],
+      "correctIndex": 1,
+      "arExplain": "(A + B)(A + B') = A بقانون الدمج، ثم A(A' + B') = AB'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-34",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #34",
+      "prompt": "The NAND–NAND realisation of F = AB + CD is:",
+      "options": [
+        "((AB)'·(CD)')'",
+        "((AB)' + (CD)')'",
+        "(A'B' + C'D')'",
+        "((A + B)'·(C + D)')'"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بإضافة فقاعتين بين مستويي AND و OR تصبح ((AB)'·(CD)')'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-35",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #35",
+      "prompt": "The NOR–NOR realisation of F = (A + B)(C + D) is:",
+      "options": [
+        "((A + B)' + (C + D)')'",
+        "((A + B)'·(C + D)')'",
+        "((A + B)(C + D))'",
+        "((AB)' + (CD)')'"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بإضافة فقاعتين بين مستويي OR و AND تصبح ((A + B)' + (C + D)')'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-36",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #36",
+      "prompt": "F = XZ + Y'Z + X'YZ is to be built with NAND gates only, and only X, Y, Z (uncomplemented) are available. Using the two-level NAND–NAND structure, how many NAND gates are needed in total?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correctIndex": 2,
+      "arExplain": "نحتاج 3 بوابات NAND للحدود الثلاثة + 1 بوابة NAND للخرج + 2 NAND كعاكسين لـ X' و Y' = 6 بوابات NAND."
+    },
+    {
+      "id": "qb-L3-L4-mcq-37",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #37",
+      "prompt": "Which of the following is NOT equal to A?",
+      "options": [
+        "A + AB",
+        "A(A + B)",
+        "AB + AB'",
+        "A + A'B"
+      ],
+      "correctIndex": 3,
+      "arExplain": "A + A'B = A + B (لا يساوي A)، أما الباقي فكلها تساوي A."
+    },
+    {
+      "id": "qb-L3-L4-mcq-38",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #38",
+      "prompt": "X + X'Y + X'Y'Z + X'Y'Z'W simplifies to:",
+      "options": [
+        "X + Y + Z + W",
+        "XYZW",
+        "X + Y'Z'W",
+        "X + YZW"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بتطبيق قانون المتغير الزائد (16a) بالتتابع تختصر السلسلة إلى X + Y + Z + W."
+    },
+    {
+      "id": "qb-L3-L4-mcq-39",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #39",
+      "prompt": "(A + B + C)(A + B + C')(A + B') simplifies to:",
+      "options": [
+        "A + B",
+        "A",
+        "A + BC",
+        "AB'"
+      ],
+      "correctIndex": 1,
+      "arExplain": "(A + B + C)(A + B + C') = A + B، ثم (A + B)(A + B') = A."
+    },
+    {
+      "id": "qb-L3-L4-mcq-40",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #40",
+      "prompt": "ABC + AB'C + ABC' + A'BC simplifies to:",
+      "options": [
+        "AB + BC + AC",
+        "ABC",
+        "A + B + C",
+        "AB + C"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نكرّر ABC مع كل حد: ABC+AB'C=AC، و ABC+ABC'=AB، و ABC+A'BC=BC ← الناتج AB + BC + AC."
+    },
+    {
+      "id": "qb-L3-L4-mcq-41",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #41",
+      "prompt": "The complement of the majority function F = AB + BC + AC is:",
+      "options": [
+        "A'B' + B'C' + A'C'",
+        "A'B'C'",
+        "A' + B' + C'",
+        "(A + B)(B + C)(A + C)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "الـ Dual لدالة الأغلبية هو (A+B)(B+C)(A+C) = AB+BC+AC (ذاتية الثنائية!)، فنعكس كل حرف فقط: A'B' + B'C' + A'C'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-42",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #42",
+      "prompt": "Which is the dual of the consensus theorem XY + X'Z + YZ = XY + X'Z?",
+      "options": [
+        "(X + Y)(X' + Z)(Y + Z) = (X + Y)(X' + Z)",
+        "X'Y' + XZ' + Y'Z' = X'Y' + XZ'",
+        "(XY)(X'Z)(YZ) = (XY)(X'Z)",
+        "(X + Y)(X + Z) = X + YZ"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نبدّل كل + ↔ · في طرفي المعادلة فنحصل على (X + Y)(X' + Z)(Y + Z) = (X + Y)(X' + Z)."
+    },
+    {
+      "id": "qb-L3-L4-mcq-43",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #43",
+      "prompt": "A'B'C' + A'B'C + AB'C' + AB'C equals:",
+      "options": [
+        "B'",
+        "A'B'",
+        "B'C",
+        "A ⊕ C"
+      ],
+      "correctIndex": 0,
+      "arExplain": "نأخذ B' عاملاً مشتركاً: B'(A'C' + A'C + AC' + AC) = B'·1 = B'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-44",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #44",
+      "prompt": "If F = A ⊕ B ⊕ C, then F' equals:",
+      "options": [
+        "A ⊕ B ⊕ C'",
+        "A' ⊕ B' ⊕ C",
+        "A' + B' + C'",
+        "A'B'C'"
+      ],
+      "correctIndex": 0,
+      "arExplain": "عكس أي متغير واحد في XOR يعكس الناتج بالكامل: (A ⊕ B ⊕ C)' = A ⊕ B ⊕ C'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-45",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #45",
+      "prompt": "A bank alarm must sound after hours (H) when the front door (F) or the vault door (V) is opened, and at any time when the panic button (P) is pressed. The alarm expression is:",
+      "options": [
+        "H(F + V) + P",
+        "HF + V + P",
+        "H(F + V + P)",
+        "(H + P)(F + V)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "بعد ساعات العمل H ومع فتح (F أو V) يعطي H(F + V)، أو زر الطوارئ P في أي وقت ← H(F + V) + P."
+    },
+    {
+      "id": "qb-L3-L4-mcq-46",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #46",
+      "prompt": "A stair lamp L is controlled by switches S1 (bottom) and S2 (top); changing either switch toggles the lamp, and the lamp is off when both switches are 0. L equals:",
+      "options": [
+        "S1·S2",
+        "S1 + S2",
+        "S1 ⊕ S2",
+        "(S1 + S2)'"
+      ],
+      "correctIndex": 2,
+      "arExplain": "تغيير أي مفتاح يقلب حالة المصباح (يعمل عند اختلافهما فقط 01 أو 10) ← S1 ⊕ S2."
+    },
+    {
+      "id": "qb-L3-L4-mcq-47",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #47",
+      "prompt": "In a circuit X = A', Y = X·B and Q = (Y + C)'. Q equals:",
+      "options": [
+        "(A + B')C'",
+        "A'B + C'",
+        "(A' + B)C'",
+        "A + B'C'"
+      ],
+      "correctIndex": 0,
+      "arExplain": "Y = A'B، إذن Q = (A'B + C)' = (A'B)'·C' = (A + B')C'."
+    },
+    {
+      "id": "qb-L3-L4-mcq-48",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #48",
+      "prompt": "An XOR gate has a data input D and a control input E. The gate:",
+      "options": [
+        "Passes D when E = 1 and inverts it when E = 0",
+        "Passes D when E = 0 and inverts it when E = 1",
+        "Always outputs 0 when E = 1",
+        "Behaves as an AND gate"
+      ],
+      "correctIndex": 1,
+      "arExplain": "عند E=0 يكون D ⊕ 0 = D (يمرّر)، وعند E=1 يكون D ⊕ 1 = D' (يعكس)."
+    },
+    {
+      "id": "qb-L3-L4-mcq-49",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #49",
+      "prompt": "Proving a 5-variable identity by perfect induction requires checking how many input combinations?",
+      "options": [
+        "10",
+        "25",
+        "32",
+        "64"
+      ],
+      "correctIndex": 2,
+      "arExplain": "لـ 5 متغيرات يلزم اختبار 2^5 = 32 حالة في جدول الحقيقة."
+    },
+    {
+      "id": "qb-L3-L4-mcq-50",
+      "group": "L3-L4",
+      "kind": "mcq",
+      "num": "MCQ #50",
+      "prompt": "Two 2-input XNOR gates are cascaded: Q = (A ⊙ B) ⊙ C. Q is equal to:",
+      "options": [
+        "(A ⊕ B ⊕ C)'",
+        "A ⊕ B ⊕ C",
+        "ABC + A'B'C'",
+        "(A ⊕ B)·C"
+      ],
+      "correctIndex": 1,
+      "arExplain": "بتفكيك XNOR مرتين يتضاعف النفيان: ((A⊕B)' ⊕ C)' = (A ⊕ B) ⊕ C = A ⊕ B ⊕ C."
+    },
+    {
+      "id": "qb-L5-L7-mcq-1",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A1 (L5)",
+      "prompt": "A bipolar junction transistor (BJT) is called “bipolar” because:",
+      "options": [
+        "it has two p–n junctions",
+        "current is carried by both free electrons and holes",
+        "it needs two power supplies, VBB and VCC",
+        "it has two n-type regions"
+      ],
+      "correctIndex": 1,
+      "arExplain": "سُمّي الترانزستور ثنائي القطبية (Bipolar) لأن التيار يحمله نوعان من حاملات الشحنة معاً: الإلكترونات الحرة والفجوات."
+    },
+    {
+      "id": "qb-L5-L7-mcq-2",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A2 (L5)",
+      "prompt": "Compared with the emitter and collector, the base region of a BJT is:",
+      "options": [
+        "thick and heavily doped",
+        "thin and heavily doped",
+        "thin and lightly doped",
+        "thick and lightly doped"
+      ],
+      "correctIndex": 2,
+      "arExplain": "تُصنع القاعدة رقيقة جداً وخفيفة التشويب (thin and lightly doped) حتى تمر معظم حاملات الباعث إلى المجمّع دون إعادة التحام."
+    },
+    {
+      "id": "qb-L5-L7-mcq-3",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A3 (L5)",
+      "prompt": "A transistor switch has VCC = 10 V and RC = 1 kΩ. The saturation end of the DC load line is at:",
+      "options": [
+        "IC = 1 mA",
+        "IC = 10 mA",
+        "IC = 100 mA",
+        "VCE = 10 V"
+      ],
+      "correctIndex": 1,
+      "arExplain": "نقطة التشبع على محور IC (عند VCE = 0) هي IC(sat) = VCC / RC = 10V / 1kΩ = 10 mA."
+    },
+    {
+      "id": "qb-L5-L7-mcq-4",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A4 (L5)",
+      "prompt": "When a silicon transistor is in saturation, VCE is approximately:",
+      "options": [
+        "VCC",
+        "VCC/2",
+        "0.2 V (0.1–0.3 V)",
+        "0.7 V"
+      ],
+      "correctIndex": 2,
+      "arExplain": "في التشبع الكامل يكون جهد المجمّع–الباعث VCE(sat) صغيراً جداً حوالي 0.2V (في المدى 0.1–0.3V)، أما 0.7V فهو جهد VBE."
+    },
+    {
+      "id": "qb-L5-L7-mcq-5",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A5 (L5)",
+      "prompt": "When the DC load line is plotted with IC on the vertical axis and VCE on the horizontal axis, its slope is:",
+      "options": [
+        "+RC",
+        "−RC",
+        "−1/RC",
+        "VCC/RC"
+      ],
+      "correctIndex": 2,
+      "arExplain": "من معادلة خط الحمل IC = −(1/RC)·VCE + VCC/RC يكون ميل الخط هو −1/RC."
+    },
+    {
+      "id": "qb-L5-L7-mcq-6",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A6 (L5)",
+      "prompt": "In a transistor switch, a LOW input gives a HIGH output and a HIGH input gives a LOW output. The circuit acts as:",
+      "options": [
+        "an AND gate",
+        "an OR gate",
+        "a NOT gate (inverter)",
+        "a buffer"
+      ],
+      "correctIndex": 2,
+      "arExplain": "الدخل المنخفض يعطي خرجاً مرتفعاً (0→1) والدخل المرتفع يعطي خرجاً منخفضاً (1→0)، فهو يعمل كعاكس NOT gate."
+    },
+    {
+      "id": "qb-L5-L7-mcq-7",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A7 (L5)",
+      "prompt": "The condition for a transistor switch to be saturated (fully ON) is:",
+      "options": [
+        "IB = 0",
+        "IB ≥ IC(sat)/β",
+        "IB = β·IC",
+        "VBE = 0"
+      ],
+      "correctIndex": 1,
+      "arExplain": "لضمان التشبع الكامل يجب أن يكون تيار القاعدة IB ≥ IC(sat) / β (أكبر من أو يساوي أقل تيار قاعدة للتشبع)."
+    },
+    {
+      "id": "qb-L5-L7-mcq-8",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A8 (L6)",
+      "prompt": "Using the convention SSI 3–30, MSI 30–300, LSI 300–3000 and VLSI > 3000 gates, an IC containing 150 gates is classified as:",
+      "options": [
+        "SSI",
+        "MSI",
+        "LSI",
+        "VLSI"
+      ],
+      "correctIndex": 1,
+      "arExplain": "حسب المعيار المذكور (MSI: 30–300 بوابة)، الشريحة التي تحوي 150 بوابة تُصنّف MSI."
+    },
+    {
+      "id": "qb-L5-L7-mcq-9",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A9 (L6)",
+      "prompt": "In a 16-pin DIP, the pin directly opposite pin 3 is:",
+      "options": [
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "correctIndex": 1,
+      "arExplain": "بقاعدة الطرف المقابل في غلاف DIP: المقابل للطرف p هو N + 1 − p = 16 + 1 − 3 = 14."
+    },
+    {
+      "id": "qb-L5-L7-mcq-10",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A10 (L6)",
+      "prompt": "The fastest of the digital IC families is:",
+      "options": [
+        "TTL",
+        "ECL",
+        "CMOS",
+        "PMOS"
+      ],
+      "correctIndex": 1,
+      "arExplain": "عائلة ECL هي الأسرع على الإطلاق لأن ترانزستوراتها لا تدخل التشبع أبداً (لا يوجد تأخير تخزين)."
+    },
+    {
+      "id": "qb-L5-L7-mcq-11",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A11 (L6)",
+      "prompt": "The digital IC family known for extremely low current drain and superior miniaturization is:",
+      "options": [
+        "TTL",
+        "ECL",
+        "CMOS",
+        "bipolar arrays"
+      ],
+      "correctIndex": 2,
+      "arExplain": "عائلة CMOS تتميز بأقل استهلاك تيار وطاقة على الإطلاق وأعلى درجة تصغير (Miniaturization)."
+    },
+    {
+      "id": "qb-L5-L7-mcq-12",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A12 (L6)",
+      "prompt": "An op amp is used as an inverting amplifier with Rin = 10 kΩ and Rf = 100 kΩ. Its voltage gain is:",
+      "options": [
+        "+10",
+        "−10",
+        "+11",
+        "−0.1"
+      ],
+      "correctIndex": 1,
+      "arExplain": "كسب المضخم العاكس A = −Rf / Rin = −100 kΩ / 10 kΩ = −10."
+    },
+    {
+      "id": "qb-L5-L7-mcq-13",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A13 (L6)",
+      "prompt": "A memory with 12 address lines contains:",
+      "options": [
+        "12 words",
+        "144 words",
+        "1024 words",
+        "4096 words"
+      ],
+      "correctIndex": 3,
+      "arExplain": "ذاكرة لها k = 12 خط عنوان تحتوي على 2^12 = 4096 كلمة."
+    },
+    {
+      "id": "qb-L5-L7-mcq-14",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A14 (L6)",
+      "prompt": "The type of read-only memory that is erased with ultraviolet light is:",
+      "options": [
+        "PROM",
+        "EPROM",
+        "EEPROM",
+        "flash"
+      ],
+      "correctIndex": 1,
+      "arExplain": "ذاكرة EPROM تُمسح بالأشعة فوق البنفسجية (UV light)، بينما EEPROM و Flash تُمسح كهربياً."
+    },
+    {
+      "id": "qb-L5-L7-mcq-15",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A15 (L7)",
+      "prompt": "The programmable logic device with a programmable AND array and a fixed OR array is the:",
+      "options": [
+        "PROM",
+        "PAL",
+        "PLA",
+        "RAM"
+      ],
+      "correctIndex": 1,
+      "arExplain": "في PAL تكون مصفوفة AND قابلة للبرمجة ومصفوفة OR ثابتة (أما PROM فالعكس، و PLA كلتاهما مبرمجتان)."
+    },
+    {
+      "id": "qb-L5-L7-mcq-16",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A16 (L7)",
+      "prompt": "The carry output of a half adder is:",
+      "options": [
+        "C = X ⊕ Y",
+        "C = X + Y",
+        "C = X·Y",
+        "C = X'Y"
+      ],
+      "correctIndex": 2,
+      "arExplain": "في الجامع النصفي: المجموع S = X ⊕ Y والحمل C = X·Y."
+    },
+    {
+      "id": "qb-L5-L7-mcq-17",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A17 (L7)",
+      "prompt": "The number of select lines a 32-to-1 multiplexer needs is:",
+      "options": [
+        "4",
+        "5",
+        "16",
+        "32"
+      ],
+      "correctIndex": 1,
+      "arExplain": "لناخب 32-to-1 نحتاج n خط اختيار حيث 2^n = 32 ← إذن n = 5 خطوط اختيار."
+    },
+    {
+      "id": "qb-L5-L7-mcq-18",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A18 (L7)",
+      "prompt": "The borrow output of a half subtractor (X − Y) is:",
+      "options": [
+        "B = XY'",
+        "B = X'Y",
+        "B = X ⊕ Y",
+        "B = XY"
+      ],
+      "correctIndex": 1,
+      "arExplain": "في الطارح النصفي (X − Y) نحتاج للاستلاف فقط عند 0 − 1 (أي X=0, Y=1) ← إذن B = X'Y."
+    },
+    {
+      "id": "qb-L5-L7-mcq-19",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A19 (L7)",
+      "prompt": "In the 4-bit adder/subtractor, setting the mode input M = 1 makes:",
+      "options": [
+        "the B inputs pass unchanged and C0 = 0",
+        "the B inputs inverted (B') and C0 = 1",
+        "the A inputs inverted and C0 = 1",
+        "the B inputs inverted and C0 = 0"
+      ],
+      "correctIndex": 1,
+      "arExplain": "عند M = 1 تعكس بوابات XOR كل بت في B (B ⊕ 1 = B') ويصبح C0 = 1 فتحسب الدائرة A + B' + 1 = A − B."
+    },
+    {
+      "id": "qb-L5-L7-mcq-20",
+      "group": "L5-L7",
+      "kind": "mcq",
+      "num": "A20 (L7)",
+      "prompt": "To display the digit 1 on a seven-segment display, the segments that are ON are:",
+      "options": [
+        "a and b",
+        "b and c",
+        "e and f",
+        "a, b and c"
+      ],
+      "correctIndex": 1,
+      "arExplain": "لعرض الرقم 1 على شاشة 7-Segment يُضاء القطاعان الأيمنان b و c فقط."
+    },
+    {
+      "id": "qb-L5-L7-tf-1",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B1 (L5)",
+      "prompt": "In the active region, IC = βIB, and this is the region used when the transistor works as a digital switch.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: المنطقة الفعالة (IC = βIB) تُستخدم للتضخيم التناظري، أما كمفتاح رقمي فيعمل الترانزستور في القطع (OFF) والتشبع (ON) فقط."
+    },
+    {
+      "id": "qb-L5-L7-tf-2",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B2 (L5)",
+      "prompt": "When the transistor switch is cut off, VCE ≈ VCC.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: في القطع يكون IC ≈ 0، ومن VCE = VCC − ICRC نجد VCE ≈ VCC."
+    },
+    {
+      "id": "qb-L5-L7-tf-3",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B3 (L5)",
+      "prompt": "The arrow on the emitter of an npn transistor symbol points into the emitter.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: في الترانزستور npn يشير سهم الباعث للخارج (خارجاً من الباعث في اتجاه التيار الاصطلاحي)، ويشير للداخل في pnp."
+    },
+    {
+      "id": "qb-L5-L7-tf-4",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B4 (L5)",
+      "prompt": "Once a transistor is saturated, increasing IB further increases IC in proportion.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: بمجرد وصول الترانزستور للتشبع يتوقف IC عند الحد الأقصى IC(sat) ≈ VCC/RC ولا يزيد بزيادة IB."
+    },
+    {
+      "id": "qb-L5-L7-tf-5",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B5 (L5)",
+      "prompt": "A transistor switch dissipates more power at the middle of its load line than when it is fully ON or fully OFF.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: القدرة P = VCE·IC تكون عظمى في منتصف خط الحمل (VCC² / 4RC)، وصفرية تقريباً في القطع وضئيلة جداً في التشبع."
+    },
+    {
+      "id": "qb-L5-L7-tf-6",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B6 (L5)",
+      "prompt": "The input resistance Rin = ΔVBE/ΔIB of a common-emitter transistor is very large (megaohms).",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: مقاومة الدخل Rin = ΔVBE/ΔIB صغيرة (مئات الأوم إلى بضعة كيلو أوم) لأن وصلة القاعدة–الباعث منحازة أمامياً."
+    },
+    {
+      "id": "qb-L5-L7-tf-7",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B7 (L5)",
+      "prompt": "In a BJT, the emitter current is the sum of the base and collector currents: IE = IB + IC.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: بقانون كيرشوف للتيارات IE = IB + IC دائماً."
+    },
+    {
+      "id": "qb-L5-L7-tf-8",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B8 (L6)",
+      "prompt": "Large inductors and transformers are easily fabricated on an integrated-circuit chip.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: يصعب تصنيع الملفات والمحولات الكبيرة داخل شريحة IC لكبر حجمها وحاجتها لقلب مغناطيسي، لذا تُوصل خارجياً أو تُستبدل بـ RC."
+    },
+    {
+      "id": "qb-L5-L7-tf-9",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B9 (L6)",
+      "prompt": "When a DIP is viewed from the top with the notch to the left, pin 1 is at the lower left and the pins are numbered counter-clockwise.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: عند وضع الثلمة (Notch) يساراً من المنظور العلوي يكون الطرف 1 أسفل اليسار والترقيم عكس عقارب الساعة."
+    },
+    {
+      "id": "qb-L5-L7-tf-10",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B10 (L6)",
+      "prompt": "TTL is faster than ECL because its transistors are driven into saturation.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: العكس هو الصحيح؛ ECL أسرع من TTL لأن ترانزستورات ECL لا تتشبع، بينما تشبع TTL يسبب تأخيراً زمنياً."
+    },
+    {
+      "id": "qb-L5-L7-tf-11",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B11 (L6)",
+      "prompt": "RAM is volatile: its contents are lost when the power is removed.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: ذاكرة RAM متطايرة (Volatile) وتفقد محتوياتها عند انقطاع الكهرباء."
+    },
+    {
+      "id": "qb-L5-L7-tf-12",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B12 (L6)",
+      "prompt": "In the 4011 quad NAND IC, pin 14 is VSS (0 V) and pin 7 is VDD (positive supply).",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: في الشريحة 4011 الطرف 14 هو VDD (موجب التغذية) والطرف 7 هو VSS (الأرضي 0V)."
+    },
+    {
+      "id": "qb-L5-L7-tf-13",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B13 (L6)",
+      "prompt": "In a linear IC, the amplification factor stays constant as the input amplitude varies.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: في الدائرة المتكاملة الخطية (Linear IC) يبقى معامل التضخيم ثابتاً فيتناسب الخرج خطياً مع الدخل."
+    },
+    {
+      "id": "qb-L5-L7-tf-14",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B14 (L6)",
+      "prompt": "Integrated circuits can be made for mega-power applications such as kilowatt amplifiers.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: الدوائر المتكاملة محدودة بقدرات منخفضة (أقل من ~10W) لأن حجمها الصغير لا يستطيع تبديد حرارة القدرات العالية."
+    },
+    {
+      "id": "qb-L5-L7-tf-15",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B15 (L7)",
+      "prompt": "The outputs of a combinational circuit depend on both the present inputs and the previous states.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: الدائرة التوافقية (Combinational) يعتمد خرجها على المداخل الحالية فقط، أما الاعتماد على الحالات السابقة فيخص التتابعية (Sequential)."
+    },
+    {
+      "id": "qb-L5-L7-tf-16",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B16 (L7)",
+      "prompt": "In a PROM, the fixed AND array generates all 2n minterms of the n inputs.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: مصفوفة AND الثابتة في PROM هي مفكك n×2^n يولّد كل الـ 2^n minterms للمداخل."
+    },
+    {
+      "id": "qb-L5-L7-tf-17",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B17 (L7)",
+      "prompt": "The sum output of a full adder is S = X ⊕ Y ⊕ Cin.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: مجموع الجامع الكامل هو S = X ⊕ Y ⊕ Cin."
+    },
+    {
+      "id": "qb-L5-L7-tf-18",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B18 (L7)",
+      "prompt": "An encoder has more output lines than input lines.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: المشفّر (Encoder) له مداخل أكثر من المخارج (2^n مدخل → n مخرج)، أما المفكك (Decoder) فالعكس."
+    },
+    {
+      "id": "qb-L5-L7-tf-19",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B19 (L7)",
+      "prompt": "A demultiplexer steers a single data input to one of several outputs selected by the select lines.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 0,
+      "arExplain": "صحيح: موزّع البيانات (DEMUX) يوجّه مدخلاً واحداً إلى أحد 2^n مخارج حسب خطوط الاختيار."
+    },
+    {
+      "id": "qb-L5-L7-tf-20",
+      "group": "L5-L7",
+      "kind": "tf",
+      "num": "B20 (L7)",
+      "prompt": "In a ripple-carry adder, all the sum bits are correct at the same instant, regardless of the carries.",
+      "options": [
+        "True (T)",
+        "False (F)"
+      ],
+      "correctIndex": 1,
+      "arExplain": "خطأ: في الجامع متموج الحمل (Ripple-Carry) تنتظر كل مرحلة وصول الحمل من المرحلة السابقة قبل استقرار بتّها النهائي."
+    }
+  ]
+}

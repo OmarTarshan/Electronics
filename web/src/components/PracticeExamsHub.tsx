@@ -2,10 +2,11 @@ import React, { useMemo, useState } from "react";
 import type { ExamAttempt, Lang } from "../types";
 import { courseData } from "../data";
 import { ExamEngine, PracticeEngine } from "./PracticeAndExamEngine";
-import { AlertCircle, Award, CalendarClock, HelpCircle } from "lucide-react";
+import { OfficialQuestionBank } from "./OfficialQuestionBank";
+import { AlertCircle, Award, BookOpenCheck, CalendarClock, HelpCircle } from "lucide-react";
 
 interface PracticeExamsHubProps {
-  initialTab?: "bank" | "mistakes" | "full-exam" | "past-exams";
+  initialTab?: "bank" | "official-qbank" | "mistakes" | "full-exam" | "past-exams";
   lang: Lang;
   mistakeIds: string[];
   bookmarkedQuestions: string[];
@@ -23,7 +24,7 @@ export const PracticeExamsHub: React.FC<PracticeExamsHubProps> = ({
   onRecordAnswer,
   onFinishExam
 }) => {
-  const [tab, setTab] = useState<"bank" | "mistakes" | "full-exam" | "past-exams">(initialTab);
+  const [tab, setTab] = useState<"bank" | "official-qbank" | "mistakes" | "full-exam" | "past-exams">(initialTab);
   const [lecFilter, setLecFilter] = useState("ALL");
 
   const bankQuestions = useMemo(
@@ -41,7 +42,10 @@ export const PracticeExamsHub: React.FC<PracticeExamsHubProps> = ({
       <div className="neu-card" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 14 }}>
         <div className="neu-inset" style={{ display: "flex", flexWrap: "wrap", gap: 6, padding: 6 }}>
           <button type="button" className={`nav-pill ${tab === "bank" ? "active" : ""}`} onClick={() => setTab("bank")}>
-            <HelpCircle size={15} /> {lang === "ar" ? `بنك الأسئلة (${courseData.questions.length})` : `Question Bank (${courseData.questions.length})`}
+            <HelpCircle size={15} /> {lang === "ar" ? `أسئلة التدريب (${courseData.questions.length})` : `Practice Bank (${courseData.questions.length})`}
+          </button>
+          <button type="button" className={`nav-pill ${tab === "official-qbank" ? "active" : ""}`} onClick={() => setTab("official-qbank")}>
+            <BookOpenCheck size={15} /> {lang === "ar" ? "بنك أسئلة الدكتورة (420)" : "Official Question Bank (420)"}
           </button>
           <button type="button" className={`nav-pill ${tab === "mistakes" ? "active" : ""}`} onClick={() => setTab("mistakes")}>
             <AlertCircle size={15} /> {lang === "ar" ? `مركز الأخطاء (${mistakeQuestions.length})` : `Mistakes Center (${mistakeQuestions.length})`}
@@ -78,6 +82,8 @@ export const PracticeExamsHub: React.FC<PracticeExamsHubProps> = ({
           lectureScopeId={lecFilter === "ALL" ? undefined : lecFilter}
         />
       )}
+
+      {tab === "official-qbank" && <OfficialQuestionBank lang={lang} />}
 
       {tab === "mistakes" && (
         mistakeQuestions.length === 0 ? (

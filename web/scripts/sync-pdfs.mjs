@@ -55,6 +55,26 @@ if (fs.existsSync(summarySrcDir)) {
   console.log(`[sync-pdfs] Copied ${sFiles.length} summary PDFs to web/public/summaries/`);
 }
 
+// 2b. Sync Official Question Bank PDFs to web/public/qbank/
+const qbankSrcDir = path.resolve(__dirname, "../../shared/qbank");
+const qbankDestDir = path.resolve(__dirname, "../public/qbank");
+fs.mkdirSync(qbankDestDir, { recursive: true });
+for (const existing of fs.readdirSync(qbankDestDir)) {
+  if (existing.toLowerCase().endsWith(".pdf")) {
+    fs.unlinkSync(path.join(qbankDestDir, existing));
+  }
+}
+if (fs.existsSync(qbankSrcDir)) {
+  const qFiles = fs
+    .readdirSync(qbankSrcDir)
+    .filter((f) => f.toLowerCase().endsWith(".pdf"))
+    .sort((a, b) => a.localeCompare(b));
+  for (const file of qFiles) {
+    fs.copyFileSync(path.join(qbankSrcDir, file), path.join(qbankDestDir, file));
+  }
+  console.log(`[sync-pdfs] Copied ${qFiles.length} Question Bank PDFs to web/public/qbank/`);
+}
+
 // 3. Sync pdfjs-dist standard_fonts & cmaps for razor-sharp, accurate PDF font rendering
 for (const sub of ["standard_fonts", "cmaps"]) {
   const from = path.join(pdfjsNodeDir, sub);
