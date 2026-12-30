@@ -860,12 +860,12 @@ mark {
 /* Clean minimal Footer */
 .site-footer {
   margin-top: auto;
-  padding: 20px 0 24px;
+  padding: 24px 0 28px;
   border-top: 2px solid var(--border-ink);
   background: var(--surface);
   text-align: center;
   color: var(--text);
-  font-size: 0.86rem;
+  font-size: 1.04rem;
 }
 
 @media (max-width: 960px) {
