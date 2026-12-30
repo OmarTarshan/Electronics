@@ -1,0 +1,9 @@
+# Dependencies & build outputs
+web/node_modules/
+web/dist/
+web/public/pdfs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
