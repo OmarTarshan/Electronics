@@ -539,7 +539,15 @@ export function App() {
           <span style={{ fontSize: "1.14rem", fontWeight: 900 }}>دعواتكم 🤍</span>
           <span aria-hidden="true" style={{ opacity: 0.45, fontSize: "1.1rem" }}>•</span>
           <span dir="ltr" style={{ fontSize: "1.04rem", fontWeight: 800 }}>
-            {courseData.course.copyright}
+            © 2026 • Developed by{" "}
+            <a
+              href="https://omartarshan.github.io/Portfolio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-dev-link"
+            >
+              Eng. Omar Tarshan
+            </a>
           </span>
         </div>
       </footer>

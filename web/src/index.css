@@ -868,6 +868,20 @@ mark {
   font-size: 1.04rem;
 }
 
+.footer-dev-link {
+  color: var(--text);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #f59e0b;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 0.15s ease;
+}
+
+.footer-dev-link:hover {
+  color: var(--section-accent);
+}
+
 @media (max-width: 960px) {
   .nav-pills { display: none; }
   .mobile-nav { display: block; }
