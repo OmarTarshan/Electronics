@@ -301,13 +301,15 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
         }
         if (cancelled) return;
 
-        const base = import.meta.env.BASE_URL;
+        const standardFontDataUrl = new URL("pdfjs/standard_fonts/", document.baseURI).href;
+        const cMapUrl = new URL("pdfjs/cmaps/", document.baseURI).href;
         activeTask = pdfjsLib.getDocument({
           data: bytes,
-          cMapUrl: `${base}pdfjs/cmaps/`,
+          cMapUrl,
           cMapPacked: true,
-          standardFontDataUrl: `${base}pdfjs/standard_fonts/`,
-          useSystemFonts: false
+          standardFontDataUrl,
+          useSystemFonts: true,
+          disableFontFace: false
         });
         const doc = await activeTask.promise;
         if (cancelled) {
