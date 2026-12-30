@@ -120,6 +120,7 @@ const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
           canvas.style.width = `${cssW}px`;
           canvas.style.height = `${cssH}px`;
 
+          ctx.direction = "ltr";
           const transform = outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : undefined;
           const task = page.render({
             canvas,
@@ -183,8 +184,9 @@ const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
       >
         <canvas
           ref={canvasRef}
+          dir="ltr"
           data-pdf-canvas="true"
-          style={{ display: "block", background: "#ffffff" }}
+          style={{ display: "block", background: "#ffffff", direction: "ltr" }}
         />
         <span
           className="mono"
@@ -504,9 +506,12 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
       {isOpen && (
         <div
           ref={scrollRef}
+          dir="ltr"
+          className="pdf-viewer-canvas-wrap"
           onScroll={handleScroll}
           style={{
             position: "relative",
+            direction: "ltr",
             padding: 18,
             height: isExpanded ? "90vh" : "78vh",
             minHeight: 420,
