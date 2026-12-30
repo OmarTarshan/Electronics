@@ -145,6 +145,8 @@ export interface StudentProgress {
   completedLectures: string[];
   bookmarkedQuestions: string[];
   bookmarkedFormulas: string[];
+  bookmarkedSections: string[];
+  bookmarkedFlashcards: string[];
   answeredQuestions: Record<string, { correct: boolean; selectedIndex: number; updatedAt: number }>;
   mistakeQuestionIds: string[];
   flashcardSm2: Record<string, Sm2State>;

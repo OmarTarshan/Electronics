@@ -5,6 +5,7 @@ import { LectureWorkspace } from "./components/LectureWorkspace";
 import { PracticeExamsHub } from "./components/PracticeExamsHub";
 import { FlashcardsAndFormulasView } from "./components/FlashcardsAndFormulasView";
 import { QuickRevisionView } from "./components/QuickRevisionView";
+import { SavedBookmarksModal } from "./components/SavedBookmarksModal";
 import { BiDiText } from "./components/BiDiText";
 import {
   BookOpen,
@@ -17,6 +18,7 @@ import {
   Moon,
   Play,
   Search,
+  Star,
   Sun,
   X,
   Zap
@@ -42,6 +44,8 @@ export function App() {
     toggleLectureComplete,
     toggleBookmarkQuestion,
     toggleBookmarkFormula,
+    toggleBookmarkSection,
+    toggleBookmarkFlashcard,
     recordAnswer,
     rateFlashcard,
     recordExamAttempt
@@ -50,6 +54,13 @@ export function App() {
   const [mainTab, setMainTab] = useState<MainTab>("lectures");
   const [selectedLectureId, setSelectedLectureId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [savedOpen, setSavedOpen] = useState(false);
+
+  const totalSaved =
+    progress.bookmarkedSections.length +
+    progress.bookmarkedFormulas.length +
+    progress.bookmarkedFlashcards.length +
+    progress.bookmarkedQuestions.length;
 
   // Deterministically reset scroll on every view/tab/lecture switch
   useEffect(() => {
@@ -170,6 +181,21 @@ export function App() {
               type="button"
               className="icon-squircle"
               style={{ width: "auto", padding: "0 11px", gap: 5, fontWeight: 800, fontSize: "0.8rem" }}
+              onClick={() => setSavedOpen(true)}
+              title={lang === "ar" ? "المحفوظات" : "Saved Bookmarks"}
+            >
+              <Star size={15} color="#D97706" fill={totalSaved > 0 ? "#FBBF24" : "none"} />
+              <span>{lang === "ar" ? "المحفوظات" : "Saved"}</span>
+              {totalSaved > 0 && (
+                <span className="mono" style={{ background: "#F59E0B", color: "#0F172A", borderRadius: 6, padding: "1px 6px", fontSize: "0.72rem", fontWeight: 800 }}>
+                  {totalSaved}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              className="icon-squircle"
+              style={{ width: "auto", padding: "0 11px", gap: 5, fontWeight: 800, fontSize: "0.8rem" }}
               onClick={toggleLang}
               title={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
             >
@@ -237,6 +263,10 @@ export function App() {
               onBack={() => setSelectedLectureId(null)}
               bookmarkedQuestions={progress.bookmarkedQuestions}
               onToggleBookmarkQuestion={toggleBookmarkQuestion}
+              bookmarkedSections={progress.bookmarkedSections}
+              onToggleBookmarkSection={toggleBookmarkSection}
+              bookmarkedFormulas={progress.bookmarkedFormulas}
+              onToggleBookmarkFormula={toggleBookmarkFormula}
               onRecordAnswer={recordAnswer}
               onFinishExam={recordExamAttempt}
             />
@@ -394,7 +424,7 @@ export function App() {
                         >
                           <span style={{ color: "var(--text-muted)", display: "inline-flex", alignItems: "center", gap: 6 }}>
                             <FileText size={14} color={acc.color} />
-                            {qCount} {lang === "ar" ? "سؤالاً • معمل • PDF" : "Qs • Lab • PDF"}
+                            {qCount} {lang === "ar" ? "سؤالاً • PDF" : "Qs • PDF"}
                           </span>
                           <span style={{ color: acc.color, display: "inline-flex", alignItems: "center", gap: 4 }}>
                             {lang === "ar" ? "فتح" : "Open"}
@@ -426,6 +456,8 @@ export function App() {
             onRateFlashcard={rateFlashcard}
             bookmarkedFormulas={progress.bookmarkedFormulas}
             onToggleBookmarkFormula={toggleBookmarkFormula}
+            bookmarkedFlashcards={progress.bookmarkedFlashcards}
+            onToggleBookmarkFlashcard={toggleBookmarkFlashcard}
           />
         ) : (
           <QuickRevisionView
@@ -435,6 +467,22 @@ export function App() {
           />
         )}
       </main>
+
+      {/* Saved Bookmarks Modal */}
+      <SavedBookmarksModal
+        open={savedOpen}
+        onClose={() => setSavedOpen(false)}
+        lang={lang}
+        bookmarkedSections={progress.bookmarkedSections}
+        bookmarkedFormulas={progress.bookmarkedFormulas}
+        bookmarkedFlashcards={progress.bookmarkedFlashcards}
+        bookmarkedQuestions={progress.bookmarkedQuestions}
+        onToggleBookmarkSection={toggleBookmarkSection}
+        onToggleBookmarkFormula={toggleBookmarkFormula}
+        onToggleBookmarkFlashcard={toggleBookmarkFlashcard}
+        onToggleBookmarkQuestion={toggleBookmarkQuestion}
+        onOpenLecture={openLecture}
+      />
 
       {/* Clean Minimal Copyright Footer ONLY */}
       <footer className="site-footer">

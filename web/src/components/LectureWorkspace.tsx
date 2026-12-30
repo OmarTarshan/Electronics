@@ -17,6 +17,7 @@ import {
   Flame,
   HelpCircle,
   Lightbulb,
+  Star,
   Zap
 } from "lucide-react";
 
@@ -30,6 +31,10 @@ interface LectureWorkspaceProps {
   onBack: () => void;
   bookmarkedQuestions: string[];
   onToggleBookmarkQuestion: (qId: string) => void;
+  bookmarkedSections: string[];
+  onToggleBookmarkSection: (sId: string) => void;
+  bookmarkedFormulas: string[];
+  onToggleBookmarkFormula: (fId: string) => void;
   onRecordAnswer: (qId: string, selectedIndex: number, correct: boolean) => void;
   onFinishExam: (attempt: ExamAttempt) => void;
 }
@@ -120,6 +125,10 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
   onBack,
   bookmarkedQuestions,
   onToggleBookmarkQuestion,
+  bookmarkedSections,
+  onToggleBookmarkSection,
+  bookmarkedFormulas,
+  onToggleBookmarkFormula,
   onRecordAnswer,
   onFinishExam
 }) => {
@@ -167,7 +176,7 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
   const downloadFilename = `PHYS201-Lecture-${String(lecture.number).padStart(2, "0")}.pdf`;
 
   const tabs: Array<{ id: LectureTab; label: { ar: string; en: string }; icon: React.ReactNode }> = [
-    { id: "explain", label: { ar: "الشرح والمعمل", en: "Explanation & Lab" }, icon: <BookOpen size={15} /> },
+    { id: "explain", label: { ar: "الشرح التفاعلي", en: "Interactive Guide" }, icon: <BookOpen size={15} /> },
     { id: "revision", label: { ar: "مراجعة سريعة", en: "Quick Revision" }, icon: <Zap size={15} /> },
     { id: "practice", label: { ar: `تدريب (${lectureQuestions.length})`, en: `Practice (${lectureQuestions.length})` }, icon: <HelpCircle size={15} /> },
     { id: "exam", label: { ar: "اختبار المحاضرة", en: "Lecture Exam" }, icon: <ClipboardCheck size={15} /> },
@@ -306,16 +315,32 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
                       </h3>
                     </div>
                   </div>
-                  <span
-                    className="badge mono"
-                    style={{
-                      background: "var(--surface)",
-                      color: accentColor,
-                      borderColor: accentColor
-                    }}
-                  >
-                    Lecture 0{lecture.number}
-                  </span>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <button
+                      type="button"
+                      className="icon-squircle"
+                      style={{
+                        width: 34,
+                        height: 34,
+                        color: bookmarkedSections.includes(sec.id) ? "#D97706" : undefined
+                      }}
+                      onClick={() => onToggleBookmarkSection(sec.id)}
+                      title={lang === "ar" ? "حفظ القسم في المحفوظات" : "Bookmark section"}
+                      aria-label="Bookmark section"
+                    >
+                      <Star size={15} fill={bookmarkedSections.includes(sec.id) ? "#FBBF24" : "none"} />
+                    </button>
+                    <span
+                      className="badge mono"
+                      style={{
+                        background: "var(--surface)",
+                        color: accentColor,
+                        borderColor: accentColor
+                      }}
+                    >
+                      Lecture 0{lecture.number}
+                    </span>
+                  </div>
                 </div>
 
                 <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 14 }}>
@@ -462,12 +487,27 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
           <div className="neu-card" style={{ padding: 18 }}>
             <h3 style={{ marginTop: 0 }}>{lang === "ar" ? "قوانين المحاضرة" : "Lecture Formulas"}</h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {lectureFormulas.map((f) => (
-                <div key={f.id} className="neu-sm" style={{ padding: 12 }}>
-                  <div style={{ fontWeight: 800, marginBottom: 6 }}><BiDiText text={t(f.name, lang)} lang={lang} /></div>
-                  <MathBlock latex={f.latex} />
-                </div>
-              ))}
+              {lectureFormulas.map((f) => {
+                const isBm = bookmarkedFormulas.includes(f.id);
+                return (
+                  <div key={f.id} className="neu-sm" style={{ padding: 12 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                      <div style={{ fontWeight: 800 }}><BiDiText text={t(f.name, lang)} lang={lang} /></div>
+                      <button
+                        type="button"
+                        className="icon-squircle"
+                        style={{ width: 32, height: 32, color: isBm ? "#D97706" : undefined }}
+                        onClick={() => onToggleBookmarkFormula(f.id)}
+                        title={lang === "ar" ? "حفظ القانون" : "Bookmark formula"}
+                        aria-label="Bookmark formula"
+                      >
+                        <Star size={15} fill={isBm ? "#FBBF24" : "none"} />
+                      </button>
+                    </div>
+                    <MathBlock latex={f.latex} />
+                  </div>
+                );
+              })}
             </div>
           </div>
 

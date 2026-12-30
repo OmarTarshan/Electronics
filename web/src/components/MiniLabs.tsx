@@ -56,7 +56,7 @@ const BaseConverterLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   return (
     <div className="neu-card" style={{ padding: 22 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
-        <span className="badge badge-blue"><Cpu size={14} /> {lang === "ar" ? "معمل تفاعلي • محوّل الأنظمة العددية" : "Interactive Mini-Lab • Base Converter"}</span>
+        <span className="badge badge-blue"><Cpu size={14} /> {lang === "ar" ? "أداة تفاعلية • محوّل الأنظمة العددية" : "Interactive Tool • Base Converter"}</span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 16 }}>
         {[10, 2, 8, 16].map((b) => (
@@ -150,7 +150,7 @@ const PullUpLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   return (
     <div className="neu-card" style={{ padding: 22 }}>
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 14 }}>
-        <span className="badge badge-blue"><Zap size={14} /> {lang === "ar" ? "معمل تفاعلي • حاسبة Pull-up / Pull-down" : "Interactive Mini-Lab • Pull-Up / Pull-Down Calculator"}</span>
+        <span className="badge badge-blue"><Zap size={14} /> {lang === "ar" ? "أداة تفاعلية • حاسبة Pull-up / Pull-down" : "Interactive Tool • Pull-Up / Pull-Down Calculator"}</span>
         <div style={{ display: "flex", gap: 8 }}>
           <button type="button" className={`btn-neu ${supply === 5 ? "active" : ""}`} onClick={() => setSupply(5)}>5V</button>
           <button type="button" className={`btn-neu ${supply === 9 ? "active" : ""}`} onClick={() => setSupply(9)}>9V</button>
@@ -233,7 +233,7 @@ const GateSandboxLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   return (
     <div className="neu-card" style={{ padding: 22 }}>
       <div style={{ marginBottom: 14 }}>
-        <span className="badge badge-blue"><Cpu size={14} /> {lang === "ar" ? "معمل تفاعلي • مختبر البوابات المنطقية" : "Interactive Mini-Lab • Logic Gate Sandbox"}</span>
+        <span className="badge badge-blue"><Cpu size={14} /> {lang === "ar" ? "أداة تفاعلية • محاكي البوابات المنطقية" : "Interactive Tool • Logic Gate Sandbox"}</span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
         {(Object.keys(GATE_INFO) as GateName[]).map((g) => (
@@ -375,7 +375,7 @@ const TruthTableCheckerLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   return (
     <div className="neu-card" style={{ padding: 22 }}>
       <div style={{ marginBottom: 12 }}>
-        <span className="badge badge-blue"><Cpu size={14} /> {lang === "ar" ? "معمل تفاعلي • مدقّق التكافؤ بجدول الحقيقة" : "Interactive Mini-Lab • Boolean Truth-Table Checker"}</span>
+        <span className="badge badge-blue"><Cpu size={14} /> {lang === "ar" ? "أداة تفاعلية • مدقّق التكافؤ بجدول الحقيقة" : "Interactive Tool • Boolean Truth-Table Checker"}</span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
         {PRESETS.map((p) => (
@@ -473,7 +473,7 @@ const BjtLoadLineLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   return (
     <div className="neu-card" style={{ padding: 22 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
-        <span className="badge badge-blue"><Zap size={14} /> {lang === "ar" ? "معمل تفاعلي • محاكي خط الحمل BJT" : "Interactive Mini-Lab • BJT DC Load-Line Simulator"}</span>
+        <span className="badge badge-blue"><Zap size={14} /> {lang === "ar" ? "أداة تفاعلية • محاكي خط الحمل BJT" : "Interactive Tool • BJT DC Load-Line Simulator"}</span>
         <span className={`badge ${region === "Saturation" ? "badge-green" : region === "Cut-off" ? "badge-red" : "badge-amber"}`}>
           {region === "Saturation" ? (lang === "ar" ? "تشبع (Saturation — ON)" : "Saturation (ON)") : region === "Cut-off" ? (lang === "ar" ? "قطع (Cut-off — OFF)" : "Cut-off (OFF)") : (lang === "ar" ? "المنطقة الفعالة (Active)" : "Active Region")}
         </span>
@@ -499,15 +499,15 @@ const BjtLoadLineLab: React.FC<{ lang: Lang }> = ({ lang }) => {
         </div>
 
         <div>
-          <div className="neu-inset" style={{ padding: 12, marginBottom: 12 }}>
-            <svg viewBox="0 0 360 175" style={{ width: "100%", height: "auto" }}>
+          <div dir="ltr" className="neu-inset diagram-ltr-wrap" style={{ padding: 12, marginBottom: 12, direction: "ltr" }}>
+            <svg direction="ltr" viewBox="0 0 360 175" preserveAspectRatio="xMidYMid meet" style={{ width: "100%", height: "auto", direction: "ltr" }}>
               <line x1="55" y1="145" x2="335" y2="145" stroke="currentColor" strokeWidth="2" />
               <line x1="55" y1="18" x2="55" y2="145" stroke="currentColor" strokeWidth="2" />
               <line x1="55" y1="25" x2="315" y2="145" stroke="#0EA5E9" strokeWidth="3" />
               <circle cx={qx} cy={qy} r="7.5" fill={region === "Saturation" ? "#059669" : region === "Cut-off" ? "#DC2626" : "#D97706"} stroke="#fff" strokeWidth="2" />
               <text x="50" y="28" textAnchor="end" fill="#059669" fontSize="10" fontWeight="700">{icSatMa.toFixed(1)}mA</text>
               <text x="315" y="162" textAnchor="middle" fill="#DC2626" fontSize="10" fontWeight="700">{vcc}V</text>
-              <text x={Math.min(265, qx + 10)} y={Math.max(24, qy - 10)} fill="currentColor" fontSize="10.5" fontWeight="800">Q ({vce.toFixed(1)}V, {icMa.toFixed(1)}mA)</text>
+              <text x={Math.min(245, qx + 10)} y={Math.max(24, qy - 10)} textAnchor="start" fill="currentColor" fontSize="10.5" fontWeight="800">Q ({vce.toFixed(1)}V, {icMa.toFixed(1)}mA)</text>
             </svg>
           </div>
           <div className="grid-2" style={{ gap: 10 }}>
@@ -552,7 +552,7 @@ const Dip4011Lab: React.FC<{ lang: Lang }> = ({ lang }) => {
   return (
     <div className="neu-card" style={{ padding: 22 }}>
       <div style={{ marginBottom: 14 }}>
-        <span className="badge badge-blue"><Cpu size={14} /> {lang === "ar" ? "معمل تفاعلي • فاحص أرجل الشريحة 4011 (DIP-14)" : "Interactive Mini-Lab • CD4011 DIP-14 Pinout Explorer"}</span>
+        <span className="badge badge-blue"><Cpu size={14} /> {lang === "ar" ? "أداة تفاعلية • فاحص أرجل الشريحة 4011 (DIP-14)" : "Interactive Tool • CD4011 DIP-14 Pinout Explorer"}</span>
       </div>
       <p style={{ fontSize: "0.88rem", color: "var(--text-muted)", marginTop: 0 }}>
         {lang === "ar" ? "اضغط على أي رجل من 1 إلى 14 لمعرفة وظيفتها والرجل المقابلة لها (N + 1 − p):" : "Click any pin (1–14) to inspect its function and opposite pin (N + 1 − p):"}
@@ -614,7 +614,7 @@ const AdderMuxLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   return (
     <div className="neu-card" style={{ padding: 22 }}>
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 14 }}>
-        <span className="badge badge-blue"><Cpu size={14} /> {lang === "ar" ? "معمل تفاعلي • الجامع الكامل و 4:1 MUX" : "Interactive Mini-Lab • Full Adder & 4:1 MUX"}</span>
+        <span className="badge badge-blue"><Cpu size={14} /> {lang === "ar" ? "أداة تفاعلية • الجامع الكامل و 4:1 MUX" : "Interactive Tool • Full Adder & 4:1 MUX"}</span>
         <div style={{ display: "flex", gap: 8 }}>
           <button type="button" className={`btn-neu ${tab === "fa" ? "active" : ""}`} onClick={() => setTab("fa")}>Full Adder</button>
           <button type="button" className={`btn-neu ${tab === "mux" ? "active" : ""}`} onClick={() => setTab("mux")}>4:1 MUX (74153)</button>

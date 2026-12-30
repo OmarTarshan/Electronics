@@ -8,6 +8,8 @@ const DEFAULT_PROGRESS: StudentProgress = {
   completedLectures: [],
   bookmarkedQuestions: [],
   bookmarkedFormulas: [],
+  bookmarkedSections: [],
+  bookmarkedFlashcards: [],
   answeredQuestions: {},
   mistakeQuestionIds: [],
   flashcardSm2: {},
@@ -82,6 +84,8 @@ export function useStudentProgress() {
           completedLectures: Array.isArray(parsed.completedLectures) ? parsed.completedLectures : [],
           bookmarkedQuestions: Array.isArray(parsed.bookmarkedQuestions) ? parsed.bookmarkedQuestions : [],
           bookmarkedFormulas: Array.isArray(parsed.bookmarkedFormulas) ? parsed.bookmarkedFormulas : [],
+          bookmarkedSections: Array.isArray(parsed.bookmarkedSections) ? parsed.bookmarkedSections : [],
+          bookmarkedFlashcards: Array.isArray(parsed.bookmarkedFlashcards) ? parsed.bookmarkedFlashcards : [],
           mistakeQuestionIds: Array.isArray(parsed.mistakeQuestionIds) ? parsed.mistakeQuestionIds : [],
           answeredQuestions: parsed.answeredQuestions && typeof parsed.answeredQuestions === "object" ? parsed.answeredQuestions : {},
           flashcardSm2: parsed.flashcardSm2 && typeof parsed.flashcardSm2 === "object" ? parsed.flashcardSm2 : {},
@@ -130,6 +134,30 @@ export function useStudentProgress() {
         bookmarkedFormulas: exists
           ? prev.bookmarkedFormulas.filter((id) => id !== fId)
           : [...prev.bookmarkedFormulas, fId]
+      };
+    });
+  }, []);
+
+  const toggleBookmarkSection = useCallback((sId: string) => {
+    setProgress((prev) => {
+      const exists = prev.bookmarkedSections.includes(sId);
+      return {
+        ...prev,
+        bookmarkedSections: exists
+          ? prev.bookmarkedSections.filter((id) => id !== sId)
+          : [...prev.bookmarkedSections, sId]
+      };
+    });
+  }, []);
+
+  const toggleBookmarkFlashcard = useCallback((cId: string) => {
+    setProgress((prev) => {
+      const exists = prev.bookmarkedFlashcards.includes(cId);
+      return {
+        ...prev,
+        bookmarkedFlashcards: exists
+          ? prev.bookmarkedFlashcards.filter((id) => id !== cId)
+          : [...prev.bookmarkedFlashcards, cId]
       };
     });
   }, []);
@@ -200,6 +228,8 @@ export function useStudentProgress() {
     toggleLectureComplete,
     toggleBookmarkQuestion,
     toggleBookmarkFormula,
+    toggleBookmarkSection,
+    toggleBookmarkFlashcard,
     recordAnswer,
     rateFlashcard,
     recordExamAttempt

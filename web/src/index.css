@@ -50,34 +50,34 @@
 }
 
 [data-theme="dark"] {
-  --bg: #0f172a;
-  --grid-line: rgba(148, 163, 184, 0.08);
-  --surface: #1e293b;
-  --surface-elevated: #243247;
-  --recessed: #131d31;
+  --bg: #0d1117;
+  --grid-line: rgba(148, 163, 184, 0.07);
+  --surface: #151d2e;
+  --surface-elevated: #1c263b;
+  --recessed: #101726;
   --text: #f8fafc;
   --text-body: #e2e8f0;
   --text-muted: #94a3b8;
   --border-ink: #334155;
-  --border-soft: #334155;
+  --border-soft: #263248;
   --shadow-ink: #020617;
   --rim: #334155;
 
   --accent-lectures: #3b82f6;
-  --accent-lectures-soft: rgba(59, 130, 246, 0.2);
+  --accent-lectures-soft: rgba(59, 130, 246, 0.16);
   --accent-practice: #f97316;
-  --accent-practice-soft: rgba(249, 115, 22, 0.2);
+  --accent-practice-soft: rgba(249, 115, 22, 0.16);
   --accent-flashcards: #8b5cf6;
-  --accent-flashcards-soft: rgba(139, 92, 246, 0.22);
+  --accent-flashcards-soft: rgba(139, 92, 246, 0.18);
   --accent-revision: #10b981;
-  --accent-revision-soft: rgba(16, 185, 129, 0.2);
+  --accent-revision-soft: rgba(16, 185, 129, 0.16);
 
   --success: #34d399;
-  --success-bg: rgba(16, 185, 129, 0.2);
+  --success-bg: rgba(16, 185, 129, 0.16);
   --warning: #fbbf24;
-  --warning-bg: rgba(245, 158, 11, 0.18);
+  --warning-bg: rgba(217, 119, 6, 0.14);
   --danger: #f87171;
-  --danger-bg: rgba(239, 68, 68, 0.2);
+  --danger-bg: rgba(239, 68, 68, 0.16);
 }
 
 .app-shell[data-section="lectures"] {
@@ -257,11 +257,65 @@ html, body {
 }
 
 .callout-trap {
-  background: var(--warning-bg);
-  border: 2px solid var(--border-ink);
+  background: #fffbeb;
+  border: 2px solid #d97706;
   border-radius: 13px;
   padding: 14px 16px;
   box-shadow: 3px 3px 0 var(--shadow-ink);
+}
+
+[data-theme="dark"] .callout-trap,
+[data-theme="dark"] .callout.exam_trap {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: #f59e0b;
+  color: #f8fafc;
+}
+
+mark {
+  background: #fef3c7;
+  color: #0f172a;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+[data-theme="dark"] mark {
+  background: rgba(56, 189, 248, 0.2);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+[data-theme="dark"] .badge-amber {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border-color: #d97706;
+}
+
+[data-theme="dark"] .badge-green {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: #059669;
+}
+
+[data-theme="dark"] .badge-blue,
+[data-theme="dark"] .badge-section {
+  background: rgba(59, 130, 246, 0.18);
+  color: #e2e8f0;
+  border-color: #3b82f6;
+}
+
+.diagram-ltr-wrap {
+  direction: ltr;
+  unicode-bidi: isolate;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.diagram-ltr-wrap svg {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 /* Interactive Clickable Terms / Laws / Gates Box (Reference Properties/Events Box) */

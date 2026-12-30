@@ -12,7 +12,8 @@ import {
   RotateCcw,
   RotateCw,
   Search,
-  Sigma
+  Sigma,
+  Star
 } from "lucide-react";
 
 interface FlashcardsAndFormulasProps {
@@ -22,6 +23,8 @@ interface FlashcardsAndFormulasProps {
   onRateFlashcard: (cardId: string, rating: "know" | "review") => void;
   bookmarkedFormulas: string[];
   onToggleBookmarkFormula: (fId: string) => void;
+  bookmarkedFlashcards: string[];
+  onToggleBookmarkFlashcard: (cId: string) => void;
 }
 
 export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = ({
@@ -30,7 +33,9 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
   sm2Map,
   onRateFlashcard,
   bookmarkedFormulas,
-  onToggleBookmarkFormula
+  onToggleBookmarkFormula,
+  bookmarkedFlashcards,
+  onToggleBookmarkFlashcard
 }) => {
   const [subTab, setSubTab] = useState<"flashcards" | "formulas">(initialTab);
   const [lecFilter, setLecFilter] = useState<string>("ALL");
@@ -187,7 +192,26 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
               <div className="neu-card flip-face">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span className="badge badge-blue mono">{activeCard.lectureId} • {activeCard.id}</span>
-                  <span className="badge badge-amber">{lang === "ar" ? "السؤال / المصطلح" : "Question / Term"}</span>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span className="badge badge-amber">{lang === "ar" ? "السؤال / المصطلح" : "Question / Term"}</span>
+                    <button
+                      type="button"
+                      className="icon-squircle"
+                      style={{
+                        width: 34,
+                        height: 34,
+                        color: bookmarkedFlashcards.includes(activeCard.id) ? "#D97706" : undefined
+                      }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleBookmarkFlashcard(activeCard.id);
+                      }}
+                      title={lang === "ar" ? "حفظ البطاقة" : "Bookmark flashcard"}
+                      aria-label="Bookmark flashcard"
+                    >
+                      <Star size={15} fill={bookmarkedFlashcards.includes(activeCard.id) ? "#FBBF24" : "none"} />
+                    </button>
+                  </div>
                 </div>
                 <div style={{ textAlign: "center", padding: "24px 10px" }}>
                   <h3 style={{ margin: 0, fontSize: "1.32rem", lineHeight: 1.6 }}>
@@ -203,7 +227,26 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
               <div className="neu-card flip-face flip-face-back">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span className="badge badge-green">{lang === "ar" ? "الإجابة والشرح" : "Answer & Explanation"}</span>
-                  <span className="badge badge-blue mono">{activeCard.lectureId} • {activeCard.id}</span>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span className="badge badge-blue mono">{activeCard.lectureId} • {activeCard.id}</span>
+                    <button
+                      type="button"
+                      className="icon-squircle"
+                      style={{
+                        width: 34,
+                        height: 34,
+                        color: bookmarkedFlashcards.includes(activeCard.id) ? "#D97706" : undefined
+                      }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleBookmarkFlashcard(activeCard.id);
+                      }}
+                      title={lang === "ar" ? "حفظ البطاقة" : "Bookmark flashcard"}
+                      aria-label="Bookmark flashcard"
+                    >
+                      <Star size={15} fill={bookmarkedFlashcards.includes(activeCard.id) ? "#FBBF24" : "none"} />
+                    </button>
+                  </div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10, margin: "12px 0" }}>
                   <div className="neu-inset" style={{ padding: 12 }}>
