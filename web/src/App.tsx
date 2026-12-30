@@ -523,10 +523,22 @@ export function App() {
         onOpenLecture={openLecture}
       />
 
-      {/* Clean Minimal Copyright Footer ONLY */}
+      {/* Clean Minimal Copyright Footer */}
       <footer className="site-footer">
-        <div className="container" style={{ fontWeight: 700 }}>
-          {courseData.course.copyright}
+        <div
+          className="container"
+          style={{
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 10,
+            flexWrap: "wrap"
+          }}
+        >
+          <span style={{ fontWeight: 800 }}>دعواتكم 🤍</span>
+          <span aria-hidden="true" style={{ opacity: 0.5 }}>•</span>
+          <span dir="ltr">{courseData.course.copyright}</span>
         </div>
       </footer>
 
