@@ -5,10 +5,11 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcDir = path.resolve(__dirname, "../../shared/pdfs");
 const destDir = path.resolve(__dirname, "../public/pdfs");
+const pdfjsNodeDir = path.resolve(__dirname, "../node_modules/pdfjs-dist");
+const pdfjsPublicDir = path.resolve(__dirname, "../public/pdfjs");
 
+// 1. Sync lecture PDFs with clean URL-safe filenames (lecture-01.pdf .. lecture-07.pdf)
 fs.mkdirSync(destDir, { recursive: true });
-
-// Clean old PDFs in destDir so only clean lecture-01.pdf .. lecture-07.pdf exist
 for (const existing of fs.readdirSync(destDir)) {
   if (existing.toLowerCase().endsWith(".pdf")) {
     fs.unlinkSync(path.join(destDir, existing));
@@ -32,4 +33,18 @@ if (fs.existsSync(srcDir)) {
   console.log(`[sync-pdfs] Copied ${copied} lecture PDFs to web/public/pdfs/ (lecture-01.pdf .. lecture-0${copied}.pdf)`);
 } else {
   console.warn(`[sync-pdfs] Source directory not found: ${srcDir}`);
+}
+
+// 2. Sync pdfjs-dist standard_fonts & cmaps for razor-sharp, accurate PDF font rendering
+for (const sub of ["standard_fonts", "cmaps"]) {
+  const from = path.join(pdfjsNodeDir, sub);
+  const to = path.join(pdfjsPublicDir, sub);
+  if (fs.existsSync(from)) {
+    fs.mkdirSync(to, { recursive: true });
+    fs.cpSync(from, to, { recursive: true, force: true });
+    const count = fs.readdirSync(to).length;
+    console.log(`[sync-pdfs] Copied ${count} files to web/public/pdfjs/${sub}/`);
+  } else {
+    console.warn(`[sync-pdfs] pdfjs-dist/${sub} not found at ${from}`);
+  }
 }

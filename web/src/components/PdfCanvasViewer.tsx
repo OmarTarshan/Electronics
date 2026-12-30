@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import * as pdfjsLib from "pdfjs-dist";
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist/types/src/display/api";
 import type { Lang } from "../types";
@@ -29,6 +29,185 @@ function ensurePdfWorker() {
   }
 }
 
+interface PdfPageSlotProps {
+  pdfDoc: PDFDocumentProxy;
+  pageNumber: number;
+  scaleMode: number | "fit";
+  containerWidth: number;
+  defaultAspect: number;
+  scrollRoot: HTMLDivElement | null;
+  registerEl: (pageNumber: number, el: HTMLDivElement | null) => void;
+}
+
+const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
+  ({ pdfDoc, pageNumber, scaleMode, containerWidth, defaultAspect, scrollRoot, registerEl }) => {
+    const slotRef = useRef<HTMLDivElement | null>(null);
+    const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const renderTaskRef = useRef<RenderTask | null>(null);
+
+    const [shouldRender, setShouldRender] = useState(pageNumber <= 2);
+    const [renderedKey, setRenderedKey] = useState<string>("");
+    const [dims, setDims] = useState<{ w: number; h: number }>(() => {
+      const w = Math.max(260, containerWidth - 36);
+      return { w, h: Math.round(w * defaultAspect) };
+    });
+
+    // Observe when this page enters within 400px of the scroll viewport
+    useEffect(() => {
+      const el = slotRef.current;
+      if (!el) return;
+      if (shouldRender) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            setShouldRender(true);
+            observer.disconnect();
+          }
+        },
+        {
+          root: scrollRoot,
+          rootMargin: "400px 0px"
+        }
+      );
+
+      observer.observe(el);
+      return () => observer.disconnect();
+    }, [scrollRoot, shouldRender]);
+
+    // Render page with crisp HiDPI transform when visible or when zoom/width changes
+    useEffect(() => {
+      if (!shouldRender || !canvasRef.current) return;
+      const targetKey = `${pageNumber}-${scaleMode}-${containerWidth}`;
+      if (renderedKey === targetKey) return;
+
+      let cancelled = false;
+
+      const render = async () => {
+        try {
+          if (renderTaskRef.current) {
+            try {
+              renderTaskRef.current.cancel();
+            } catch {
+              // ignore cancel
+            }
+            renderTaskRef.current = null;
+          }
+
+          const page = await pdfDoc.getPage(pageNumber);
+          if (cancelled || !canvasRef.current) return;
+
+          const baseViewport = page.getViewport({ scale: 1 });
+          const availW = Math.max(260, containerWidth - 36);
+          const effectiveScale =
+            scaleMode === "fit"
+              ? Math.min(2.2, availW / baseViewport.width)
+              : scaleMode;
+
+          const viewport = page.getViewport({ scale: effectiveScale });
+          const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+
+          const cssW = Math.floor(viewport.width);
+          const cssH = Math.floor(viewport.height);
+          setDims({ w: cssW, h: cssH });
+
+          const canvas = canvasRef.current;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+
+          canvas.width = Math.floor(viewport.width * outputScale);
+          canvas.height = Math.floor(viewport.height * outputScale);
+          canvas.style.width = `${cssW}px`;
+          canvas.style.height = `${cssH}px`;
+
+          const transform = outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : undefined;
+          const task = page.render({
+            canvas,
+            canvasContext: ctx,
+            viewport,
+            transform
+          });
+          renderTaskRef.current = task;
+          await task.promise;
+
+          if (!cancelled) {
+            setRenderedKey(targetKey);
+          }
+        } catch (err: unknown) {
+          if ((err as { name?: string })?.name !== "RenderingCancelledException") {
+            // Silently ignore cancellation; other errors leave placeholder
+          }
+        }
+      };
+
+      render();
+
+      return () => {
+        cancelled = true;
+        if (renderTaskRef.current) {
+          try {
+            renderTaskRef.current.cancel();
+          } catch {
+            // ignore
+          }
+        }
+      };
+    }, [shouldRender, pdfDoc, pageNumber, scaleMode, containerWidth, renderedKey]);
+
+    const setRefs = useCallback(
+      (el: HTMLDivElement | null) => {
+        slotRef.current = el;
+        registerEl(pageNumber, el);
+      },
+      [pageNumber, registerEl]
+    );
+
+    return (
+      <div
+        ref={setRefs}
+        data-pdf-page={pageNumber}
+        style={{
+          position: "relative",
+          minWidth: dims.w,
+          minHeight: dims.h,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          background: "#ffffff",
+          borderRadius: 8,
+          border: "2px solid var(--border-ink)",
+          boxShadow: "4px 4px 0 var(--shadow-ink)",
+          overflow: "hidden",
+          flexShrink: 0
+        }}
+      >
+        <canvas
+          ref={canvasRef}
+          data-pdf-canvas="true"
+          style={{ display: "block", background: "#ffffff" }}
+        />
+        <span
+          className="mono"
+          style={{
+            position: "absolute",
+            bottom: 8,
+            right: 10,
+            padding: "2px 8px",
+            borderRadius: 6,
+            background: "rgba(15, 23, 42, 0.78)",
+            color: "#ffffff",
+            fontSize: "0.72rem",
+            fontWeight: 700,
+            pointerEvents: "none"
+          }}
+        >
+          {pageNumber}
+        </span>
+      </div>
+    );
+  }
+);
+
 interface PdfCanvasViewerProps {
   url: string;
   downloadName: string;
@@ -44,31 +223,54 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
   defaultOpen = false,
   lang
 }) => {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const renderTaskRef = useRef<RenderTask | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const pageElsRef = useRef<Map<number, HTMLDivElement>>(new Map());
 
   const [isOpen, setIsOpen] = useState<boolean>(defaultOpen);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy | null>(null);
-  const [pageNum, setPageNum] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
   const [numPages, setNumPages] = useState(0);
+  const [defaultAspect, setDefaultAspect] = useState(0.65);
   const [scale, setScale] = useState<number | "fit">("fit");
+  const [containerWidth, setContainerWidth] = useState(760);
   const [loadingDoc, setLoadingDoc] = useState(false);
-  const [renderingPage, setRenderingPage] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Reset when switching lecture PDF
+  const registerPageEl = useCallback((pageNum: number, el: HTMLDivElement | null) => {
+    if (el) pageElsRef.current.set(pageNum, el);
+    else pageElsRef.current.delete(pageNum);
+  }, []);
+
+  // Reset when switching lectures
   useEffect(() => {
     setIsOpen(defaultOpen);
     setIsExpanded(false);
     setPdfDoc(null);
-    setPageNum(1);
+    setCurrentPage(1);
     setNumPages(0);
     setErrorMsg(null);
+    pageElsRef.current.clear();
   }, [url, defaultOpen]);
 
-  // Fetch PDF bytes ONLY when expanded (lazy-loaded!)
+  // Track scroll container width cleanly for Fit Width
+  useEffect(() => {
+    if (!isOpen) return;
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const updateWidth = () => {
+      const w = el.clientWidth;
+      if (w > 100) setContainerWidth(w);
+    };
+    updateWidth();
+
+    const ro = new ResizeObserver(() => updateWidth());
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isOpen, isExpanded]);
+
+  // Fetch PDF bytes + initialize with local standard_fonts & cmaps
   useEffect(() => {
     if (!isOpen) return;
     let cancelled = false;
@@ -78,7 +280,7 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
     setLoadingDoc(true);
     setErrorMsg(null);
     setPdfDoc(null);
-    setPageNum(1);
+    setCurrentPage(1);
     setNumPages(0);
 
     const loadPdf = async () => {
@@ -99,11 +301,28 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
         }
         if (cancelled) return;
 
-        activeTask = pdfjsLib.getDocument({ data: bytes });
+        const base = import.meta.env.BASE_URL;
+        activeTask = pdfjsLib.getDocument({
+          data: bytes,
+          cMapUrl: `${base}pdfjs/cmaps/`,
+          cMapPacked: true,
+          standardFontDataUrl: `${base}pdfjs/standard_fonts/`,
+          useSystemFonts: false
+        });
         const doc = await activeTask.promise;
         if (cancelled) {
           doc.cleanup();
           return;
+        }
+        // Sample page 1 aspect ratio for crisp placeholder sizing
+        try {
+          const p1 = await doc.getPage(1);
+          const vp = p1.getViewport({ scale: 1 });
+          if (!cancelled && vp.width > 0) {
+            setDefaultAspect(vp.height / vp.width);
+          }
+        } catch {
+          // fallback aspect
         }
         setPdfDoc(doc);
         setNumPages(doc.numPages);
@@ -134,76 +353,34 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
     };
   }, [pdfDoc]);
 
-  // Render active page to canvas
-  useEffect(() => {
-    if (!isOpen || !pdfDoc || !canvasRef.current) return;
-    let cancelled = false;
+  // Auto-update current page counter as user scrolls naturally
+  const handleScroll = useCallback(() => {
+    const container = scrollRef.current;
+    if (!container || numPages === 0) return;
+    const midY = container.scrollTop + container.clientHeight * 0.35;
+    let bestPage = 1;
+    let bestDist = Infinity;
 
-    const renderPage = async () => {
-      setRenderingPage(true);
-      try {
-        if (renderTaskRef.current) {
-          try {
-            renderTaskRef.current.cancel();
-          } catch {
-            // ignore
-          }
-          renderTaskRef.current = null;
-        }
-
-        const page = await pdfDoc.getPage(pageNum);
-        if (cancelled || !canvasRef.current) return;
-
-        const baseViewport = page.getViewport({ scale: 1 });
-        let effectiveScale = 1.15;
-        if (scale === "fit" && containerRef.current) {
-          const availW = Math.max(280, containerRef.current.clientWidth - 28);
-          effectiveScale = Math.min(2.2, availW / baseViewport.width);
-        } else if (typeof scale === "number") {
-          effectiveScale = scale;
-        }
-
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const viewport = page.getViewport({ scale: effectiveScale });
-        const canvas = canvasRef.current;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-
-        canvas.width = Math.floor(viewport.width * dpr);
-        canvas.height = Math.floor(viewport.height * dpr);
-        canvas.style.width = `${Math.floor(viewport.width)}px`;
-        canvas.style.height = `${Math.floor(viewport.height)}px`;
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const task = page.render({ canvas, canvasContext: ctx, viewport });
-        renderTaskRef.current = task;
-        await task.promise;
-      } catch (err: unknown) {
-        if ((err as { name?: string })?.name !== "RenderingCancelledException" && !cancelled) {
-          setErrorMsg(
-            lang === "ar"
-              ? "حدث خطأ أثناء رسم الصفحة. استخدم زر «تبويب جديد» في الشريط أعلاه."
-              : "Error rendering page. Use the New Tab button in the toolbar above."
-          );
-        }
-      } finally {
-        if (!cancelled) setRenderingPage(false);
+    pageElsRef.current.forEach((el, pNum) => {
+      const top = el.offsetTop;
+      const center = top + el.offsetHeight * 0.4;
+      const dist = Math.abs(center - midY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestPage = pNum;
       }
-    };
+    });
+    setCurrentPage(bestPage);
+  }, [numPages]);
 
-    renderPage();
-
-    return () => {
-      cancelled = true;
-      if (renderTaskRef.current) {
-        try {
-          renderTaskRef.current.cancel();
-        } catch {
-          // ignore
-        }
-      }
-    };
-  }, [isOpen, pdfDoc, pageNum, scale, isExpanded, lang]);
+  const jumpToPage = (targetPage: number) => {
+    const clamped = Math.max(1, Math.min(numPages, targetPage));
+    setCurrentPage(clamped);
+    const el = pageElsRef.current.get(clamped);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const zoomOut = () => setScale((s) => Math.max(0.6, +(typeof s === "number" ? s - 0.2 : 0.9).toFixed(2)));
   const zoomIn = () => setScale((s) => Math.min(2.4, +(typeof s === "number" ? s + 0.2 : 1.4).toFixed(2)));
@@ -211,7 +388,7 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
 
   return (
     <div className={`neu-card ${isExpanded && isOpen ? "pdf-fullscreen" : ""}`} style={{ overflow: "hidden" }}>
-      {/* SINGLE UNIFIED TOP TOOLBAR (Zero duplicate buttons anywhere!) */}
+      {/* SINGLE STICKY UNIFIED TOP TOOLBAR */}
       <div className="pdf-toolbar">
         {/* Start Side (Right in RTL): Icon + Label + Compact Show/Hide Toggle */}
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
@@ -239,35 +416,33 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
           </button>
         </div>
 
-        {/* Center (Visible ONLY when expanded): Page Nav Pill + Zoom Pill + Expand */}
+        {/* Center (Visible ONLY when expanded): Page Nav + Zoom + Expand */}
         {isOpen && (
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            {/* Page Navigation Pill Group */}
             <div className="pdf-pill-group">
               <button
                 type="button"
                 className="pdf-pill-btn"
-                disabled={loadingDoc || pageNum <= 1}
-                onClick={() => setPageNum((p) => Math.max(1, p - 1))}
+                disabled={loadingDoc || currentPage <= 1}
+                onClick={() => jumpToPage(currentPage - 1)}
                 title={lang === "ar" ? "الصفحة السابقة" : "Previous page"}
               >
                 {lang === "ar" ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
               </button>
               <span className="mono" style={{ padding: "0 8px", fontWeight: 800, fontSize: "0.82rem" }}>
-                {numPages > 0 ? `${pageNum} / ${numPages}` : "— / —"}
+                {numPages > 0 ? `${currentPage} / ${numPages}` : "— / —"}
               </span>
               <button
                 type="button"
                 className="pdf-pill-btn"
-                disabled={loadingDoc || pageNum >= numPages}
-                onClick={() => setPageNum((p) => Math.min(numPages, p + 1))}
+                disabled={loadingDoc || currentPage >= numPages}
+                onClick={() => jumpToPage(currentPage + 1)}
                 title={lang === "ar" ? "الصفحة التالية" : "Next page"}
               >
                 {lang === "ar" ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
               </button>
             </div>
 
-            {/* Zoom Pill Group */}
             <div className="pdf-pill-group">
               <button type="button" className="pdf-pill-btn" onClick={zoomOut} title={lang === "ar" ? "تصغير" : "Zoom out"}>
                 <ZoomOut size={14} />
@@ -286,7 +461,6 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
               </button>
             </div>
 
-            {/* Fullscreen / Expand Toggle */}
             <button
               type="button"
               className="btn-outline"
@@ -299,7 +473,7 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
           </div>
         )}
 
-        {/* End Side (Left in RTL): ONE New Tab icon-button + ONE Download button */}
+        {/* End Side (Left in RTL): ONE New Tab + ONE Download */}
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <a
             href={url}
@@ -324,48 +498,53 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
         </div>
       </div>
 
-      {/* Canvas Viewport (rendered cleanly underneath when expanded) */}
+      {/* Continuous Vertical Scroll PDF Viewport */}
       {isOpen && (
         <div
-          ref={containerRef}
+          ref={scrollRef}
+          onScroll={handleScroll}
           style={{
-            padding: 16,
-            minHeight: isExpanded ? "calc(100vh - 80px)" : 420,
-            maxHeight: isExpanded ? "calc(100vh - 80px)" : "74vh",
-            overflow: "auto",
+            position: "relative",
+            padding: 18,
+            height: isExpanded ? "90vh" : "78vh",
+            minHeight: 420,
+            overflowY: "auto",
+            overflowX: "auto",
             background: "var(--recessed)",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: loadingDoc || errorMsg ? "center" : "flex-start"
+            gap: 18
           }}
         >
           {loadingDoc && (
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, color: "var(--text-muted)", padding: 40 }}>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, color: "var(--text-muted)", padding: 60 }}>
               <Loader2 size={28} className="spin-icon" />
               <span style={{ fontWeight: 700 }}>{lang === "ar" ? "جاري تحميل ملف المحاضرة..." : "Loading lecture PDF..."}</span>
             </div>
           )}
 
           {errorMsg && !loadingDoc && (
-            <p style={{ color: "var(--danger)", fontWeight: 700, textAlign: "center", maxWidth: 440, margin: 0 }}>
+            <p style={{ color: "var(--danger)", fontWeight: 700, textAlign: "center", maxWidth: 440, margin: "40px auto" }}>
               {errorMsg}
             </p>
           )}
 
-          <canvas
-            ref={canvasRef}
-            data-pdf-canvas="true"
-            style={{
-              display: loadingDoc || errorMsg ? "none" : "block",
-              borderRadius: 8,
-              border: "2px solid var(--border-ink)",
-              boxShadow: "4px 4px 0 var(--shadow-ink)",
-              background: "#ffffff",
-              opacity: renderingPage ? 0.65 : 1,
-              transition: "opacity 0.12s ease"
-            }}
-          />
+          {!loadingDoc &&
+            !errorMsg &&
+            pdfDoc &&
+            Array.from({ length: numPages }, (_, idx) => idx + 1).map((pNum) => (
+              <PdfPageSlot
+                key={`${url}-p${pNum}`}
+                pdfDoc={pdfDoc}
+                pageNumber={pNum}
+                scaleMode={scale}
+                containerWidth={containerWidth}
+                defaultAspect={defaultAspect}
+                scrollRoot={scrollRef.current}
+                registerEl={registerPageEl}
+              />
+            ))}
         </div>
       )}
     </div>

@@ -675,6 +675,9 @@ html, body {
 
 /* Unified Single-Toolbar PDF Viewer */
 .pdf-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
