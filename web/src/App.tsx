@@ -180,16 +180,16 @@ export function App() {
             ))}
           </nav>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div className="topbar-actions">
             <button
               type="button"
-              className="icon-squircle"
+              className="icon-squircle saved-topbar-btn"
               style={{ width: "auto", padding: "0 11px", gap: 5, fontWeight: 800, fontSize: "0.8rem" }}
               onClick={() => setSavedOpen(true)}
               title={lang === "ar" ? "المحفوظات" : "Saved Bookmarks"}
             >
               <Star size={15} color="#D97706" fill={totalSaved > 0 ? "#FBBF24" : "none"} />
-              <span>{lang === "ar" ? "المحفوظات" : "Saved"}</span>
+              <span className="saved-btn-label">{lang === "ar" ? "المحفوظات" : "Saved"}</span>
               {totalSaved > 0 && (
                 <span className="mono" style={{ background: "#F59E0B", color: "#0F172A", borderRadius: 6, padding: "1px 6px", fontSize: "0.72rem", fontWeight: 800 }}>
                   {totalSaved}
