@@ -108,10 +108,10 @@ const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
           if (cancelled || !canvasRef.current) return;
 
           const baseViewport = page.getViewport({ scale: 1 });
-          const availW = Math.max(260, containerWidth - 36);
+          const availW = Math.min(860, Math.max(260, containerWidth - 36));
           const effectiveScale =
             scaleMode === "fit"
-              ? Math.min(2.2, availW / baseViewport.width)
+              ? Math.min(1.65, availW / baseViewport.width)
               : scaleMode;
 
           const viewport = page.getViewport({ scale: effectiveScale });
@@ -409,9 +409,24 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
     }
   };
 
-  const zoomOut = () => setScale((s) => Math.max(0.6, +(typeof s === "number" ? s - 0.2 : 0.9).toFixed(2)));
-  const zoomIn = () => setScale((s) => Math.min(2.4, +(typeof s === "number" ? s + 0.2 : 1.4).toFixed(2)));
-  const zoomLabel = scale === "fit" ? (lang === "ar" ? "ملاءمة" : "Fit") : `${Math.round(scale * 100)}%`;
+  const applyZoomWithScrollAnchor = (updater: (prev: "fit" | number) => "fit" | number) => {
+    const el = scrollRef.current;
+    const ratio = el && el.scrollHeight > 0 ? (el.scrollTop + el.clientHeight * 0.25) / el.scrollHeight : 0;
+    setScale(updater);
+    if (el && ratio > 0) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (scrollRef.current) {
+            scrollRef.current.scrollTop = Math.max(0, ratio * scrollRef.current.scrollHeight - scrollRef.current.clientHeight * 0.25);
+          }
+        });
+      });
+    }
+  };
+
+  const zoomOut = () => applyZoomWithScrollAnchor((s) => Math.max(0.6, +(typeof s === "number" ? s - 0.15 : 0.85).toFixed(2)));
+  const zoomIn = () => applyZoomWithScrollAnchor((s) => Math.min(2.2, +(typeof s === "number" ? s + 0.15 : 1.15).toFixed(2)));
+  const zoomLabel = scale === "fit" ? "100%" : `${Math.round(scale * 100)}%`;
 
   return (
     <div className={`neu-card ${isExpanded && isOpen ? "pdf-fullscreen" : ""}`} style={{ overflow: "hidden" }}>
