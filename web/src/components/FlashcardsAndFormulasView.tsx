@@ -160,8 +160,8 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
           </h3>
           <p style={{ color: "var(--text-muted)", margin: "0 0 18px", fontWeight: 600 }}>
             {lang === "ar"
-              ? `راجعت جميع البطاقات (${deck.length} بطاقات) بالترتيب دون تكرار.`
-              : `You reviewed all ${deck.length} unique flashcards in this deck.`}
+              ? `أحسنت! راجعت جميع بطاقات هذه المجموعة (${deck.length} بطاقة).`
+              : `You reviewed all ${deck.length} flashcards in this deck.`}
           </p>
           <button type="button" className="btn-primary" onClick={restartDeck}>
             <RotateCcw size={16} /> {lang === "ar" ? "إعادة المراجعة من البداية" : "Restart Deck"}
