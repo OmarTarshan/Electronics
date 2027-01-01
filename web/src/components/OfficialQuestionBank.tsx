@@ -33,7 +33,10 @@ const GROUP_COLORS: Record<string, string> = {
   "L5-L7": "#059669"
 };
 
-export const OfficialQuestionBank: React.FC<{ lang: Lang }> = ({ lang }) => {
+export const OfficialQuestionBank: React.FC<{
+  lang: Lang;
+  onRecordAnswer?: (qId: string, selectedIndex: number, correct: boolean) => void;
+}> = ({ lang, onRecordAnswer }) => {
   const [groupFilter, setGroupFilter] = useState<string>("L1-L2");
   const [kindFilter, setKindFilter] = useState<"all" | "mcq" | "tf">("all");
   const [pdfGroup, setPdfGroup] = useState<string>("L1-L2");
@@ -297,7 +300,11 @@ export const OfficialQuestionBank: React.FC<{ lang: Lang }> = ({ lang }) => {
                           borderColor,
                           padding: "9px 12px"
                         }}
-                        onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: idx }))}
+                        onClick={() => {
+                          if (answers[q.id] !== undefined) return;
+                          setAnswers((prev) => ({ ...prev, [q.id]: idx }));
+                          onRecordAnswer?.(q.id, idx, idx === q.correctIndex);
+                        }}
                       >
                         <span className="mono" style={{ fontWeight: 800, marginRight: 6 }}>
                           {q.kind === "mcq" ? `(${"abcd"[idx]})` : idx === 0 ? "T" : "F"}

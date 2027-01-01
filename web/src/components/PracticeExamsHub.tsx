@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
-import type { ExamAttempt, Lang } from "../types";
+import type { ExamAttempt, Lang, QuestionItem } from "../types";
 import { courseData } from "../data";
+import rawQbank from "../../../shared/qbank_data.json";
 import { ExamEngine, PracticeEngine } from "./PracticeAndExamEngine";
 import { OfficialQuestionBank } from "./OfficialQuestionBank";
 import { AlertCircle, Award, BookOpenCheck, CalendarClock, HelpCircle } from "lucide-react";
@@ -32,10 +33,34 @@ export const PracticeExamsHub: React.FC<PracticeExamsHubProps> = ({
     [lecFilter]
   );
 
-  const mistakeQuestions = useMemo(
-    () => courseData.questions.filter((q) => mistakeIds.includes(q.id)),
-    [mistakeIds]
-  );
+  const mistakeQuestions = useMemo(() => {
+    const courseMistakes = courseData.questions.filter((q) => mistakeIds.includes(q.id));
+    const qbankItems = (rawQbank as {
+      items: Array<{
+        id: string;
+        group: string;
+        kind: "tf" | "mcq";
+        num: string;
+        prompt: string;
+        options: string[];
+        correctIndex: number;
+        arExplain: string;
+      }>;
+    }).items;
+    const qbankMistakes: QuestionItem[] = qbankItems
+      .filter((it) => mistakeIds.includes(it.id))
+      .map((it) => ({
+        id: it.id,
+        lectureId: it.group,
+        difficulty: "medium",
+        type: "conceptual",
+        prompt: { ar: it.prompt, en: it.prompt },
+        options: it.options.map((o) => ({ ar: o, en: o })),
+        correctIndex: it.correctIndex,
+        explanation: { ar: it.arExplain, en: it.arExplain }
+      }));
+    return [...courseMistakes, ...qbankMistakes];
+  }, [mistakeIds]);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -88,7 +113,7 @@ export const PracticeExamsHub: React.FC<PracticeExamsHubProps> = ({
         />
       )}
 
-      {tab === "official-qbank" && <OfficialQuestionBank lang={lang} />}
+      {tab === "official-qbank" && <OfficialQuestionBank lang={lang} onRecordAnswer={onRecordAnswer} />}
 
       {tab === "mistakes" && (
         mistakeQuestions.length === 0 ? (

@@ -118,6 +118,7 @@ export const PracticeEngine: React.FC<PracticeEngineProps> = ({
   );
 
   const handleSelect = (q: QuestionItem, idx: number) => {
+    if (selections[q.id] !== undefined) return;
     setSelections((prev) => ({ ...prev, [q.id]: idx }));
     onRecordAnswer(q.id, idx, idx === q.correctIndex);
   };
