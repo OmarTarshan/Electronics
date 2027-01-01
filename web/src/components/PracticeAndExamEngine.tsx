@@ -118,7 +118,6 @@ export const PracticeEngine: React.FC<PracticeEngineProps> = ({
   );
 
   const handleSelect = (q: QuestionItem, idx: number) => {
-    if (selections[q.id] !== undefined) return;
     setSelections((prev) => ({ ...prev, [q.id]: idx }));
     onRecordAnswer(q.id, idx, idx === q.correctIndex);
   };
@@ -210,12 +209,12 @@ export const PracticeEngine: React.FC<PracticeEngineProps> = ({
               <p style={{ fontWeight: 700, fontSize: "1.02rem", marginTop: 0, marginBottom: 14, lineHeight: 1.65 }}>
                 <BiDiText text={t(q.prompt, lang)} lang={lang} />
               </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div className="grid-2">
                 {q.options.map((opt, optIdx) => {
                   const isCorrectOpt = optIdx === q.correctIndex;
                   const isSelected = picked === optIdx;
-                  let borderColor = "var(--rim)";
-                  let bg = "linear-gradient(145deg, var(--surface-elevated), var(--surface))";
+                  let borderColor = "var(--border-ink)";
+                  let bg = "var(--surface)";
                   if (answered) {
                     if (isCorrectOpt) {
                       borderColor = "var(--success)";
@@ -229,29 +228,27 @@ export const PracticeEngine: React.FC<PracticeEngineProps> = ({
                     <button
                       key={optIdx}
                       type="button"
+                      className="btn-outline"
                       onClick={() => handleSelect(q, optIdx)}
-                      disabled={answered}
                       style={{
-                        display: "flex",
-                        alignItems: "center",
+                        width: "100%",
                         justifyContent: "space-between",
-                        gap: 12,
                         textAlign: "start",
-                        padding: "12px 16px",
-                        borderRadius: 16,
-                        border: `1.5px solid ${borderColor}`,
+                        padding: "10px 14px",
                         background: bg,
-                        color: "var(--text)",
-                        fontFamily: "inherit",
-                        fontWeight: 600,
-                        fontSize: "0.94rem",
-                        cursor: answered ? "default" : "pointer",
-                        boxShadow: answered ? "none" : "var(--neu-sm)"
+                        borderColor,
+                        fontSize: "0.92rem",
+                        lineHeight: 1.45
                       }}
                     >
-                      <span><BiDiText text={t(opt, lang)} lang={lang} /></span>
-                      {answered && isCorrectOpt && <CheckCircle2 size={18} color="var(--success)" />}
-                      {answered && isSelected && !isCorrectOpt && <XCircle size={18} color="var(--danger)" />}
+                      <span style={{ display: "inline-flex", alignItems: "baseline", gap: 8, minWidth: 0 }}>
+                        <span className="mono" dir="ltr" style={{ fontWeight: 800, flexShrink: 0 }}>
+                          ({String.fromCharCode(97 + optIdx)})
+                        </span>
+                        <span><BiDiText text={t(opt, lang)} lang={lang} /></span>
+                      </span>
+                      {answered && isCorrectOpt && <CheckCircle2 size={17} color="var(--success)" style={{ flexShrink: 0 }} />}
+                      {answered && isSelected && !isCorrectOpt && <XCircle size={17} color="var(--danger)" style={{ flexShrink: 0 }} />}
                     </button>
                   );
                 })}
