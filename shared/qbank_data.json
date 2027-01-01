@@ -206,7 +206,7 @@
         "False (F)"
       ],
       "correctIndex": 0,
-      "arExplain": "صحيح: 1 + 1 + 1 = 3 بالعشري = (11)2، أي المجموع 1 والحمل (Carry) 1."
+      "arExplain": "صحيح: 1 + 1 + 1 = 3 بالعشري = (11)2، أي ناتج الجمع (Sum) = 1 والباقي المرحّل (Carry) = 1."
     },
     {
       "id": "qb-L1-L2-tf-15",
@@ -232,7 +232,7 @@
         "False (F)"
       ],
       "correctIndex": 0,
-      "arExplain": "صحيح: المتمم الأول لـ 00000000 هو 11111111، وبإضافة 1 نحصل على 1 00000000 ونهمل الحمل خارج MSB فيبقى 00000000."
+      "arExplain": "صحيح: المتمم الأول لـ 00000000 هو 11111111، وبإضافة 1 نحصل على 1 00000000 ونهمل الباقي المرحّل (Carry) خارج MSB فيبقى 00000000."
     },
     {
       "id": "qb-L1-L2-tf-17",
@@ -427,7 +427,7 @@
         "False (F)"
       ],
       "correctIndex": 0,
-      "arExplain": "صحيح: الدائرة التوافقية (Combinational) بلا ذاكرة، فخرجها يعتمد على المداخل الحالية فقط."
+      "arExplain": "صحيح: الدائرة التوافقية (Combinational) بدون ذاكرة، فخرجها يعتمد على المداخل الحالية فقط."
     },
     {
       "id": "qb-L1-L2-tf-32",
@@ -440,7 +440,7 @@
         "False (F)"
       ],
       "correctIndex": 1,
-      "arExplain": "خطأ: الجامع الكامل (Full Adder) دائرة توافقية (Combinational) لأن السّم والحمل يعتمدان على المداخل الحالية فقط بلا ذاكرة."
+      "arExplain": "خطأ: الجامع الكامل (Full Adder) دائرة توافقية (Combinational) لأن ناتج الجمع (Sum) والباقي المرحّل (Carry) يعتمدان على المداخل الحالية فقط بدون ذاكرة."
     },
     {
       "id": "qb-L1-L2-tf-33",
@@ -525,7 +525,7 @@
       "group": "L1-L2",
       "kind": "tf",
       "num": "T/F #39",
-      "prompt": "In the 9 V example circuit (Logic 0 below 3 V, Logic 1 above 6 V), an input of 6.5 V is Logic 1.",
+      "prompt": "In a standard 9 V logic circuit, an input of 6.5 V is classified as Logic 1.",
       "options": [
         "True (T)",
         "False (F)"
@@ -1139,7 +1139,7 @@
         "Shift register"
       ],
       "correctIndex": 2,
-      "arExplain": "الجامع النصفي (Half Adder) يتكون من بوابتي XOR و AND بلا ذاكرة، بينما Latch و Counter و Shift Register تتابعية."
+      "arExplain": "الجامع النصفي (Half Adder) يتكون من بوابتي XOR و AND بدون ذاكرة، بينما Latch و Counter و Shift Register تتابعية."
     },
     {
       "id": "qb-L1-L2-mcq-32",
@@ -1450,7 +1450,7 @@
         "False (F)"
       ],
       "correctIndex": 1,
-      "arExplain": "خطأ: بوابة XNOR تعطي 1 عندما يكون عدد الوحايد زوجياً؛ ومع 3 وحايد (عدد فردي) يكون الخرج 0."
+      "arExplain": "خطأ: بوابة XNOR تعطي 1 عندما يكون عدد الآحاد (1s) زوجياً؛ ومع 3 آحاد (1s) (عدد فردي) يكون الخرج 0."
     },
     {
       "id": "qb-L3-L4-tf-3",
@@ -1632,7 +1632,7 @@
         "False (F)"
       ],
       "correctIndex": 1,
-      "arExplain": "خطأ: في 111 يوجد 3 وحايد (فردي)، وبوابة XNOR تعطي 1 فقط لعدد وحايد زوجي ← إذن الخرج 0."
+      "arExplain": "خطأ: في 111 يوجد 3 آحاد (1s) (فردي)، وبوابة XNOR تعطي 1 فقط لعدد وحايد زوجي ← إذن الخرج 0."
     },
     {
       "id": "qb-L3-L4-tf-17",
@@ -1957,7 +1957,7 @@
         "False (F)"
       ],
       "correctIndex": 0,
-      "arExplain": "صحيح: في أي بوابة XOR متعددة المداخل، نصف الصفوف بالضبط (8 من 16) يكون عدد الوحايد فيها فردياً فيعطي 1."
+      "arExplain": "صحيح: في أي بوابة XOR متعددة المداخل، نصف الصفوف بالضبط (8 من 16) يكون عدد الآحاد (1s) فيها فردياً فيعطي 1."
     },
     {
       "id": "qb-L3-L4-tf-42",
@@ -2104,7 +2104,7 @@
         "It cannot be determined without the input order"
       ],
       "correctIndex": 0,
-      "arExplain": "عدد الوحايد في (1,0,1,1,1) هو 4 (عدد زوجي)، وبوابة XOR تعطي 1 فقط للعدد الفردي ← إذن الخرج 0."
+      "arExplain": "عدد الآحاد (1s) في (1,0,1,1,1) هو 4 (عدد زوجي)، وبوابة XOR تعطي 1 فقط للعدد الفردي ← إذن الخرج 0."
     },
     {
       "id": "qb-L3-L4-mcq-3",
@@ -2494,7 +2494,7 @@
         "15"
       ],
       "correctIndex": 2,
-      "arExplain": "في جدول من 16 صفاً، نصف الصفوف بالضبط (8 صفوف) بها عدد زوجي من الوحايد فتعطي 1."
+      "arExplain": "في جدول من 16 صفاً، نصف الصفوف بالضبط (8 صفوف) بها عدد زوجي من الآحاد (1s) فتعطي 1."
     },
     {
       "id": "qb-L3-L4-mcq-29",
@@ -2936,7 +2936,7 @@
       "group": "L5-L7",
       "kind": "mcq",
       "num": "A8 (L6)",
-      "prompt": "Using the convention SSI 3–30, MSI 30–300, LSI 300–3000 and VLSI > 3000 gates, an IC containing 150 gates is classified as:",
+      "prompt": "According to IC integration-scale classification, an IC containing 150 logic gates is classified as:",
       "options": [
         "SSI",
         "MSI",
@@ -3064,7 +3064,7 @@
         "C = X'Y"
       ],
       "correctIndex": 2,
-      "arExplain": "في الجامع النصفي: المجموع S = X ⊕ Y والحمل C = X·Y."
+      "arExplain": "في الجامع النصفي (Half Adder): ناتج الجمع (Sum) هو S = X ⊕ Y والباقي المرحّل (Carry) هو C = X·Y."
     },
     {
       "id": "qb-L5-L7-mcq-17",
@@ -3384,7 +3384,7 @@
         "False (F)"
       ],
       "correctIndex": 1,
-      "arExplain": "خطأ: في الجامع متموج الحمل (Ripple-Carry) تنتظر كل مرحلة وصول الحمل من المرحلة السابقة قبل استقرار بتّها النهائي."
+      "arExplain": "خطأ: في الجامع التسلسلي (Ripple-Carry Adder) تنتظر كل مرحلة وصول الباقي المرحّل (Carry) من المرحلة السابقة قبل استقرار ناتجها النهائي."
     }
   ]
 }

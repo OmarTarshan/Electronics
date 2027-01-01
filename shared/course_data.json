@@ -1211,7 +1211,7 @@
             "en": "XOR, XNOR & Odd/Even Parity"
           },
           "body": {
-            "ar": "بوابة XOR (Exclusive-OR) تعطي 1 عندما يكون المدخلان مختلفين فقط: F = X ⊕ Y = XY' + X'Y. وبوابة XNOR (Exclusive-NOR) هي عكس XOR وتعمل كاشف تطابق (Equality Detector) تعطي 1 عندما يتساوى المدخلان: F = (X ⊕ Y)' = X ⊙ Y = XY + X'Y' (ويُثبت ذلك جبرياً بدي مورغان). القاعدة العامة لأي عدد من المداخل (مثل 3 أو 4 مداخل): بوابة XOR تعطي 1 عندما يكون عدد الوحايد في المداخل فردياً (Odd Parity: واحد أو ثلاثة)، وبوابة XNOR تعطي 1 عندما يكون عدد الوحايد زوجياً (Even Parity: صفر أو اثنان).",
+            "ar": "بوابة XOR (Exclusive-OR) تعطي 1 عندما يكون المدخلان مختلفين فقط: F = X ⊕ Y = XY' + X'Y. وبوابة XNOR (Exclusive-NOR) هي عكس XOR وتعمل كاشف تطابق (Equality Detector) تعطي 1 عندما يتساوى المدخلان: F = (X ⊕ Y)' = X ⊙ Y = XY + X'Y' (ويُثبت ذلك جبرياً بدي مورغان). القاعدة العامة لأي عدد من المداخل (مثل 3 أو 4 مداخل): بوابة XOR تعطي 1 عندما يكون عدد الآحاد (1s) في المداخل فردياً (Odd Parity: واحد أو ثلاثة)، وبوابة XNOR تعطي 1 عندما يكون عدد الآحاد (1s) زوجياً (Even Parity: صفر أو اثنان).",
             "en": "The XOR (Exclusive-OR) gate outputs 1 only when its two inputs differ: F = X ⊕ Y = XY' + X'Y. The XNOR gate is its complement—an equality detector outputting 1 when inputs match: F = (X ⊕ Y)' = X ⊙ Y = XY + X'Y' (proven algebraically via De Morgan). General rule for any number of inputs (3, 4, …): XOR outputs 1 for an ODD count of 1s (odd parity), while XNOR outputs 1 for an EVEN count of 1s (even parity)."
           },
           "formulaLatex": "X \\oplus Y = X\\overline{Y} + \\overline{X}Y, \\qquad X \\odot Y = \\overline{X \\oplus Y} = XY + \\overline{X}\\overline{Y}",
@@ -1221,7 +1221,7 @@
                 "A",
                 "B",
                 "C",
-                "عدد الوحايد",
+                "عدد الآحاد (1s)",
                 "3-Input XOR (فردي)",
                 "3-Input XNOR (زوجي)"
               ],
@@ -3081,7 +3081,7 @@
             "en": "Minterms (Σm) & Programmable Logic Devices (PLDs)"
           },
           "body": {
-            "ar": "الدائرة التوافقية (Combinational Circuit) لها n مدخل و m مخرج، ويعتمد كل مخرج على المداخل الحالية فقط (بوابات فقط بلا ذاكرة). الحد الأصغر (Minterm m_i) هو حدّ ضرب يضم كل المتغيرات مرة واحدة (أصلي أو متمم) ويساوي 1 في صف واحد فقط رقمه i (مثال لـ 3 متغيرات: m_0 = X'Y'Z' ... m_7 = XYZ)، ونكتب الدالة كمجموع حدود صغرى مثل F = Σm(1, 2, 4, 7). أجهزة المنطق القابلة للبرمجة (PLDs) هي شرائح تحتوي مصفوفة بوابات AND تليها مصفوفة بوابات OR وتُبرمج عتادياً (Hardware Programming) بحرق الفييوزات غير المرغوبة؛ في الرسوم ترمز × لوصلة قابلة للبرمجة و • لوصلة ثابتة.",
+            "ar": "الدائرة التوافقية (Combinational Circuit) لها n مدخل و m مخرج، ويعتمد كل مخرج على المداخل الحالية فقط (بوابات منطقية فقط بدون ذاكرة). الحد الأصغر (Minterm m_i) هو حدّ ضرب يضم كل المتغيرات مرة واحدة (أصلي أو متمم) ويساوي 1 في صف واحد فقط رقمه i (مثال لـ 3 متغيرات: m_0 = X'Y'Z' ... m_7 = XYZ)، ونكتب الدالة كمجموع حدود صغرى مثل F = Σm(1, 2, 4, 7). أجهزة المنطق القابلة للبرمجة (PLDs) هي شرائح تحتوي مصفوفة بوابات AND تليها مصفوفة بوابات OR وتُبرمج عتادياً (Hardware Programming) بحرق الفييوزات غير المرغوبة؛ في الرسوم ترمز × لوصلة قابلة للبرمجة و • لوصلة ثابتة.",
             "en": "A Combinational Circuit has n inputs and m outputs, where outputs depend strictly on present inputs (gates only, no memory). A Minterm (m_i) is a product term containing every variable once (true or complemented) that equals 1 for exactly one row i (e.g., m_0 = X'Y'Z' .. m_7 = XYZ), written as F = Σm(1, 2, 4, 7). Programmable Logic Devices (PLDs) contain an AND array feeding an OR array, hardware-programmed by blowing unwanted internal fuses; in schematics, × marks a programmable link and • marks a fixed connection."
           },
           "table": {
@@ -3150,7 +3150,7 @@
           "diagramId": "adder-subtractor-4bit",
           "keyPoints": [
             {
-              "ar": "الجامع الموازي 4-Bit Ripple-Carry Adder: يستخدم 4 جوامع كاملة (FA0..FA3) حيث C_0 = 0 ويتدفق الحمل (Ripples) من كل مرحلة للتالية C_1→C_2→C_3→C_4، والناتج الكامل 5 بتّات هو C_4 S_3 S_2 S_1 S_0.",
+              "ar": "الجامع الموازي 4-Bit Ripple-Carry Adder: يستخدم 4 جوامع كاملة (FA0..FA3) حيث C_0 = 0 وينتقل الباقي المرحّل (Carry) بالتتابع (Ripples) من كل مرحلة للتالية C_1→C_2→C_3→C_4، والناتج الكامل 5 بتّات هو C_4 S_3 S_2 S_1 S_0.",
               "en": "4-Bit Parallel (Ripple-Carry) Adder: cascades 4 Full Adders (C_0 = 0) where carry ripples stage-by-stage C_1→C_2→C_3→C_4; the complete 5-bit sum is C_4 S_3 S_2 S_1 S_0."
             },
             {
@@ -3607,7 +3607,7 @@
             },
             {
               "title": {
-                "ar": "إهمال الحمل النهائي والتحقق",
+                "ar": "إهمال الباقي المرحّل (Carry) النهائي والتحقق",
                 "en": "Discard C4 & Verify"
               },
               "detail": {
@@ -3779,7 +3779,7 @@
       },
       "latex": "A - B = A + (\\overline{B} + 1)",
       "variables": {
-        "ar": "B̄: المتمم الأول (عكس كل بت) • يُهمل الحمل الخارج من MSB",
+        "ar": "B̄: المتمم الأول (عكس كل بت) • يُهمل الباقي المرحّل (Carry) الخارج من MSB",
         "en": "B̄: 1's complement • discard carry out of MSB"
       },
       "example": {
@@ -5141,7 +5141,7 @@
       "correctIndex": 1,
       "relatedFormulaId": "F03",
       "explanation": {
-        "ar": "13 − 10 = 3 = 0011₂ (باستخدام 2's Complement: 1101 + 0110 = 1 0011 وإهمال الحمل).",
+        "ar": "13 − 10 = 3 = 0011₂ (باستخدام 2's Complement: 1101 + 0110 = 1 0011 وإهمال الباقي المرحّل Carry).",
         "en": "13 − 10 = 3 = 0011₂ (using 2's complement: 1101 + 0110 = 1 0011, discard carry)."
       }
     },
@@ -5215,20 +5215,20 @@
       },
       "options": [
         {
-          "ar": "00100011 (+35)",
-          "en": "00100011 (+35)"
+          "ar": "00100011",
+          "en": "00100011"
         },
         {
-          "ar": "10100011 (−35)",
-          "en": "10100011 (−35)"
+          "ar": "10100011",
+          "en": "10100011"
         },
         {
-          "ar": "11011101 (−35)",
-          "en": "11011101 (−35)"
+          "ar": "11011101",
+          "en": "11011101"
         },
         {
-          "ar": "10100010 (−34)",
-          "en": "10100010 (−34)"
+          "ar": "10100010",
+          "en": "10100010"
         }
       ],
       "correctIndex": 1,
@@ -5310,8 +5310,8 @@
       "difficulty": "easy",
       "type": "numerical",
       "prompt": {
-        "ar": "في بوابة 5V نموذجية (Logic 0 < 2V و Logic 1 > 3V)، كيف يُصنّف جهد دخل قدره 2.4 V؟",
-        "en": "On a typical 5V gate (<2V = 0, >3V = 1), how is a 2.4 V input classified?"
+        "ar": "في بوابة منطقية قياسية تعمل بجهد 5V، كيف يُصنّف جهد دخل قدره 2.4 V؟",
+        "en": "On a typical 5V logic gate, how is a 2.4 V input classified?"
       },
       "options": [
         {
@@ -5343,8 +5343,8 @@
       "difficulty": "medium",
       "type": "numerical",
       "prompt": {
-        "ar": "في دائرة 9V (Logic 0 < 3V و Logic 1 > 6V)، ما تصنيف الجهود 7.2V و 4.5V و 1.5V بالترتيب؟",
-        "en": "For a 9V circuit (<3V = 0, >6V = 1), classify 7.2 V, 4.5 V, and 1.5 V in order:"
+        "ar": "في دائرة منطقية قياسية تعمل بجهد 9V، ما تصنيف الجهود 7.2V و 4.5V و 1.5V بالترتيب؟",
+        "en": "For a standard 9V logic circuit, classify 7.2 V, 4.5 V, and 1.5 V in order:"
       },
       "options": [
         {
@@ -5581,20 +5581,20 @@
       },
       "options": [
         {
-          "ar": "10110011₂ (= B3₁₆)",
-          "en": "10110011₂ (= B3₁₆)"
+          "ar": "10110011₂",
+          "en": "10110011₂"
         },
         {
-          "ar": "11001101₂ (= CD₁₆)",
-          "en": "11001101₂ (= CD₁₆)"
+          "ar": "11001101₂",
+          "en": "11001101₂"
         },
         {
-          "ar": "10100111₂ (= A7₁₆)",
-          "en": "10100111₂ (= A7₁₆)"
+          "ar": "10100111₂",
+          "en": "10100111₂"
         },
         {
-          "ar": "01001100₂ (= 4C₁₆)",
-          "en": "01001100₂ (= 4C₁₆)"
+          "ar": "01001100₂",
+          "en": "01001100₂"
         }
       ],
       "correctIndex": 0,
@@ -6602,20 +6602,20 @@
       },
       "options": [
         {
-          "ar": "Active (IC = 39.6 mA < IC(sat) = 60.6 mA)",
-          "en": "Active (IC = 39.6 mA < IC(sat) = 60.6 mA)"
+          "ar": "المنطقة الفعالة (Active)",
+          "en": "Active Region"
         },
         {
-          "ar": "Saturation (IC = 60.6 mA)",
-          "en": "Saturation (IC = 60.6 mA)"
+          "ar": "منطقة التشبع (Saturation)",
+          "en": "Saturation Region"
         },
         {
-          "ar": "Cut-off (IC = 0)",
-          "en": "Cut-off (IC = 0)"
+          "ar": "منطقة القطع (Cut-off)",
+          "en": "Cut-off Region"
         },
         {
-          "ar": "Breakdown",
-          "en": "Breakdown"
+          "ar": "منطقة الانهيار (Breakdown)",
+          "en": "Breakdown Region"
         }
       ],
       "correctIndex": 0,
@@ -6765,8 +6765,8 @@
       "difficulty": "easy",
       "type": "conceptual",
       "prompt": {
-        "ar": "كيف تُصنّف دائرة متكاملة تحتوي على 150 بوابة (وفق مقياس SSI 3–30, MSI 30–300, LSI 300–3000, VLSI >3000)؟",
-        "en": "How is an IC with 150 gates classified (SSI 3–30, MSI 30–300, LSI 300–3000, VLSI >3000)?"
+        "ar": "كيف تُصنّف دائرة متكاملة (IC) تحتوي على 150 بوابة منطقية حسب درجة التكامل؟",
+        "en": "How is an integrated circuit (IC) containing 150 logic gates classified by scale of integration?"
       },
       "options": [
         {
@@ -7098,7 +7098,7 @@
       "difficulty": "easy",
       "type": "conceptual",
       "prompt": {
-        "ar": "ما معادلتا المجموع (S) والحمل (C) لنصف الجامع (Half Adder)؟",
+        "ar": "ما معادلتا ناتج الجمع (Sum = S) والباقي المرحّل (Carry = C) في نصف الجامع (Half Adder)؟",
         "en": "What are the Sum (S) and Carry (C) equations of a Half Adder?"
       },
       "options": [
@@ -7480,20 +7480,20 @@
       },
       "options": [
         {
-          "ar": "1101 1011 (= −37)",
-          "en": "1101 1011 (= −37)"
+          "ar": "1101 1011",
+          "en": "1101 1011"
         },
         {
-          "ar": "0010 0101 (= +37)",
-          "en": "0010 0101 (= +37)"
+          "ar": "0010 0101",
+          "en": "0010 0101"
         },
         {
-          "ar": "1101 1010 (= −38)",
-          "en": "1101 1010 (= −38)"
+          "ar": "1101 1010",
+          "en": "1101 1010"
         },
         {
-          "ar": "1010 0101 (= −91)",
-          "en": "1010 0101 (= −91)"
+          "ar": "1010 0101",
+          "en": "1010 0101"
         }
       ],
       "correctIndex": 0,
@@ -7594,15 +7594,15 @@
       },
       "options": [
         {
-          "ar": "1 (ليصبح مجموع الوحايد 3 وهو عدد فردي)",
-          "en": "1 (making total 1s = 3, which is odd)"
+          "ar": "1",
+          "en": "1"
         },
         {
-          "ar": "0 (ليبقى مجموع الوحايد 2)",
-          "en": "0 (keeping total 1s = 2)"
+          "ar": "0",
+          "en": "0"
         },
         {
-          "ar": "لا يضاف أي بت",
+          "ar": "لا يُضاف أي بت",
           "en": "No parity bit is added"
         },
         {
@@ -7612,7 +7612,7 @@
       ],
       "correctIndex": 0,
       "explanation": {
-        "ar": "في الرقم 0101 يوجد اثنان من الوحايد (عدد زوجي). في نظام Odd-Parity يجب أن يكون مجموع الوحايد في الـ 5 بتات فردياً، لذلك نضيف Parity Bit = 1 ليصبح المجموع 3 (فردي).",
+        "ar": "في الرقم 0101 يوجد اثنان من الآحاد (1s) (عدد زوجي). في نظام Odd-Parity يجب أن يكون عدد الآحاد (1s) في الـ 5 بتات فردياً، لذلك نضيف Parity Bit = 1 ليصبح المجموع 3 (فردي).",
         "en": "0101 has two 1s (even). Odd parity requires the total number of 1s across all 5 bits to be odd, so the parity generator adds 1 (total = 3)."
       }
     },
@@ -7936,8 +7936,8 @@
       },
       "options": [
         {
-          "ar": "3 خطوط اختيار (لأن 2³ = 8)",
-          "en": "3 select lines (since 2³ = 8)"
+          "ar": "3 خطوط اختيار",
+          "en": "3 select lines"
         },
         {
           "ar": "2 خط اختيار",
