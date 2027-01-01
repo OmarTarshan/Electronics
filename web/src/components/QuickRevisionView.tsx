@@ -3,6 +3,7 @@ import type { Lang } from "../types";
 import { courseData, t } from "../data";
 import { MathBlock } from "./MathAndDiagrams";
 import { BiDiText, isLtrTableCell } from "./BiDiText";
+import { PdfCanvasViewer } from "./PdfCanvasViewer";
 import { AlertTriangle, Flame, Lightbulb, Zap } from "lucide-react";
 
 interface QuickRevisionViewProps {
@@ -18,6 +19,29 @@ export const QuickRevisionView: React.FC<QuickRevisionViewProps> = ({ lang, onOp
     () => (lecFilter === "ALL" ? courseData.lectures : courseData.lectures.filter((l) => l.id === lecFilter)),
     [lecFilter]
   );
+
+  const activePdf = useMemo(() => {
+    if (lecFilter === "ALL") {
+      return {
+        url: `${import.meta.env.BASE_URL}quick-revision/quick-rev-all.pdf`,
+        downloadName: "PHYS201-Quick-Revision-All-7-Lectures.pdf",
+        title:
+          lang === "ar"
+            ? "الملخص السريع الشامل ليلة الامتحان (كل المحاضرات 1–7) — PDF"
+            : "Master Full-Course Quick Revision (Lectures 1–7) — PDF"
+      };
+    }
+    const lec = courseData.lectures.find((l) => l.id === lecFilter);
+    const padNum = lec ? String(lec.number).padStart(2, "0") : "01";
+    return {
+      url: `${import.meta.env.BASE_URL}quick-revision/quick-rev-${padNum}.pdf`,
+      downloadName: `PHYS201-Lecture-${padNum}-Quick-Revision.pdf`,
+      title:
+        lang === "ar"
+          ? `المراجعة السريعة — المحاضرة ${lec?.number ?? 1} (${lecFilter}) — PDF`
+          : `Quick Revision — Lecture ${lec?.number ?? 1} (${lecFilter}) — PDF`
+    };
+  }, [lecFilter, lang]);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -54,6 +78,15 @@ export const QuickRevisionView: React.FC<QuickRevisionViewProps> = ({ lang, onOp
           ))}
         </div>
       </div>
+
+      {/* Dynamic Quick Revision PDF Viewer & Download Bar */}
+      <PdfCanvasViewer
+        url={activePdf.url}
+        downloadName={activePdf.downloadName}
+        title={activePdf.title}
+        defaultOpen={false}
+        lang={lang}
+      />
 
       {/* Lecture Cram Sheets */}
       {lectures.map((lec) => {

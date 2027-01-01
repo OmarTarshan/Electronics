@@ -75,6 +75,26 @@ if (fs.existsSync(qbankSrcDir)) {
   console.log(`[sync-pdfs] Copied ${qFiles.length} Question Bank PDFs to web/public/qbank/`);
 }
 
+// 2c. Sync Quick Revision PDFs (quick-rev-all.pdf, quick-rev-01.pdf .. quick-rev-07.pdf) to web/public/quick-revision/
+const qrSrcDir = path.resolve(__dirname, "../../shared/quick-revision");
+const qrDestDir = path.resolve(__dirname, "../public/quick-revision");
+fs.mkdirSync(qrDestDir, { recursive: true });
+for (const existing of fs.readdirSync(qrDestDir)) {
+  if (existing.toLowerCase().endsWith(".pdf")) {
+    fs.unlinkSync(path.join(qrDestDir, existing));
+  }
+}
+if (fs.existsSync(qrSrcDir)) {
+  const qrFiles = fs
+    .readdirSync(qrSrcDir)
+    .filter((f) => f.toLowerCase().endsWith(".pdf"))
+    .sort((a, b) => a.localeCompare(b));
+  for (const file of qrFiles) {
+    fs.copyFileSync(path.join(qrSrcDir, file), path.join(qrDestDir, file));
+  }
+  console.log(`[sync-pdfs] Copied ${qrFiles.length} Quick Revision PDFs to web/public/quick-revision/`);
+}
+
 // 3. Sync pdfjs-dist standard_fonts & cmaps for razor-sharp, accurate PDF font rendering
 for (const sub of ["standard_fonts", "cmaps"]) {
   const from = path.join(pdfjsNodeDir, sub);
