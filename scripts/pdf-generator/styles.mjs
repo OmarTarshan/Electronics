@@ -1,6 +1,3 @@
-// Reusable University Engineering Study-Booklet Template (PHYS 201)
-// Inspired by vibrant 2-column framed revision booklets, elevated for modern engineering study.
-
 export const BOOKLET_CSS = `
 @page {
   size: A4;

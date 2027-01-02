@@ -1,7 +1,6 @@
 @import "katex/dist/katex.min.css";
 
 :root {
-  /* Crisp Graph-Paper Canvas (Pure CSS, Zero GPU Lag) */
   --bg: #f8fafc;
   --grid-line: #e2e8f0;
   --surface: #ffffff;
@@ -15,7 +14,6 @@
   --shadow-ink: #0f172a;
   --rim: #0f172a;
 
-  /* Section Accent Palette */
   --accent-lectures: #2563eb;
   --accent-lectures-soft: #dbeafe;
   --accent-practice: #ea580c;
@@ -25,7 +23,6 @@
   --accent-revision: #059669;
   --accent-revision-soft: #d1fae5;
 
-  /* Dynamic Active Section Accent */
   --section-accent: #2563eb;
   --section-accent-soft: #dbeafe;
 
@@ -43,7 +40,6 @@
   --danger: #dc2626;
   --danger-bg: #fee2e2;
 
-  /* Tactile Offset Shadows */
   --shadow-card: 4px 4px 0 var(--shadow-ink);
   --shadow-sm: 3px 3px 0 var(--shadow-ink);
   --shadow-lift: 6px 6px 0 var(--shadow-ink);
@@ -147,7 +143,6 @@ html, body {
   padding: 0 18px;
 }
 
-/* Crisp Bordered Cards + Offset Shadows (Matching Windows Forms Reference) */
 .neu-card, .card {
   background: var(--surface);
   border: 2px solid var(--border-ink);
@@ -182,7 +177,6 @@ html, body {
   border-radius: 12px;
 }
 
-/* Vibrant Lecture Banner (Matches Dark Pill + Bold Title Bar in Reference) */
 .lecture-banner {
   border: 2px solid var(--border-ink);
   border-radius: 16px;
@@ -207,7 +201,6 @@ html, body {
   letter-spacing: 0.04em;
 }
 
-/* Structured Study Topic Card */
 .topic-card {
   background: var(--surface);
   border: 2px solid var(--border-ink);
@@ -241,7 +234,6 @@ html, body {
   box-shadow: 2px 2px 0 var(--shadow-ink);
 }
 
-/* Side-by-side 2-column Callout Boxes (Reference Layout) */
 .dual-callouts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -318,7 +310,6 @@ mark {
   unicode-bidi: isolate;
 }
 
-/* Interactive Clickable Terms / Laws / Gates Box (Reference Properties/Events Box) */
 .interactive-terms-box {
   background: var(--recessed);
   border: 2px solid var(--border-ink);
@@ -370,7 +361,6 @@ mark {
   flex-wrap: wrap;
 }
 
-/* Inputs */
 .neu-input {
   width: 100%;
   background: var(--surface);
@@ -389,7 +379,6 @@ mark {
   border-color: var(--section-accent);
 }
 
-/* Tactile Buttons */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -489,7 +478,6 @@ mark {
   box-shadow: 1px 1px 0 var(--shadow-ink);
 }
 
-/* Sticky Topbar */
 .topbar {
   position: sticky;
   top: 0;
@@ -568,7 +556,6 @@ mark {
   flex-shrink: 0;
 }
 
-/* Desktop 4-Tab Nav (Crisp Bordered Buttons like Reference Topbar) */
 .nav-pills {
   display: flex;
   align-items: center;
@@ -620,7 +607,6 @@ mark {
   color: #ffffff;
 }
 
-/* Compact Solid Mobile Bottom Nav */
 .mobile-nav {
   display: none;
   position: fixed;
@@ -662,7 +648,6 @@ mark {
   border-color: var(--border-ink);
 }
 
-/* Badges & Callouts */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -691,7 +676,6 @@ mark {
   background: var(--warning-bg);
 }
 
-/* Tables */
 .data-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -725,7 +709,6 @@ mark {
   border-bottom: none;
 }
 
-/* 3D Flip Flashcard */
 .flip-scene {
   perspective: 1100px;
   width: 100%;
@@ -761,7 +744,6 @@ mark {
   transform: rotateY(180deg);
 }
 
-/* Worked Mini-Step List on Flashcards */
 .worked-steps-list {
   display: flex;
   flex-direction: column;
@@ -774,7 +756,6 @@ mark {
   color: var(--text-body);
 }
 
-/* Unified Single-Toolbar PDF Viewer */
 .pdf-toolbar {
   position: sticky;
   top: 0;
@@ -835,12 +816,10 @@ mark {
   direction: ltr !important;
 }
 
-/* Grid helpers */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
-/* KaTeX RTL safety */
 .katex-box {
   direction: ltr;
   unicode-bidi: isolate;
@@ -852,7 +831,6 @@ mark {
   text-align: center;
 }
 
-/* Modal overlay */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -879,7 +857,6 @@ mark {
   animation: pdfSpin 0.9s linear infinite;
 }
 
-/* Clean minimal Footer */
 .site-footer {
   margin-top: auto;
   padding: 24px 0 28px;

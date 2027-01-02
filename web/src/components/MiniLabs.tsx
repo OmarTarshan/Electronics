@@ -26,7 +26,6 @@ export const MiniLab: React.FC<MiniLabProps> = ({ type, lang }) => {
   }
 };
 
-/* ---------- L01: Base Converter & 2's Complement ---------- */
 const BaseConverterLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   const [inputBase, setInputBase] = useState<number>(10);
   const [raw, setRaw] = useState<string>("57");
@@ -122,7 +121,6 @@ const BaseConverterLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   );
 };
 
-/* ---------- L02: Pull-Up / Pull-Down Voltage Calculator ---------- */
 const PullUpLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   const [supply, setSupply] = useState<5 | 9>(5);
   const [mode, setMode] = useState<"pull-up" | "pull-down">("pull-up");
@@ -208,7 +206,6 @@ const PullUpLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   );
 };
 
-/* ---------- L03: Logic Gate Sandbox ---------- */
 type GateName = "AND" | "OR" | "NOT" | "BUF" | "NAND" | "NOR" | "XOR" | "XNOR";
 
 const GATE_INFO: Record<GateName, { expr: string; fn: (a: number, b: number) => number; unary?: boolean }> = {
@@ -287,12 +284,10 @@ const GateSandboxLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   );
 };
 
-/* ---------- L04: Boolean Truth-Table Equivalence Checker ---------- */
 function evalBoolExpr(expr: string, vars: Record<string, number>): number {
   let s = expr.replace(/\s+/g, "").toUpperCase();
   if (!s || /[^A-C01'()*+^]/.test(s)) throw new Error("Invalid");
-  // Insert implicit AND between adjacent tokens: AB, A(, )A, 'A, '(, 1A
-  s = s.replace(/([A-C01')]+)(?=[A-C01(])/g, (m) => m); // handled below cleanly
+  s = s.replace(/([A-C01')]+)(?=[A-C01(])/g, (m) => m);
   let out = "";
   for (let i = 0; i < s.length; i++) {
     const c = s[i];
@@ -304,7 +299,6 @@ function evalBoolExpr(expr: string, vars: Record<string, number>): number {
       if (prevEnds && nextStarts) out += "*";
     }
   }
-  // Recursive descent parser: OR (+) -> XOR (^) -> AND (*) -> POSTFIX NOT (') -> ATOM
   let pos = 0;
   const parseOr = (): number => {
     let v = parseXor();
@@ -428,7 +422,6 @@ const TruthTableCheckerLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   );
 };
 
-/* ---------- L05: BJT DC Load-Line Slider ---------- */
 const BjtLoadLineLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   const [vcc, setVcc] = useState(10);
   const [rcK, setRcK] = useState(1);
@@ -465,7 +458,6 @@ const BjtLoadLineLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   }
   const powerMw = vce * icMa;
 
-  // Map Q-point onto SVG line from (55, 25) to (315, 145)
   const fracVce = Math.min(1, Math.max(0, vce / vcc));
   const qx = 55 + fracVce * 260;
   const qy = 25 + fracVce * 120;
@@ -526,7 +518,6 @@ const BjtLoadLineLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   );
 };
 
-/* ---------- L06: 4011 DIP-14 Interactive Pinout ---------- */
 const PIN_4011: Record<number, { fn: string; ar: string; role: "power" | "gnd" | "in" | "out" }> = {
   1: { fn: "Gate A — Input 1", ar: "البوابة A — مدخل 1", role: "in" },
   2: { fn: "Gate A — Input 2", ar: "البوابة A — مدخل 2", role: "in" },
@@ -595,7 +586,6 @@ const Dip4011Lab: React.FC<{ lang: Lang }> = ({ lang }) => {
   );
 };
 
-/* ---------- L07: Full Adder & 4:1 MUX Lab ---------- */
 const AdderMuxLab: React.FC<{ lang: Lang }> = ({ lang }) => {
   const [tab, setTab] = useState<"fa" | "mux">("fa");
   const [x, setX] = useState(1);

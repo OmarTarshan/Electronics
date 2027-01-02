@@ -42,7 +42,6 @@ interface LectureWorkspaceProps {
 type LectureTab = "explain" | "revision" | "practice" | "exam" | "pdf";
 
 function splitBriefAndDetail(text: string): { brief: string; rest: string } {
-  // Break long paragraphs into a crisp 1-2 sentence brief + remaining detail
   const sentences = text.split(/(?<=[.!؟])\s+/);
   if (sentences.length <= 2) return { brief: text, rest: "" };
   return {
@@ -154,7 +153,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
     [lecture.id]
   );
 
-  // Build interactive clickable Terms / Laws / Gates pills for this lecture (human-readable titles, never raw IDs)
   const interactiveTerms = useMemo(() => {
     const defItems = lecture.revision.definitions.map((d) => ({
       label: d.term,
@@ -166,7 +164,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
     }));
     const formulaItems = lectureFormulas.map((f) => {
       const fullName = t(f.name, lang);
-      // Use a concise human-readable title derived from the formula name
       const shortLabel = fullName.length > 34 ? fullName.slice(0, 32).trim() + "…" : fullName;
       return {
         label: shortLabel,
@@ -200,7 +197,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      {/* Top Action Row */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
         <button type="button" className="btn-outline" onClick={onBack}>
           {lang === "ar" ? <ArrowRight size={15} /> : <ArrowLeft size={15} />}
@@ -219,7 +215,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
         </button>
       </div>
 
-      {/* Vibrant Colored Lecture Banner (Matches Reference Screenshot Banner!) */}
       <div className="lecture-banner" style={{ background: accentColor }}>
         <div>
           <h2 style={{ margin: "0 0 4px", fontSize: "1.35rem", fontWeight: 800, color: "#ffffff" }}>
@@ -234,7 +229,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
         </div>
       </div>
 
-      {/* 5-Tab Navigation Bar */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         {tabs.map((tb) => (
           <button
@@ -254,10 +248,8 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
         ))}
       </div>
 
-      {/* TAB 1: STRUCTURED STUDY CARDS, INTERACTIVE TERMS, MINI-LAB, 6-STEP NUMERICALS & PDF */}
       {activeTab === "explain" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          {/* Interactive Clickable Terms / Laws / Gates Box */}
           {interactiveTerms.length > 0 && (
             <div className="interactive-terms-box">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
@@ -307,7 +299,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
             </div>
           )}
 
-          {/* Structured Topic Study Cards */}
           {lecture.sections.map((sec, sIdx) => {
             const { brief, rest } = splitBriefAndDetail(t(sec.body, lang));
             const matchingCallout = lecture.callouts[sIdx] ?? (sIdx === 0 ? lecture.callouts[0] : undefined);
@@ -315,7 +306,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
 
             return (
               <section key={sec.id} className="topic-card">
-                {/* Pastel-Tinted Header Bar with Numbered Square Badge */}
                 <div className="topic-card-header" style={{ background: accentSoft }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                     <span className="topic-num-box mono" style={{ background: accentColor }}>
@@ -356,7 +346,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
                 </div>
 
                 <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 14 }}>
-                  {/* Side-by-side 2-Column Callout Boxes (Reference Layout!) */}
                   <div className="dual-callouts">
                     <div className="callout-brief">
                       <div style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 800, marginBottom: 6, color: "var(--text)" }}>
@@ -392,7 +381,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
                     </div>
                   </div>
 
-                  {/* Remaining Concise Details (if any) */}
                   {rest && (
                     <p style={{ margin: 0, fontSize: "0.94rem", lineHeight: 1.75, color: "var(--text-body)" }}>
                       <BiDiText text={rest} lang={lang} />
@@ -447,10 +435,8 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
             );
           })}
 
-          {/* Interactive Mini-Lab */}
           <MiniLab type={lecture.miniLabType} lang={lang} />
 
-          {/* 6-Step Solved Numericals */}
           <h3 style={{ margin: "4px 0 0", fontWeight: 800 }}>
             {lang === "ar" ? "مسائل محلولة خطوة بخطوة (6 خطوات)" : "6-Step Solved Numericals"}
           </h3>
@@ -458,7 +444,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
             <SolvedNumericalCard key={num.id} item={num} accentColor={accentColor} lang={lang} />
           ))}
 
-          {/* Lecture Summary PDF + Original Lecture PDF Quick Cards */}
           <div className="neu-card" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -510,7 +495,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
         </div>
       )}
 
-      {/* TAB 2: QUICK REVISION */}
       {activeTab === "revision" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div className="neu-card" style={{ padding: 16, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
@@ -624,7 +608,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
         </div>
       )}
 
-      {/* TAB 3: LECTURE PRACTICE */}
       {activeTab === "practice" && (
         <PracticeEngine
           questions={lectureQuestions}
@@ -636,7 +619,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
         />
       )}
 
-      {/* TAB 4: LECTURE EXAM */}
       {activeTab === "exam" && (
         <ExamEngine
           questions={lectureQuestions}
@@ -647,7 +629,6 @@ export const LectureWorkspace: React.FC<LectureWorkspaceProps> = ({
         />
       )}
 
-      {/* TAB 5: SUMMARY PDF & ORIGINAL LECTURE PDF */}
       {activeTab === "pdf" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div className="neu-card" style={{ padding: 14, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>

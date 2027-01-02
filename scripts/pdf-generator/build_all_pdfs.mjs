@@ -1,6 +1,3 @@
-// Unified PHYS 201 Study-Booklet PDF Generator (15 PDFs: 7 Detailed Summaries + 8 Quick Revision)
-// Usage: node Electronics/scripts/pdf-generator/build_all_pdfs.mjs
-
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
@@ -20,7 +17,7 @@ fs.mkdirSync(SUMMARIES_DIR, { recursive: true });
 fs.mkdirSync(QUICK_REV_DIR, { recursive: true });
 
 const course = JSON.parse(fs.readFileSync(COURSE_JSON, 'utf8'));
-const allQuickPages = [...PAGES_L1_L4, ...PAGES_L5_L7]; // 14 pages (2 per lecture L01..L07)
+const allQuickPages = [...PAGES_L1_L4, ...PAGES_L5_L7];
 
 function esc(s) {
   return String(s || '')
@@ -77,7 +74,6 @@ function richAr(rawText) {
   return out;
 }
 
-// Build Page 3 (Full Step-by-Step Worked Numericals + Definitions + Comparison) for each Detailed Lecture Summary
 function buildDetailedPage3(lec, lecTag, lecTitle, headerMain) {
   const numericals = lec.solvedNumericals || [];
   const defs = (lec.revision?.definitions || []).slice(0, 5);
@@ -168,7 +164,6 @@ async function waitForPort(port, ms = 12000) {
 async function main() {
   const jobs = [];
 
-  // 1. Master Full-Course Quick Revision PDF (14 pages: L01–L07)
   {
     const pagesHtml = allQuickPages.map((p, idx) =>
       renderPage({
@@ -185,7 +180,6 @@ async function main() {
     });
   }
 
-  // 2. 7 Per-Lecture Quick Revision PDFs (2 pages each) + 7 Detailed Lecture Summary PDFs (3 pages each)
   for (let i = 0; i < 7; i++) {
     const num = i + 1;
     const pad = String(num).padStart(2, '0');
@@ -193,7 +187,6 @@ async function main() {
     const p1 = allQuickPages[i * 2];
     const p2 = allQuickPages[i * 2 + 1];
 
-    // Quick Revision (2 pages)
     const qrHeaderMain = `المراجعة السريعة — المحاضرة ${num} (<span class="ltr" dir="ltr">L${pad}</span>)`;
     const qrPagesHtml = [p1, p2].map((p, idx) =>
       renderPage({
@@ -209,7 +202,6 @@ async function main() {
       html: wrapDocument(qrPagesHtml, `PHYS 201 — Quick Revision L${pad}`)
     });
 
-    // Detailed Summary (3 pages: Core + Q&A + Worked Numericals & Comparisons)
     const sumHeaderMain = `ملخص المحاضرة ${num} التفصيلي (<span class="ltr" dir="ltr">L${pad}</span>)`;
     const sumPagesHtml = [
       renderPage({
@@ -249,7 +241,6 @@ async function main() {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
 
-  // Prefer Edge or Chrome headless via CDP for crisp font rendering
   const browserExe = fs.existsSync('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe')
     ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
     : 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
@@ -289,7 +280,6 @@ async function main() {
     for (const job of jobs) {
       await send('Page.navigate', { url: `http://127.0.0.1:${port}/${encodeURIComponent(job.id)}` });
       await new Promise(r => setTimeout(r, 900));
-      // Wait for Google Fonts (Cairo, Inter, JetBrains Mono) to finish loading
       await send('Runtime.evaluate', { expression: 'document.fonts.ready', awaitPromise: true });
       await new Promise(r => setTimeout(r, 200));
       const pdf = await send('Page.printToPDF', {

@@ -16,7 +16,6 @@ import {
   XCircle
 } from "lucide-react";
 
-/* ==================== QUICK FORMULA PEEK MODAL ==================== */
 export const FormulaPeekModal: React.FC<{
   formulas: FormulaItem[];
   lang: Lang;
@@ -67,7 +66,6 @@ export const FormulaPeekModal: React.FC<{
   );
 };
 
-/* ==================== PRACTICE ENGINE ==================== */
 interface PracticeEngineProps {
   questions: QuestionItem[];
   lang: Lang;
@@ -125,7 +123,6 @@ export const PracticeEngine: React.FC<PracticeEngineProps> = ({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      {/* Controls */}
       <div className="neu-card" style={{ padding: 16, display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
           {(["all", "easy", "medium", "hard"] as const).map((d) => (
@@ -274,10 +271,9 @@ export const PracticeEngine: React.FC<PracticeEngineProps> = ({
   );
 };
 
-/* ==================== EXAM ENGINE ==================== */
 interface ExamEngineProps {
   questions: QuestionItem[];
-  scope: string; // "ALL" or "L01".."L07"
+  scope: string;
   lang: Lang;
   onFinishExam: (attempt: ExamAttempt) => void;
   onRecordAnswer: (qId: string, selectedIndex: number, correct: boolean) => void;
@@ -391,7 +387,6 @@ export const ExamEngine: React.FC<ExamEngineProps> = ({
 
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        {/* Header bar */}
         <div className="neu-card" style={{ padding: 16, display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span className={`badge mono ${secondsLeft < 60 ? "badge-red" : "badge-blue"}`} style={{ fontSize: "0.95rem", padding: "6px 14px" }}>
@@ -406,7 +401,6 @@ export const ExamEngine: React.FC<ExamEngineProps> = ({
           </button>
         </div>
 
-        {/* Question Navigator */}
         <div className="neu-inset" style={{ padding: 12, display: "flex", flexWrap: "wrap", gap: 8 }}>
           {examQuestions.map((item, idx) => {
             const isCurr = idx === currentIdx;
@@ -435,7 +429,6 @@ export const ExamEngine: React.FC<ExamEngineProps> = ({
           })}
         </div>
 
-        {/* Active question */}
         <div className="neu-card" style={{ padding: 22 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
             <span className="badge badge-blue mono">Q {currentIdx + 1} / {examQuestions.length} • {q.lectureId}</span>
@@ -483,7 +476,6 @@ export const ExamEngine: React.FC<ExamEngineProps> = ({
     );
   }
 
-  // Review phase
   const score = examQuestions.reduce((acc, q) => acc + (answers[q.id] === q.correctIndex ? 1 : 0), 0);
   const percent = examQuestions.length ? Math.round((score / examQuestions.length) * 100) : 0;
 

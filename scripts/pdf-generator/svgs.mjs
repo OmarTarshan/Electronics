@@ -1,6 +1,3 @@
-// Custom crisp inline SVG engineering diagrams for PHYS 201 (Lectures 1–7)
-// All SVGs explicitly enforce LTR coordinates and clean labels with zero overlaps.
-
 export const SVG_L1_FLOW_AND_MAP = `
 <svg viewBox="0 0 700 135" width="680" xmlns="http://www.w3.org/2000/svg" style="font-family:'Segoe UI',sans-serif">
   <defs>

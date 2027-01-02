@@ -45,7 +45,6 @@ export const QuickRevisionView: React.FC<QuickRevisionViewProps> = ({ lang, onOp
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      {/* Header & Filter Bar */}
       <div className="neu-card" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 14 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
           <div>
@@ -79,7 +78,6 @@ export const QuickRevisionView: React.FC<QuickRevisionViewProps> = ({ lang, onOp
         </div>
       </div>
 
-      {/* Dynamic Quick Revision PDF Viewer & Download Bar */}
       <PdfCanvasViewer
         url={activePdf.url}
         downloadName={activePdf.downloadName}
@@ -88,7 +86,6 @@ export const QuickRevisionView: React.FC<QuickRevisionViewProps> = ({ lang, onOp
         lang={lang}
       />
 
-      {/* Lecture Cram Sheets */}
       {lectures.map((lec) => {
         const lecFormulas = courseData.formulas.filter((f) => f.lectureId === lec.id);
         return (

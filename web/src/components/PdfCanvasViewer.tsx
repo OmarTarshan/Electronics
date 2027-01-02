@@ -33,7 +33,6 @@ async function loadPdfJs(): Promise<PdfJsModule> {
       );
       pdfjsLib.GlobalWorkerOptions.workerPort = sharedWorker;
     } catch {
-      // Fallback: let pdfjs-dist run without dedicated module worker on restricted WebViews
     }
   }
   return pdfjsLib;
@@ -62,7 +61,6 @@ const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
       return { w, h: Math.round(w * defaultAspect) };
     });
 
-    // Observe when this page enters within 400px of the scroll viewport
     useEffect(() => {
       const el = slotRef.current;
       if (!el) return;
@@ -85,7 +83,6 @@ const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
       return () => observer.disconnect();
     }, [scrollRoot, shouldRender]);
 
-    // Render page with crisp HiDPI transform when visible or when zoom/width changes
     useEffect(() => {
       if (!shouldRender || !canvasRef.current) return;
       const targetKey = `${pageNumber}-${scaleMode}-${containerWidth}`;
@@ -99,7 +96,6 @@ const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
             try {
               renderTaskRef.current.cancel();
             } catch {
-              // ignore cancel
             }
             renderTaskRef.current = null;
           }
@@ -146,7 +142,6 @@ const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
           }
         } catch (err: unknown) {
           if ((err as { name?: string })?.name !== "RenderingCancelledException") {
-            // Silently ignore cancellation; other errors leave placeholder
           }
         }
       };
@@ -159,7 +154,6 @@ const PdfPageSlot: React.FC<PdfPageSlotProps> = React.memo(
           try {
             renderTaskRef.current.cancel();
           } catch {
-            // ignore
           }
         }
       };
@@ -258,7 +252,6 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
     else pageElsRef.current.delete(pageNum);
   }, []);
 
-  // Smoothly swap PDF in place without collapsing the viewer when URL changes
   useEffect(() => {
     setPdfDoc(null);
     setCurrentPage(1);
@@ -270,14 +263,12 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
     }
   }, [url]);
 
-  // Allow parent switcher buttons to open the viewer smoothly on explicit click
   useEffect(() => {
     if (openTrigger && openTrigger > 0) {
       setIsOpen(true);
     }
   }, [openTrigger]);
 
-  // Track scroll container width cleanly for Fit Width
   useEffect(() => {
     if (!isOpen) return;
     const el = scrollRef.current;
@@ -294,7 +285,6 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
     return () => ro.disconnect();
   }, [isOpen, isExpanded]);
 
-  // Fetch PDF bytes + initialize with local standard_fonts & cmaps
   useEffect(() => {
     if (!isOpen) return;
     let cancelled = false;
@@ -341,7 +331,6 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
           doc.cleanup();
           return;
         }
-        // Sample page 1 aspect ratio for crisp placeholder sizing
         try {
           const p1 = await doc.getPage(1);
           const vp = p1.getViewport({ scale: 1 });
@@ -349,7 +338,6 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
             setDefaultAspect(vp.height / vp.width);
           }
         } catch {
-          // fallback aspect
         }
         setPdfDoc(doc);
         setNumPages(doc.numPages);
@@ -380,7 +368,6 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
     };
   }, [pdfDoc]);
 
-  // Auto-update current page counter as user scrolls naturally
   const handleScroll = useCallback(() => {
     const container = scrollRef.current;
     if (!container || numPages === 0) return;
@@ -430,9 +417,7 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
 
   return (
     <div className={`neu-card ${isExpanded && isOpen ? "pdf-fullscreen" : ""}`} style={{ overflow: "hidden" }}>
-      {/* SINGLE STICKY UNIFIED TOP TOOLBAR */}
       <div className="pdf-toolbar">
-        {/* Start Side (Right in RTL): Icon + Label + Compact Show/Hide Toggle */}
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <FileText size={18} color={accentColor} />
@@ -458,7 +443,6 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
           </button>
         </div>
 
-        {/* Center (Visible ONLY when expanded): Page Nav + Zoom + Expand */}
         {isOpen && (
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <div className="pdf-pill-group">
@@ -515,7 +499,6 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
           </div>
         )}
 
-        {/* End Side (Left in RTL): ONE New Tab + ONE Download */}
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <a
             href={url}
@@ -540,7 +523,6 @@ export const PdfCanvasViewer: React.FC<PdfCanvasViewerProps> = ({
         </div>
       </div>
 
-      {/* Continuous Vertical Scroll PDF Viewport */}
       {isOpen && (
         <div
           ref={scrollRef}

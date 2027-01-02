@@ -6,7 +6,6 @@ import {
 } from './svgs.mjs';
 
 export const PAGES_L1_L4 = [
-  // ==================== LECTURE 1 — PAGE 1 ====================
   {
     pageNum: 1,
     lecTag: 'المحاضرة الأولى · L01',
@@ -86,7 +85,6 @@ export const PAGES_L1_L4 = [
     `
   },
 
-  // ==================== LECTURE 1 — PAGE 2 ====================
   {
     pageNum: 2,
     lecTag: 'المحاضرة الأولى · L01',
@@ -151,7 +149,6 @@ export const PAGES_L1_L4 = [
     `
   },
 
-  // ==================== LECTURE 2 — PAGE 3 ====================
   {
     pageNum: 3,
     lecTag: 'المحاضرة الثانية · L02',
@@ -212,7 +209,6 @@ export const PAGES_L1_L4 = [
     `
   },
 
-  // ==================== LECTURE 2 — PAGE 4 ====================
   {
     pageNum: 4,
     lecTag: 'المحاضرة الثانية · L02',
@@ -272,7 +268,6 @@ export const PAGES_L1_L4 = [
     `
   },
 
-  // ==================== LECTURE 3 — PAGE 5 ====================
   {
     pageNum: 5,
     lecTag: 'المحاضرة الثالثة · L03',
@@ -324,7 +319,6 @@ export const PAGES_L1_L4 = [
     `
   },
 
-  // ==================== LECTURE 3 — PAGE 6 ====================
   {
     pageNum: 6,
     lecTag: 'المحاضرة الثالثة · L03',
@@ -383,7 +377,6 @@ export const PAGES_L1_L4 = [
     `
   },
 
-  // ==================== LECTURE 4 — PAGE 7 ====================
   {
     pageNum: 7,
     lecTag: 'المحاضرة الرابعة · L04',
@@ -435,7 +428,6 @@ export const PAGES_L1_L4 = [
     `
   },
 
-  // ==================== LECTURE 4 — PAGE 8 ====================
   {
     pageNum: 8,
     lecTag: 'المحاضرة الرابعة · L04',

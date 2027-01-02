@@ -78,7 +78,6 @@ export const OfficialQuestionBank: React.FC<{
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      {/* Header + PDF Downloads & Inline Viewer */}
       <div className="neu-card" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 14 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -96,7 +95,6 @@ export const OfficialQuestionBank: React.FC<{
           </div>
         </div>
 
-        {/* 3 Group PDF Cards */}
         <div className="grid-3">
           {qbankData.groups.map((grp) => {
             const color = GROUP_COLORS[grp.id] ?? "#2563EB";
@@ -179,7 +177,6 @@ export const OfficialQuestionBank: React.FC<{
           })}
         </div>
 
-        {/* Inline PDF Canvas Viewer */}
         <PdfCanvasViewer
           key="qbank-pdf-viewer"
           url={pdfUrl}
@@ -200,7 +197,6 @@ export const OfficialQuestionBank: React.FC<{
         />
       </div>
 
-      {/* Interactive Practice Section */}
       <div className="neu-card" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 14 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
           <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 800 }}>
@@ -326,7 +322,6 @@ export const OfficialQuestionBank: React.FC<{
           })}
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, paddingTop: 6 }}>
             <button

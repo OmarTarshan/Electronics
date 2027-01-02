@@ -8,7 +8,6 @@ const destDir = path.resolve(__dirname, "../public/pdfs");
 const pdfjsNodeDir = path.resolve(__dirname, "../node_modules/pdfjs-dist");
 const pdfjsPublicDir = path.resolve(__dirname, "../public/pdfjs");
 
-// 1. Sync lecture PDFs with clean URL-safe filenames (lecture-01.pdf .. lecture-07.pdf)
 fs.mkdirSync(destDir, { recursive: true });
 for (const existing of fs.readdirSync(destDir)) {
   if (existing.toLowerCase().endsWith(".pdf")) {
@@ -35,7 +34,6 @@ if (fs.existsSync(srcDir)) {
   console.warn(`[sync-pdfs] Source directory not found: ${srcDir}`);
 }
 
-// 2. Sync lecture Summary PDFs (summary-01.pdf .. summary-07.pdf) to web/public/summaries/
 const summarySrcDir = path.resolve(__dirname, "../../shared/summaries");
 const summaryDestDir = path.resolve(__dirname, "../public/summaries");
 fs.mkdirSync(summaryDestDir, { recursive: true });
@@ -55,7 +53,6 @@ if (fs.existsSync(summarySrcDir)) {
   console.log(`[sync-pdfs] Copied ${sFiles.length} summary PDFs to web/public/summaries/`);
 }
 
-// 2b. Sync Official Question Bank PDFs to web/public/qbank/
 const qbankSrcDir = path.resolve(__dirname, "../../shared/qbank");
 const qbankDestDir = path.resolve(__dirname, "../public/qbank");
 fs.mkdirSync(qbankDestDir, { recursive: true });
@@ -75,7 +72,6 @@ if (fs.existsSync(qbankSrcDir)) {
   console.log(`[sync-pdfs] Copied ${qFiles.length} Question Bank PDFs to web/public/qbank/`);
 }
 
-// 2c. Sync Quick Revision PDFs (quick-rev-all.pdf, quick-rev-01.pdf .. quick-rev-07.pdf) to web/public/quick-revision/
 const qrSrcDir = path.resolve(__dirname, "../../shared/quick-revision");
 const qrDestDir = path.resolve(__dirname, "../public/quick-revision");
 fs.mkdirSync(qrDestDir, { recursive: true });
@@ -95,7 +91,6 @@ if (fs.existsSync(qrSrcDir)) {
   console.log(`[sync-pdfs] Copied ${qrFiles.length} Quick Revision PDFs to web/public/quick-revision/`);
 }
 
-// 3. Sync pdfjs-dist standard_fonts & cmaps for razor-sharp, accurate PDF font rendering
 for (const sub of ["standard_fonts", "cmaps"]) {
   const from = path.join(pdfjsNodeDir, sub);
   const to = path.join(pdfjsPublicDir, sub);

@@ -126,16 +126,16 @@ export interface CourseData {
 }
 
 export interface Sm2State {
-  interval: number; // days
+  interval: number;
   repetitions: number;
   ease: number;
-  dueDate: number; // epoch ms
+  dueDate: number;
   lastRating?: "know" | "review";
 }
 
 export interface ExamAttempt {
   id: string;
-  scope: string; // "ALL" or "L01".."L07"
+  scope: string;
   date: number;
   score: number;
   total: number;

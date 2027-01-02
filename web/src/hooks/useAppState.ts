@@ -28,7 +28,6 @@ function safeSet(key: string, value: string): void {
   try {
     window.localStorage.setItem(key, value);
   } catch {
-    // Silent fallback in private mode / quota limits
   }
 }
 
@@ -42,7 +41,6 @@ export function usePreferences() {
           return parsed.lang;
         }
       } catch {
-        // fallback
       }
     }
     return "ar";
@@ -57,7 +55,6 @@ export function usePreferences() {
           return parsed.theme;
         }
       } catch {
-        // fallback
       }
     }
     return "light";

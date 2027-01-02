@@ -43,7 +43,6 @@ export const CircuitDiagram: React.FC<{ id: string }> = React.memo(({ id }) => {
       case "comb-vs-seq":
         return (
           <svg direction="ltr" viewBox="0 0 640 185" preserveAspectRatio="xMidYMid meet" style={{ width: "100%", height: "auto", maxHeight: 195, direction: "ltr" }}>
-            {/* Combinational */}
             <rect x="68" y="38" width="166" height="64" rx="14" fill="rgba(14,165,233,0.12)" stroke="#0EA5E9" strokeWidth="2.2" />
             <text x="151" y="66" textAnchor="middle" fill="currentColor" fontSize="12.5" fontWeight="700">Combinational</text>
             <text x="151" y="85" textAnchor="middle" fill="#0EA5E9" fontSize="11" fontWeight="600">Gates Only (No Memory)</text>
@@ -52,7 +51,6 @@ export const CircuitDiagram: React.FC<{ id: string }> = React.memo(({ id }) => {
             <text x="36" y="57" textAnchor="middle" fill="currentColor" fontSize="10.5" fontWeight="700">Inputs</text>
             <text x="266" y="57" textAnchor="middle" fill="currentColor" fontSize="10.5" fontWeight="700">Outputs</text>
 
-            {/* Sequential */}
             <rect x="382" y="24" width="168" height="56" rx="14" fill="rgba(79,70,229,0.12)" stroke="#4F46E5" strokeWidth="2.2" />
             <text x="466" y="56" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="700">Combinational Gates</text>
             <rect x="400" y="108" width="132" height="44" rx="12" fill="rgba(5,150,105,0.14)" stroke="#059669" strokeWidth="2.2" />
@@ -87,7 +85,6 @@ export const CircuitDiagram: React.FC<{ id: string }> = React.memo(({ id }) => {
       case "pullup-pulldown":
         return (
           <svg direction="ltr" viewBox="0 0 600 195" preserveAspectRatio="xMidYMid meet" style={{ width: "100%", height: "auto", maxHeight: 205, direction: "ltr" }}>
-            {/* Pull-down */}
             <text x="148" y="20" textAnchor="middle" fill="#0EA5E9" fontSize="13" fontWeight="700">Pull-Down (Idle = 0)</text>
             <text x="115" y="42" textAnchor="middle" fill="#DC2626" fontSize="11.5" fontWeight="700">+5V</text>
             <line x1="115" y1="48" x2="115" y2="70" stroke="currentColor" strokeWidth="2" />
@@ -102,7 +99,6 @@ export const CircuitDiagram: React.FC<{ id: string }> = React.memo(({ id }) => {
             <line x1="106" y1="174" x2="124" y2="174" stroke="currentColor" strokeWidth="2" />
             <text x="136" y="132" textAnchor="start" fill="currentColor" fontSize="11" fontWeight="700">10 kΩ</text>
 
-            {/* Pull-up */}
             <text x="445" y="20" textAnchor="middle" fill="#059669" fontSize="13" fontWeight="700">Pull-Up (Idle = 1)</text>
             <text x="400" y="42" textAnchor="middle" fill="#DC2626" fontSize="11.5" fontWeight="700">+5V</text>
             <line x1="400" y1="48" x2="400" y2="58" stroke="currentColor" strokeWidth="2" />
@@ -194,14 +190,12 @@ export const CircuitDiagram: React.FC<{ id: string }> = React.memo(({ id }) => {
             <circle cx="270" cy="102" r="3.5" fill="#059669" />
             <line x1="270" y1="102" x2="358" y2="102" stroke="#059669" strokeWidth="2.2" />
             <text x="368" y="106" textAnchor="start" fill="#059669" fontSize="12" fontWeight="700">Vout = VCE</text>
-            {/* BJT symbol */}
             <circle cx="255" cy="130" r="24" fill="rgba(37,99,235,0.08)" stroke="currentColor" strokeWidth="1.8" />
             <line x1="245" y1="115" x2="245" y2="145" stroke="currentColor" strokeWidth="3" />
             <line x1="245" y1="123" x2="270" y2="112" stroke="currentColor" strokeWidth="2" />
             <line x1="245" y1="137" x2="270" y2="152" stroke="currentColor" strokeWidth="2" />
             <line x1="270" y1="152" x2="270" y2="174" stroke="currentColor" strokeWidth="2" />
             <line x1="256" y1="174" x2="284" y2="174" stroke="currentColor" strokeWidth="2.5" />
-            {/* Base loop */}
             <line x1="130" y1="130" x2="165" y2="130" stroke="currentColor" strokeWidth="2" />
             <rect x="165" y="121" width="42" height="18" rx="4" fill="rgba(217,119,6,0.16)" stroke="#D97706" strokeWidth="2" />
             <text x="186" y="114" textAnchor="middle" fill="currentColor" fontSize="11" fontWeight="700">RB</text>

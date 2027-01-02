@@ -5,7 +5,6 @@ import {
 } from './svgs.mjs';
 
 export const PAGES_L5_L7 = [
-  // ==================== LECTURE 5 — PAGE 9 ====================
   {
     pageNum: 9,
     lecTag: 'المحاضرة الخامسة · L05',
@@ -52,7 +51,6 @@ export const PAGES_L5_L7 = [
     `
   },
 
-  // ==================== LECTURE 5 — PAGE 10 ====================
   {
     pageNum: 10,
     lecTag: 'المحاضرة الخامسة · L05',
@@ -101,7 +99,6 @@ export const PAGES_L5_L7 = [
     `
   },
 
-  // ==================== LECTURE 6 — PAGE 11 ====================
   {
     pageNum: 11,
     lecTag: 'المحاضرة السادسة · L06',
@@ -140,7 +137,6 @@ export const PAGES_L5_L7 = [
     `
   },
 
-  // ==================== LECTURE 6 — PAGE 12 ====================
   {
     pageNum: 12,
     lecTag: 'المحاضرة السادسة · L06',
@@ -199,7 +195,6 @@ export const PAGES_L5_L7 = [
     `
   },
 
-  // ==================== LECTURE 7 — PAGE 13 ====================
   {
     pageNum: 13,
     lecTag: 'المحاضرة السابعة · L07',
@@ -254,7 +249,6 @@ export const PAGES_L5_L7 = [
     `
   },
 
-  // ==================== LECTURE 7 — PAGE 14 ====================
   {
     pageNum: 14,
     lecTag: 'المحاضرة السابعة · L07',

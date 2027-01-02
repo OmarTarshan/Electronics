@@ -32,7 +32,6 @@ export class ErrorBoundary extends React.Component<
       window.localStorage.removeItem("phys201_student_progress_v1");
       window.localStorage.removeItem("phys201_student_prefs_v1");
     } catch {
-      // ignore storage errors
     }
     window.location.reload();
   };

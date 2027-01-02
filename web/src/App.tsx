@@ -27,15 +27,14 @@ import {
 
 type MainTab = "lectures" | "practice" | "flashcards" | "revision";
 
-// Distinct accent per lecture: Blue, Teal, Amber, Rose, Violet, Cyan, Indigo
 const LECTURE_ACCENTS = [
-  { color: "#2563EB", soft: "rgba(37, 99, 235, 0.12)" },  // L01 Blue
-  { color: "#0D9488", soft: "rgba(13, 148, 136, 0.12)" }, // L02 Teal
-  { color: "#D97706", soft: "rgba(217, 119, 6, 0.12)" },  // L03 Amber
-  { color: "#E11D48", soft: "rgba(225, 29, 72, 0.12)" },  // L04 Rose
-  { color: "#7C3AED", soft: "rgba(124, 58, 237, 0.12)" }, // L05 Violet
-  { color: "#0284C7", soft: "rgba(2, 132, 199, 0.12)" },  // L06 Cyan
-  { color: "#4F46E5", soft: "rgba(79, 70, 229, 0.12)" }   // L07 Indigo
+  { color: "#2563EB", soft: "rgba(37, 99, 235, 0.12)" },
+  { color: "#0D9488", soft: "rgba(13, 148, 136, 0.12)" },
+  { color: "#D97706", soft: "rgba(217, 119, 6, 0.12)" },
+  { color: "#E11D48", soft: "rgba(225, 29, 72, 0.12)" },
+  { color: "#7C3AED", soft: "rgba(124, 58, 237, 0.12)" },
+  { color: "#0284C7", soft: "rgba(2, 132, 199, 0.12)" },
+  { color: "#4F46E5", soft: "rgba(79, 70, 229, 0.12)" }
 ];
 
 export function App() {
@@ -63,7 +62,6 @@ export function App() {
     progress.bookmarkedFlashcards.length +
     progress.bookmarkedQuestions.length;
 
-  // Deterministically reset scroll on every view/tab/lecture switch
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [mainTab, selectedLectureId]);
@@ -143,7 +141,6 @@ export function App() {
 
   return (
     <div className="app-shell" data-section={mainTab}>
-      {/* Solid, Snappy 60fps Single-Row Header */}
       <header className="topbar">
         <div className="container topbar-inner">
           <button
@@ -219,11 +216,9 @@ export function App() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="container" style={{ paddingTop: 20, paddingBottom: 36, flex: 1 }}>
         {mainTab === "lectures" && activeLecture ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {/* Persistent 1-Click Lecture Switcher Pill Bar */}
             <div className="neu-card" style={{ padding: 12, display: "flex", flexWrap: "wrap", gap: 7, alignItems: "center" }}>
               <button
                 type="button"
@@ -277,7 +272,6 @@ export function App() {
           </div>
         ) : mainTab === "lectures" ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-            {/* Compact Top Filter Bar + Instant Search */}
             <div className="neu-card" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
                 <div style={{ position: "relative", flex: "1 1 280px" }}>
@@ -355,7 +349,6 @@ export function App() {
               </div>
             </div>
 
-            {/* Colored Lecture Banners */}
             {filteredLectures.length === 0 ? (
               <div className="neu-card" style={{ padding: 28, textAlign: "center", color: "var(--text-muted)" }}>
                 {lang === "ar" ? "لا توجد محاضرات مطابقة للبحث." : "No matching lectures found."}
@@ -381,7 +374,6 @@ export function App() {
                       }}
                       onClick={() => openLecture(lec.id)}
                     >
-                      {/* Distinct Colored Top Accent Banner (Matches Reference Dark Pill Style) */}
                       <div
                         style={{
                           padding: "12px 16px",
@@ -442,7 +434,6 @@ export function App() {
               </div>
             )}
 
-            {/* Subtle External Reference Card (Secondary to the 7 Official Lectures) */}
             <div
               className="neu-sm"
               style={{
@@ -507,7 +498,6 @@ export function App() {
         )}
       </main>
 
-      {/* Saved Bookmarks Modal */}
       <SavedBookmarksModal
         open={savedOpen}
         onClose={() => setSavedOpen(false)}
@@ -523,7 +513,6 @@ export function App() {
         onOpenLecture={openLecture}
       />
 
-      {/* Clear Bold Footer */}
       <footer className="site-footer">
         <div
           className="container"
@@ -552,7 +541,6 @@ export function App() {
         </div>
       </footer>
 
-      {/* Compact Mobile Bottom Navigation Bar */}
       <nav className="mobile-nav" aria-label="Mobile Navigation">
         <div className="mobile-nav-grid">
           {navItems.map((item) => (

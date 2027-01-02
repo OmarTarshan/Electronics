@@ -1,4 +1,3 @@
-// Polyfill Promise.withResolvers for mobile browsers & older WebViews (needed by pdfjs-dist)
 if (typeof (Promise as unknown as { withResolvers?: unknown }).withResolvers !== "function") {
   (Promise as unknown as {
     withResolvers: <T>() => {

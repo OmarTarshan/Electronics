@@ -46,7 +46,6 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
   const [formulaQuery, setFormulaQuery] = useState("");
   const [onlyBookmarked, setOnlyBookmarked] = useState(false);
 
-  // Strictly stable, deterministic deck order by card ID (NEVER re-sorts on rating!)
   const deck = useMemo(() => {
     const list =
       lecFilter === "ALL"
@@ -121,7 +120,6 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      {/* Top switch + Lecture filter */}
       <div className="neu-card" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 14 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
           <div style={{ display: "inline-flex", gap: 8, flexWrap: "wrap" }}>
@@ -151,7 +149,6 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
         </div>
       </div>
 
-      {/* FLASHCARDS */}
       {subTab === "flashcards" && sessionDone ? (
         <div className="neu-card" style={{ padding: 34, textAlign: "center", maxWidth: 620, margin: "0 auto" }}>
           <CheckCircle2 size={42} color="var(--success)" style={{ marginBottom: 10 }} />
@@ -169,7 +166,6 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
         </div>
       ) : subTab === "flashcards" && activeCard ? (
         <div style={{ maxWidth: 740, width: "100%", margin: "0 auto", display: "flex", flexDirection: "column", gap: 16 }}>
-          {/* Progress + Prev/Next Bar */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
             <button type="button" className="btn-outline" disabled={safeIdx <= 0} onClick={goPrev}>
               {lang === "ar" ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
@@ -188,7 +184,6 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
 
           <div className="flip-scene" onClick={() => setFlipped((f) => !f)}>
             <div className={`flip-card ${flipped ? "flipped" : ""}`}>
-              {/* FRONT */}
               <div className="neu-card flip-face">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span className="badge badge-blue mono">{activeCard.lectureId}</span>
@@ -223,7 +218,6 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
                 </div>
               </div>
 
-              {/* BACK */}
               <div className="neu-card flip-face flip-face-back">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span className="badge badge-green">{lang === "ar" ? "الإجابة والشرح" : "Answer & Explanation"}</span>
@@ -284,7 +278,6 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
             </div>
           </div>
 
-          {/* Rating buttons appear ONLY after flipping */}
           {flipped ? (
             <div className="grid-2">
               <button
@@ -314,7 +307,6 @@ export const FlashcardsAndFormulasView: React.FC<FlashcardsAndFormulasProps> = (
         </div>
       ) : null}
 
-      {/* FORMULA LIBRARY */}
       {subTab === "formulas" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
